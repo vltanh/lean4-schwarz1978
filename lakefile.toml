@@ -1,0 +1,29 @@
+name = "Schwarz1978"
+version = "0.1.0"
+keywords = ["math", "statistics", "probability"]
+description = "A Lean 4 formalization of Schwarz 1978, Estimating the Dimension of a Model"
+defaultTargets = ["Schwarz1978", "Palomar"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+# The paper's library, in the namespace Schwarz1978: general mathematics in Schwarz1978/Basic/, and
+# the paper's sections.
+[[lean_lib]]
+name = "Schwarz1978"
+globs = ["Schwarz1978.+"]
+
+# The Challenge and the Solution, the modules Schwarz1978.Challenge and Schwarz1978.Solution of the
+# source directory palomar/ (Comparator: palomar/Schwarz1978/comparator.json). Declared last: Lake
+# gives a module to the last library whose patterns match it, and the glob above matches these names.
+[[lean_lib]]
+name = "Palomar"
+srcDir = "palomar"
+roots = ["Schwarz1978.Challenge", "Schwarz1978.Solution"]
