@@ -20,13 +20,12 @@ posteriori most probable, which by Bayes' formula is the model `j` that maximize
 
 ## Main results
 
-* `lintegral_posterior`: Bayes' formula, which identifies `posterior` as the conditional probability of
-  the model given the observations.
+* `lintegral_posterior`: Bayes' formula, which identifies `posterior` as the conditional probability
+  of the model given the observations.
 * `isBayesSolution_iff_posteriorLoss`: the Bayes solutions for a general loss function.
-* `isBayesSolution_iff_posterior`: the Bayes solutions for a fixed penalty select the model that is a
-  posteriori most probable.
-* `bayes_solution`: they choose the `j` that maximizes `S(Y, n, j)`.
--/
+* `isBayesSolution_iff_posterior`: the Bayes solutions for a fixed penalty select the model that is
+  a posteriori most probable.
+* `bayes_solution`: they choose the `j` that maximizes `S(Y, n, j)`. -/
 
 @[expose] public section
 
@@ -50,8 +49,9 @@ theorem prod_f_pos (x : Fin n → 𝓧) (θ : EuclideanSpace ℝ (Fin K)) : 0 < 
 
 theorem measurable_f (hf : IsKoopmanDarmois ν y) :
     Measurable fun p : 𝓧 × EuclideanSpace ℝ (Fin K) ↦ f ν y p.1 p.2 :=
-  Real.measurable_exp.comp ((Measurable.inner measurable_snd (hf.measurable.comp measurable_fst)).sub
-    ((measurable_b hf).comp measurable_snd))
+  Real.measurable_exp.comp
+    ((Measurable.inner measurable_snd (hf.measurable.comp measurable_fst)).sub
+      ((measurable_b hf).comp measurable_snd))
 
 theorem measurable_likelihood (hf : IsKoopmanDarmois ν y) :
     Measurable fun p : (Fin n → 𝓧) × EuclideanSpace ℝ (Fin K) ↦ likelihood ν y p.1 p.2 := by
@@ -63,7 +63,8 @@ theorem measurable_likelihood (hf : IsKoopmanDarmois ν y) :
 theorem measurable_likelihood_left (hf : IsKoopmanDarmois ν y) (θ : EuclideanSpace ℝ (Fin K)) :
     Measurable fun x : Fin n → 𝓧 ↦ likelihood ν y x θ := by
   refine ENNReal.measurable_ofReal.comp (Finset.measurable_prod _ fun i _ ↦ ?_)
-  have h : Measurable fun x : Fin n → 𝓧 ↦ (x i, θ) := (measurable_pi_apply i).prodMk measurable_const
+  have h : Measurable fun x : Fin n → 𝓧 ↦ (x i, θ) :=
+    (measurable_pi_apply i).prodMk measurable_const
   exact (measurable_f hf).comp h
 
 theorem measurable_likelihood_right (hf : IsKoopmanDarmois ν y) (x : Fin n → 𝓧) :
@@ -75,8 +76,8 @@ theorem measurable_likelihood_right (hf : IsKoopmanDarmois ν y) (x : Fin n → 
 
 variable {θ θ' : EuclideanSpace ℝ (Fin K)}
 
-/-- The law of one observation under `θ'` has the density `f(x, θ') / f(x, θ)` with respect to the one
-under `θ`. -/
+/-- The law of one observation under `θ'` has the density `f(x, θ') / f(x, θ)` with respect to the
+one under `θ`. -/
 theorem law_eq_withDensity_law (hf : IsKoopmanDarmois ν y) (θ θ' : EuclideanSpace ℝ (Fin K)) :
     law ν y θ' = (law ν y θ).withDensity
       fun x ↦ ENNReal.ofReal (f ν y x θ' / f ν y x θ) := by
@@ -164,8 +165,8 @@ theorem measurable_posteriorLoss (hf : IsKoopmanDarmois ν y) [∀ j, SFinite (�
     (((hL j i).comp measurable_snd).mul (measurable_likelihood hf))).const_mul _
 
 /-- **Bayes' formula for integrals.** For a nonnegative function of the model, the parameter and the
-observations, the integral over the joint distribution is the integral of the function weighted by the
-likelihood, first over the parameter and then over the observations. -/
+observations, the integral over the joint distribution is the integral of the function weighted by
+the likelihood, first over the parameter and then over the observations. -/
 theorem sum_lintegral_pi_law (hf : IsKoopmanDarmois ν y)
     (hμ : ∀ j, IsModelPrior (naturalSpace ν y) (m j) (μ j)) (hθ : θ ∈ naturalSpace ν y)
     {g : J → EuclideanSpace ℝ (Fin K) → (Fin n → 𝓧) → ℝ≥0∞}
@@ -251,7 +252,8 @@ that `j` is the true model and the sample is in `B`. -/
 theorem lintegral_posterior (hf : IsKoopmanDarmois ν y)
     (hμ : ∀ j, IsModelPrior (naturalSpace ν y) (m j) (μ j)) (j : J) {B : Set (Fin n → 𝓧)}
     (hB : MeasurableSet B) :
-    ∑ i, α i * ∫⁻ θ, ∫⁻ x in B, posterior ν y α μ x j ∂(Measure.pi fun _ : Fin n ↦ law ν y θ) ∂(μ i) =
+    ∑ i, α i *
+        ∫⁻ θ, ∫⁻ x in B, posterior ν y α μ x j ∂(Measure.pi fun _ : Fin n ↦ law ν y θ) ∂(μ i) =
       α j * ∫⁻ θ, (Measure.pi fun _ : Fin n ↦ law ν y θ) B ∂(μ j) := by
   classical
   have hprob := fun j ↦ (hμ j).isProbabilityMeasure
@@ -326,8 +328,8 @@ theorem risk_ne_top (hf : IsKoopmanDarmois ν y)
 make the a posteriori expected loss least. -/
 theorem isBayesSolution_iff_posteriorLoss (hf : IsKoopmanDarmois ν y)
     (hμ : ∀ j, IsModelPrior (naturalSpace ν y) (m j) (μ j))
-    {L : J → EuclideanSpace ℝ (Fin K) → J → ℝ≥0∞} (hLm : ∀ j i, Measurable fun θ ↦ L j θ i) {C : ℝ≥0}
-    (hL : ∀ j θ i, L j θ i ≤ C) {δ : (Fin n → 𝓧) → J} (hδ : Measurable δ) :
+    {L : J → EuclideanSpace ℝ (Fin K) → J → ℝ≥0∞} (hLm : ∀ j i, Measurable fun θ ↦ L j θ i)
+    {C : ℝ≥0} (hL : ∀ j θ i, L j θ i ≤ C) {δ : (Fin n → 𝓧) → J} (hδ : Measurable δ) :
     IsBayesSolution ν y α μ L δ ↔
       ∀ θ ∈ naturalSpace ν y, ∀ᵐ x ∂(Measure.pi fun _ : Fin n ↦ law ν y θ), ∀ i,
         posteriorLoss ν y α μ L x (δ x) ≤ posteriorLoss ν y α μ L x i := by
@@ -362,8 +364,8 @@ theorem isBayesSolution_iff_posteriorLoss (hf : IsKoopmanDarmois ν y)
 variable [DecidableEq J]
 
 omit [MeasurableSpace J] [MeasurableSingletonClass J] in
-/-- For a fixed penalty `c`, the a posteriori expected loss of the guess `i` and `c` times the weight
-of the model `i` add up to `c` times the sum of all weights. -/
+/-- For a fixed penalty `c`, the a posteriori expected loss of the guess `i` and `c` times the
+weight of the model `i` add up to `c` times the sum of all weights. -/
 theorem posteriorLoss_add_weight (c : ℝ≥0) (x : Fin n → 𝓧) (i : J) :
     posteriorLoss ν y α μ (fun j _ i ↦ if i = j then 0 else (c : ℝ≥0∞)) x i +
       c * weight ν y α μ x i = c * ∑ j, weight ν y α μ x j := by

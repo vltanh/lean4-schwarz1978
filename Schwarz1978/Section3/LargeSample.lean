@@ -148,7 +148,8 @@ theorem exists_threshold_of_notMem (hf : IsKoopmanDarmois ν y)
   have hc2 : Tendsto (fun n : ℕ ↦ ((finrank ℝ l.direction : ℝ) - finrank ℝ i.direction) *
       (c n / n)) atTop (𝓝 0) := by
     simpa using hc.const_mul ((finrank ℝ l.direction : ℝ) - finrank ℝ i.direction)
-  filter_upwards [eventually_gt_atTop 0, hc2.eventually_lt_const (mul_pos hε0 hρ)] with n hn hcn x hx
+  filter_upwards [eventually_gt_atTop 0, hc2.eventually_lt_const (mul_pos hε0 hρ)]
+    with n hn hcn x hx
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   by_contra hlt
   rw [norm_normalizedSum ν y θ hn, not_le] at hlt
@@ -336,7 +337,8 @@ theorem ae_mem_intrinsicInterior (hf : IsKoopmanDarmois ν y)
     obtain ⟨t, ht, ht1⟩ := ((hev.filter_mono nhdsWithin_le_nhds).and
       (self_mem_nhdsWithin (a := (1 : ℝ)) (s := Set.Ioi 1))).exists
     have ht0 : (0 : ℝ) < t := one_pos.trans ht1
-    refine (convex_naturalSpace hf).openSegment_intrinsicInterior_intrinsicClosure_subset_intrinsicInterior
+    have hconv := convex_naturalSpace hf
+    refine hconv.openSegment_intrinsicInterior_intrinsicClosure_subset_intrinsicInterior
       h₁ (subset_intrinsicClosure ht) ⟨1 - t⁻¹, t⁻¹, sub_pos.2 (inv_lt_one_of_one_lt₀ ht1),
         inv_pos.2 ht0, by ring, ?_⟩
     rw [Submodule.coe_smul, smul_add, smul_smul, inv_mul_cancel₀ ht0.ne', one_smul, sub_smul,
@@ -344,7 +346,8 @@ theorem ae_mem_intrinsicInterior (hf : IsKoopmanDarmois ν y)
     abel
   have h1 : ∀ᵐ u : m.direction, θ₁ + (u : EuclideanSpace ℝ (Fin K)) ∈ naturalSpace ν y →
       θ₁ + (u : EuclideanSpace ℝ (Fin K)) ∈ intrinsicInterior ℝ (naturalSpace ν y) := by
-    filter_upwards [measure_eq_zero_iff_ae_notMem.1 (Convex.addHaar_frontier volume hconv)] with u hu hus
+    filter_upwards [measure_eq_zero_iff_ae_notMem.1 (Convex.addHaar_frontier volume hconv)]
+      with u hu hus
     refine hmem u ?_
     by_contra hni
     exact hu ⟨subset_closure hus, hni⟩
@@ -369,7 +372,8 @@ theorem ae_le_of_mem [Finite J] (hf : IsKoopmanDarmois ν y) {l : J}
 /-- The probability of a set of samples is a measurable function of the parameter. -/
 theorem aemeasurable_pi_law (hf : IsKoopmanDarmois ν y)
     {m : AffineSubspace ℝ (EuclideanSpace ℝ (Fin K))} {μ : Measure (EuclideanSpace ℝ (Fin K))}
-    (hμ : IsModelPrior (naturalSpace ν y) m μ) {n : ℕ} {A : Set (Fin n → 𝓧)} (hA : MeasurableSet A) :
+    (hμ : IsModelPrior (naturalSpace ν y) m μ) {n : ℕ} {A : Set (Fin n → 𝓧)}
+    (hA : MeasurableSet A) :
     AEMeasurable (fun θ ↦ (Measure.pi fun _ : Fin n ↦ law ν y θ) A) μ := by
   have := hμ.isProbabilityMeasure
   obtain ⟨θ₁, h₁⟩ := (hμ.ae_mem hf).exists

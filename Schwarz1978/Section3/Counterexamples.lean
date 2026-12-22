@@ -6,8 +6,8 @@ public import Schwarz1978.Section3.Proposition
 /-!
 # The proposition needs its hypothesis (Section 3, pp. 462-463)
 
-The paper states the proposition for every `Y`, and says that `Y · θ - b(θ)` "is easily seen to attain
-its maximum". Two families of dimension one show that the remainder can be unbounded.
+The paper states the proposition for every `Y`, and says that `Y · θ - b(θ)` "is easily seen to
+attain its maximum". Two families of dimension one show that the remainder can be unbounded.
 
 * For observations with two values and `Y` equal to one of them, the supremum is not attained. With
   the logistic density as the a priori density, `S(Y, n) = -log (n + 1)`, while the supremum is `0`.
@@ -113,7 +113,8 @@ theorem logistic_lt_one (t : ℝ) : logistic t < 1 := by
 
 theorem hasDerivAt_logistic (t : ℝ) :
     HasDerivAt logistic (logistic t * (1 - logistic t)) t := by
-  have h1 : HasDerivAt (fun t ↦ 1 + Real.exp t) (Real.exp t) t := (Real.hasDerivAt_exp t).const_add 1
+  have h1 : HasDerivAt (fun t ↦ 1 + Real.exp t) (Real.exp t) t :=
+    (Real.hasDerivAt_exp t).const_add 1
   have h2 := (Real.hasDerivAt_exp t).div h1 (by positivity)
   refine h2.congr_deriv ?_
   unfold logistic
@@ -229,9 +230,9 @@ theorem not_bounded_log {a : ℝ} (ha : 0 < a) {R : ℕ → ℝ}
   have h4 := hR n hn0
   linarith
 
-/-- (`prop:main:not-attained`) **The proposition fails if the supremum is not attained**: for a family
-of two-valued observations and an a priori distribution as in Section 2, the remainder is unbounded
-when all observations have the same value `x`, so that `Y = y(x)`. -/
+/-- (`prop:main:not-attained`) **The proposition fails if the supremum is not attained**: for a
+family of two-valued observations and an a priori distribution as in Section 2, the remainder is
+unbounded when all observations have the same value `x`, so that `Y = y(x)`. -/
 theorem proposition_counterexample_not_attained :
     ∃ (ν : Measure Bool) (y : Bool → EuclideanSpace ℝ (Fin 1))
       (μ : Measure (EuclideanSpace ℝ (Fin 1))) (x : Bool),

@@ -82,8 +82,8 @@ theorem full_restrictStatistic (D : Submodule ℝ E)
 
 /-- A parameter that is interior relative to `θ₀ + D` is an interior point of the natural parameter
 space of the restricted family. -/
-theorem zero_mem_interior_restrict (D : Submodule ℝ E) (h₀ : θ₀ ∈ naturalParameterSpace ν T) {r₀ : ℝ}
-    (hr₀ : 0 < r₀) (hD : ∀ u ∈ D, ‖u‖ < r₀ → θ₀ + u ∈ naturalParameterSpace ν T) :
+theorem zero_mem_interior_restrict (D : Submodule ℝ E) (h₀ : θ₀ ∈ naturalParameterSpace ν T)
+    {r₀ : ℝ} (hr₀ : 0 < r₀) (hD : ∀ u ∈ D, ‖u‖ < r₀ → θ₀ + u ∈ naturalParameterSpace ν T) :
     (0 : D) ∈ interior
       (naturalParameterSpace (ν.tilted fun x ↦ ⟪θ₀, T x⟫) (restrictStatistic D T)) := by
   refine mem_interior_iff_mem_nhds.2 (Metric.mem_nhds_iff.2 ⟨r₀, hr₀, fun u hu ↦ ?_⟩)

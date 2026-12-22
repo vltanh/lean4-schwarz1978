@@ -10,17 +10,16 @@ that chooses the largest `n sup (Y · θ - b(θ)) - ½ kⱼ log n`.
 
 ## Main results
 
-* `penalty_bounded_iff`: the penalty `½ kⱼ log n` is the only one, up to a bounded amount, that stays
-  within a bounded distance of `S(Y, n, j)`.
-* `eventually_criterion_le_iff`: for fixed `Y` and large `n`, a criterion with a penalty `kⱼ cₙ` prefers
-  the model with the larger supremum and, between two models with the same supremum, the one of the
-  smaller dimension.
-* `bayes_eventually_schwarz`: for fixed `Y` and large `n`, the choice of the Bayes solution maximizes
-  Schwarz's criterion.
-* `criteria_eventually_agree`: for fixed `Y` and large `n`, Schwarz's and Akaike's criteria choose the
-  same models.
-* `other_losses`: the Bayes solution for other loss functions.
--/
+* `penalty_bounded_iff`: the penalty `½ kⱼ log n` is the only one, up to a bounded amount, that
+  stays within a bounded distance of `S(Y, n, j)`.
+* `eventually_criterion_le_iff`: for fixed `Y` and large `n`, a criterion with a penalty `kⱼ cₙ`
+  prefers the model with the larger supremum and, between two models with the same supremum, the one
+  of the smaller dimension.
+* `bayes_eventually_schwarz`: for fixed `Y` and large `n`, the choice of the Bayes solution
+  maximizes Schwarz's criterion.
+* `criteria_eventually_agree`: for fixed `Y` and large `n`, Schwarz's and Akaike's criteria choose
+  the same models.
+* `other_losses`: the Bayes solution for other loss functions. -/
 
 @[expose] public section
 
@@ -142,8 +141,8 @@ theorem criteria_eventually_agree (ν : Measure 𝓧) (y : 𝓧 → EuclideanSpa
       tendsto_one_div_atTop_nhds_zero_nat ν y m Y] with n h1 h2 j
   exact forall_congr' fun i ↦ (h1 i j).trans (h2 i j).symm
 
-/-- For fixed `Y` as in the proposition and large `n`, `S(Y, n, i) ≤ S(Y, n, j)` only if the model `j`
-has the larger supremum, or the same one and at most the same dimension. -/
+/-- For fixed `Y` as in the proposition and large `n`, `S(Y, n, i) ≤ S(Y, n, j)` only if the model
+`j` has the larger supremum, or the same one and at most the same dimension. -/
 theorem eventually_of_S_le (hf : IsKoopmanDarmois ν y)
     (hμ : ∀ j, IsModelPrior (naturalSpace ν y) (m j) (μ j)) (hα : ∀ j, 0 < α j)
     (hY : ∀ j, ∃ θ₀ ∈ intrinsicInterior ℝ ((m j : Set _) ∩ naturalSpace ν y),
@@ -183,9 +182,9 @@ theorem eventually_of_S_le (hf : IsKoopmanDarmois ν y)
     exfalso
     linarith [h1.1, h2.2]
 
-/-- (`s1:procedure`) **The procedure as a large-sample version of the Bayes solution**. For fixed `Y`
-as in the proposition and all large `n`, a model that maximizes `S(Y, n, j)` also maximizes
-`n sup (Y · θ - b(θ)) - ½ kⱼ log n`. -/
+/-- (`s1:procedure`) **The procedure as a large-sample version of the Bayes solution**. For fixed
+`Y` as in the proposition and all large `n`, a model that maximizes `S(Y, n, j)` also maximizes `n
+sup (Y · θ - b(θ)) - ½ kⱼ log n`. -/
 theorem bayes_eventually_schwarz (hf : IsKoopmanDarmois ν y)
     (hμ : ∀ j, IsModelPrior (naturalSpace ν y) (m j) (μ j)) (hα : ∀ j, 0 < α j)
     (hY : ∀ j, ∃ θ₀ ∈ intrinsicInterior ℝ ((m j : Set _) ∩ naturalSpace ν y),
@@ -202,12 +201,12 @@ theorem bayes_eventually_schwarz (hf : IsKoopmanDarmois ν y)
     _ ≤ _ := h3
     _ = _ := by ring
 
-/-- (`s2:other-losses`) **Other loss functions.** Let the loss depend on `θ` and on the guess, vanish
-for the right guess and stay between two fixed positive bounds for all wrong ones. For fixed `Y` as in
-the proposition, if one model `j` is preferred by Schwarz's criterion to all others for large `n`,
-that is, has a larger supremum than each other model, or the same one and a smaller dimension, then
-for all large `n` it also has a smaller a posteriori expected loss (up to the common factor of the
-a posteriori distribution) than each other guess. -/
+/-- (`s2:other-losses`) **Other loss functions.** Let the loss depend on `θ` and on the guess,
+vanish for the right guess and stay between two fixed positive bounds for all wrong ones. For fixed
+`Y` as in the proposition, if one model `j` is preferred by Schwarz's criterion to all others for
+large `n`, that is, has a larger supremum than each other model, or the same one and a smaller
+dimension, then for all large `n` it also has a smaller a posteriori expected loss (up to the common
+factor of the a posteriori distribution) than each other guess. -/
 theorem other_losses (hf : IsKoopmanDarmois ν y)
     (hμ : ∀ j, IsModelPrior (naturalSpace ν y) (m j) (μ j)) (hα : ∀ j, 0 < α j)
     (hY : ∀ j, ∃ θ₀ ∈ intrinsicInterior ℝ ((m j : Set _) ∩ naturalSpace ν y),
@@ -225,7 +224,8 @@ theorem other_losses (hf : IsKoopmanDarmois ν y)
   have hC : (0 : ℝ) ≤ C := C.2
   -- the integrals, as real numbers
   set I : J → ℕ → ℝ := fun l n ↦ ∫ θ, Real.exp ((⟪Y, θ⟫ - b ν y θ) * n) ∂(μ l) with hI
-  have hint : ∀ l (n : ℕ), Integrable (fun θ ↦ Real.exp ((⟪Y, θ⟫ - b ν y θ) * n)) (μ l) := fun l n ↦ by
+  have hint : ∀ l (n : ℕ),
+      Integrable (fun θ ↦ Real.exp ((⟪Y, θ⟫ - b ν y θ) * n)) (μ l) := fun l n ↦ by
     obtain ⟨θ₀, -, hmax⟩ := hY l
     exact integrable_exp_mul hf (hμ l) hmax n
   have hIpos : ∀ l n, 0 < I l n := fun l n ↦ by
@@ -273,8 +273,8 @@ theorem other_losses (hf : IsKoopmanDarmois ν y)
           gcongr with θ; exact (hbd l θ j hlj).2
       _ = ENNReal.ofReal (C * (α l * I l n)) := by
           rw [lintegral_const_mul' _ _ ENNReal.coe_ne_top, hIl,
-            ENNReal.ofReal_mul hC, ENNReal.ofReal_mul (NNReal.coe_nonneg (α l)), ENNReal.ofReal_coe_nnreal,
-            ENNReal.ofReal_coe_nnreal]
+            ENNReal.ofReal_mul hC, ENNReal.ofReal_mul (NNReal.coe_nonneg (α l)),
+            ENNReal.ofReal_coe_nnreal, ENNReal.ofReal_coe_nnreal]
           ring
   -- the loss of the guess `i`
   have hlo : ENNReal.ofReal (c * (α j * I j n)) ≤
@@ -285,12 +285,13 @@ theorem other_losses (hf : IsKoopmanDarmois ν y)
     calc ENNReal.ofReal (c * (α j * I j n))
         = α j * ∫⁻ θ, c * ENNReal.ofReal (Real.exp ((⟪Y, θ⟫ - b ν y θ) * n)) ∂(μ j) := by
           rw [lintegral_const_mul' _ _ ENNReal.coe_ne_top, hIl,
-            ENNReal.ofReal_mul hc'.le, ENNReal.ofReal_mul (NNReal.coe_nonneg (α j)), ENNReal.ofReal_coe_nnreal,
-            ENNReal.ofReal_coe_nnreal]
+            ENNReal.ofReal_mul hc'.le, ENNReal.ofReal_mul (NNReal.coe_nonneg (α j)),
+            ENNReal.ofReal_coe_nnreal, ENNReal.ofReal_coe_nnreal]
           ring
       _ ≤ _ := by gcongr with θ; exact (hbd j θ i hij).1
   refine hup.trans_lt (lt_of_lt_of_le ?_ hlo)
-  rw [← ENNReal.ofReal_sum_of_nonneg fun l _ ↦ mul_nonneg hC (mul_nonneg (NNReal.coe_nonneg (α l)) (hIpos l n).le)]
+  rw [← ENNReal.ofReal_sum_of_nonneg fun l _ ↦
+    mul_nonneg hC (mul_nonneg (NNReal.coe_nonneg (α l)) (hIpos l n).le)]
   have hαj : (0 : ℝ) < α j := hα j
   refine (ENNReal.ofReal_lt_ofReal_iff (by have := hIpos j n; positivity)).2 ?_
   have h5 : ∀ l ∈ Finset.univ.erase j, C * (α l * I l n) ≤ c * (α j * I j n) / N := by

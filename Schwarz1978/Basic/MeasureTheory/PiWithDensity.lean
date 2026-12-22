@@ -24,7 +24,8 @@ theorem MeasureTheory.Measure.pi_withDensity (P : Measure 𝓧) [IsProbabilityMe
       (Measure.pi fun _ : ι ↦ P).withDensity fun x ↦ ∏ i, p (x i) := by
   refine Measure.pi_eq fun s hs ↦ ?_
   have hm : ∀ i, Measurable ((s i).indicator p) := fun i ↦ hp.indicator (hs i)
-  rw [withDensity_apply _ (MeasurableSet.univ_pi hs), ← lintegral_indicator (MeasurableSet.univ_pi hs)]
+  rw [withDensity_apply _ (MeasurableSet.univ_pi hs),
+    ← lintegral_indicator (MeasurableSet.univ_pi hs)]
   have h1 : (fun x : ι → 𝓧 ↦ (Set.univ.pi s).indicator (fun x ↦ ∏ i, p (x i)) x) =
       fun x ↦ ∏ i, (s i).indicator p (x i) := by
     funext x

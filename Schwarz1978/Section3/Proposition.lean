@@ -107,14 +107,16 @@ theorem tendsto_log_integral_ball (h₀ : θ₀ ∈ m) (A : ℝ) {l : ℝ} (hl :
         ∂(M.tilted h) =
       (∫ θ, Real.exp (h θ) ∂M)⁻¹ *
         ∫ θ in Metric.ball θ₀ δ, Real.exp (h θ * (n + 1 : ℕ)) ∂M := by
-    rw [integral_tilted, ← integral_const_mul, ← integral_indicator Metric.isOpen_ball.measurableSet]
+    rw [integral_tilted, ← integral_const_mul,
+      ← integral_indicator Metric.isOpen_ball.measurableSet]
     refine integral_congr_ae (Eventually.of_forall fun θ ↦ ?_)
     by_cases hθ : θ ∈ Metric.ball θ₀ δ
     · simp only [smul_eq_mul, Set.indicator_of_mem hθ, (hball θ).2 hθ, ite_true]
       rw [← Real.exp_natCast_mul, div_mul_eq_mul_div, ← Real.exp_add, div_eq_inv_mul]
       congr 2; push_cast; ring
     · have hnot := mt (hball θ).1 hθ
-      simp only [smul_eq_mul, Set.indicator_of_notMem hθ, hnot, ite_false, zero_pow hn.ne', mul_zero]
+      simp only [smul_eq_mul, Set.indicator_of_notMem hθ, hnot, ite_false, zero_pow hn.ne',
+        mul_zero]
   have hp1 : 0 < ∫ θ, Real.exp (h θ * (n + 1 : ℕ)) ∂M := integral_exp_pos (hi _ n.succ_pos)
   have hMb : NeZero (M.restrict (Metric.ball θ₀ δ)) :=
     ⟨fun h0 ↦ (restrict_model_ball_pos h₀ hδ).ne' (Measure.restrict_eq_zero.1 h0)⟩
@@ -293,7 +295,8 @@ theorem eventually_abs_remainder_le (hf : IsKoopmanDarmois ν y)
             refine Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg n))
             rcases eq_or_ne θ θ₀ with heq | hne
             · simp [heq, hAeq]
-            · exact (h3 θ hθ.1 (hρc.trans (hball θ hθ.1 (hθ.2.trans_le (min_le_left _ _)))) hne).1.le
+            · exact
+                (h3 θ hθ.1 (hρc.trans (hball θ hθ.1 (hθ.2.trans_le (min_le_left _ _)))) hne).1.le
         _ ≤ _ := integral_mono_measure hlow'
             (Eventually.of_forall fun θ ↦ (Real.exp_pos _).le) (hUi n)
     have h4 := Real.log_le_log (by positivity) hle
@@ -348,8 +351,9 @@ theorem proposition (hf : IsKoopmanDarmois ν y) (hμ : IsModelPrior (naturalSpa
 fixed `Y`, two a priori distributions on the same model give values of `S` that differ by a bounded
 amount. -/
 theorem S_sub_S_bounded (hf : IsKoopmanDarmois ν y) (hμ : IsModelPrior (naturalSpace ν y) m μ)
-    {μ' : Measure (EuclideanSpace ℝ (Fin K))} (hμ' : IsModelPrior (naturalSpace ν y) m μ') {α α' : ℝ}
-    (hα : 0 < α) (hα' : 0 < α') (hθ₀ : θ₀ ∈ intrinsicInterior ℝ ((m : Set _) ∩ naturalSpace ν y))
+    {μ' : Measure (EuclideanSpace ℝ (Fin K))} (hμ' : IsModelPrior (naturalSpace ν y) m μ')
+    {α α' : ℝ} (hα : 0 < α) (hα' : 0 < α')
+    (hθ₀ : θ₀ ∈ intrinsicInterior ℝ ((m : Set _) ∩ naturalSpace ν y))
     (hmax : IsMaxOn (fun θ ↦ ⟪Y, θ⟫ - b ν y θ) ((m : Set _) ∩ naturalSpace ν y) θ₀) :
     ∃ C : ℝ, ∀ n : ℕ, 0 < n → |S ν y m α μ Y n - S ν y m α' μ' Y n| ≤ C := by
   obtain ⟨C, hC⟩ := proposition hf hμ hα hθ₀ hmax

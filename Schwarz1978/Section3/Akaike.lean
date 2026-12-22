@@ -13,9 +13,8 @@ differ by a constant, chooses the larger model with a probability that stays awa
 
 * `liminf_measure_ne_pos`: the probability of a wrong choice stays away from zero.
 * `exists_measurable_choice`: a measurable rule that maximizes the criterion exists.
-* `akaike_asymptotically_optimal_iff`: Akaike's criterion is asymptotically optimal if and only if no
-  model contains another one.
--/
+* `akaike_asymptotically_optimal_iff`: Akaike's criterion is asymptotically optimal if and only if
+  no model contains another one. -/
 
 @[expose] public section
 
@@ -38,8 +37,8 @@ theorem div_sqrt_sub_le {l : ℝ} (hl : 0 < l) {n : ℕ} (hn : 0 < n) (t : ℝ) 
   calc n * ((√n)⁻¹ * t - l * t ^ 2) ≤ n * ((n : ℝ)⁻¹ / (4 * l)) := by gcongr
     _ = 1 / (4 * l) := by field_simp
 
-/-- If the model `i` contains the true model `l` and has a larger dimension, there is a nonempty open
-set such that Akaike's criterion prefers `i` to `l` when the normalized sum lies in it. -/
+/-- If the model `i` contains the true model `l` and has a larger dimension, there is a nonempty
+open set such that Akaike's criterion prefers `i` to `l` when the normalized sum lies in it. -/
 theorem exists_isOpen_criterion_lt (hf : IsKoopmanDarmois ν y)
     {l i : AffineSubspace ℝ (EuclideanSpace ℝ (Fin K))} (hle : l < i)
     (hθ : θ ∈ intrinsicInterior ℝ (naturalSpace ν y)) (hl : θ ∈ l)
@@ -71,7 +70,8 @@ theorem exists_isOpen_criterion_lt (hf : IsKoopmanDarmois ν y)
       (eventually_gt_atTop 0)).exists
     refine ⟨s, h3, h2.trans_le (le_of_eq ?_)⟩
     ring
-  refine ⟨Metric.ball ((2 * l₁ * s) • v) 1, Metric.isOpen_ball, ⟨_, Metric.mem_ball_self one_pos⟩, ?_⟩
+  refine ⟨Metric.ball ((2 * l₁ * s) • v) 1, Metric.isOpen_ball,
+    ⟨_, Metric.mem_ball_self one_pos⟩, ?_⟩
   have h1 : Tendsto (fun n : ℕ ↦ √n) atTop atTop :=
     Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop
   filter_upwards [eventually_gt_atTop 0, h1.eventually_ge_atTop (s * ‖v‖ / r),
@@ -148,7 +148,8 @@ theorem exists_isOpen_criterion_lt (hf : IsKoopmanDarmois ν y)
   rw [h8]
   linarith
 
-/-- **The probability of a wrong choice stays away from zero** when a model contains the true one. -/
+/-- **The probability of a wrong choice stays away from zero** when a model contains the true one.
+-/
 theorem liminf_measure_ne_pos (hf : IsKoopmanDarmois ν y)
     (hθ : θ ∈ intrinsicInterior ℝ (naturalSpace ν y)) {J : Type*}
     {m : J → AffineSubspace ℝ (EuclideanSpace ℝ (Fin K))} {l i : J} (hle : m l < m i)
@@ -231,8 +232,8 @@ theorem tendsto_iInf_risk [Nonempty J] (hf : IsKoopmanDarmois ν y) (hm : Functi
     fun n ↦ iInf₂_le (δ n) (hδ n)
 
 /-- (`s3:akaike`) **Akaike's criterion is not asymptotically optimal** when one of the models
-contains another one. When no model contains another one, it is asymptotically optimal in the sense of
-`IsAsymptoticallyOptimal`.
+contains another one. When no model contains another one, it is asymptotically optimal in the sense
+of `IsAsymptoticallyOptimal`.
 
 Departure from the paper: the paper infers the claim from its proposition and from the difference of
 the penalties. For fixed `Y` the two criteria choose the same models for all large `n`

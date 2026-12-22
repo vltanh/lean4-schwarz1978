@@ -6,8 +6,8 @@ public import Schwarz1978.Introduction
 /-!
 # The two criteria (Section 3, p. 463)
 
-Akaike's criterion `log M(X₁, …, Xₙ) - k` and Schwarz's `log M(X₁, …, Xₙ) - ½ k log n` differ only in
-the factor of the dimension `k`.
+Akaike's criterion `log M(X₁, …, Xₙ) - k` and Schwarz's `log M(X₁, …, Xₙ) - ½ k log n` differ only
+in the factor of the dimension `k`.
 
 ## Main results
 
@@ -108,8 +108,9 @@ theorem one_lt_half_log_iff (n : ℕ) : 1 < 1 / 2 * Real.log n ↔ 8 ≤ n := by
     linarith
 
 /-- (`s3:leans`) **Schwarz's procedure leans more than Akaike's towards lower-dimensional models**
-when there are eight or more observations: the model that it chooses has at most the dimension of the
-one that Akaike's chooses. The maxima of the likelihood over the two models are assumed finite. -/
+when there are eight or more observations: the model that it chooses has at most the dimension of
+the one that Akaike's chooses. The maxima of the likelihood over the two models are assumed finite.
+-/
 theorem finrank_le_of_criterion {J : Type*} {m : J → AffineSubspace ℝ (EuclideanSpace ℝ (Fin K))}
     (hn : 8 ≤ n) {x : Fin n → 𝓧} {j j' : J}
     (hne : ∀ i, ((m i : Set _) ∩ naturalSpace ν y).Nonempty)

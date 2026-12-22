@@ -350,8 +350,8 @@ theorem bayes_estimator_tendsto (hf : IsKoopmanDarmois ν y) [IsProbabilityMeasu
 
 /-! ### The leading term and the second-order term -/
 
-/-- (`s1:leading-term`) **The leading term is the maximum of the likelihood**: `S(Y, n, j) / n` tends
-to `sup (Y · θ - b(θ))` for fixed `Y` as in the proposition. -/
+/-- (`s1:leading-term`) **The leading term is the maximum of the likelihood**: `S(Y, n, j) / n`
+tends to `sup (Y · θ - b(θ))` for fixed `Y` as in the proposition. -/
 theorem tendsto_S_div (hf : IsKoopmanDarmois ν y) (hμ : IsModelPrior (naturalSpace ν y) m μ) {α : ℝ}
     (hα : 0 < α) (hθ₀ : θ₀ ∈ intrinsicInterior ℝ ((m : Set _) ∩ naturalSpace ν y))
     (hmax : IsMaxOn (fun θ ↦ ⟪Y, θ⟫ - b ν y θ) ((m : Set _) ∩ naturalSpace ν y) θ₀) :
@@ -377,9 +377,9 @@ theorem tendsto_S_div (hf : IsKoopmanDarmois ν y) (hμ : IsModelPrior (naturalS
   rw [abs_le]
   constructor <;> linarith [h4.1, h4.2]
 
-/-- (`s1:support`) **The leading term depends on the prior only through its support**: for an a priori
-distribution `μ` on the interior of the natural parameter space, `(1/n) log ∫ exp ((Y · θ - b(θ)) n)
-dμ(θ)` tends to the supremum of `Y · θ - b(θ)` over the support of `μ`. -/
+/-- (`s1:support`) **The leading term depends on the prior only through its support**: for an a
+priori distribution `μ` on the interior of the natural parameter space, `(1/n) log ∫ exp ((Y · θ -
+b(θ)) n) dμ(θ)` tends to the supremum of `Y · θ - b(θ)` over the support of `μ`. -/
 theorem leading_term_support (hf : IsKoopmanDarmois ν y) [IsProbabilityMeasure μ]
     (hμ : ∀ᵐ θ ∂μ, θ ∈ interior (naturalSpace ν y))
     (hbdd : BddAbove ((fun θ ↦ ⟪Y, θ⟫ - b ν y θ) '' (μ.support ∩ interior (naturalSpace ν y)))) :
@@ -436,8 +436,9 @@ theorem leading_term_support (hf : IsKoopmanDarmois ν y) [IsProbabilityMeasure 
 
 /-- (`s1:second-term`) **The second-order term reflects the singularities of the a priori
 distribution.** For the a priori distribution `∑ αⱼ μⱼ` and fixed `Y` as in the proposition, the
-logarithm of `∑ⱼ exp S(Y, n, j)`, the integral of the likelihood, is `n A - ½ k log n` up to a bounded
-amount, where `A` is the largest supremum and `k` the least dimension of a model that has it. -/
+logarithm of `∑ⱼ exp S(Y, n, j)`, the integral of the likelihood, is `n A - ½ k log n` up to a
+bounded amount, where `A` is the largest supremum and `k` the least dimension of a model that has
+it. -/
 theorem second_term (hf : IsKoopmanDarmois ν y) {J : Type*} [Fintype J]
     {m : J → AffineSubspace ℝ (EuclideanSpace ℝ (Fin K))} {α : J → ℝ≥0}
     {μ : J → Measure (EuclideanSpace ℝ (Fin K))}

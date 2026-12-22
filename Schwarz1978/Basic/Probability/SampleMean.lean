@@ -166,7 +166,8 @@ theorem tendstoInDistribution_normalizedSum (hT : Measurable T) (hL : MemLp T 2 
   have hLt : MemLp (fun z ↦ ⟪T z, t⟫) 2 P := by
     simp_rw [real_inner_comm t]
     exact hL.const_inner t
-  have hTt : Measurable fun z ↦ ⟪T z, t⟫ := (continuous_id.inner continuous_const).measurable.comp hT
+  have hTt : Measurable fun z ↦ ⟪T z, t⟫ :=
+    (continuous_id.inner continuous_const).measurable.comp hT
   have hmp := fun k : ℕ ↦ measurePreserving_eval_infinitePi (fun _ : ℕ ↦ P) k
   have hident : ∀ k : ℕ, IdentDistrib (fun ω : ℕ → 𝓧 ↦ ⟪T (ω k), t⟫) (fun ω : ℕ → 𝓧 ↦ ⟪T (ω 0), t⟫)
       (Measure.infinitePi fun _ : ℕ ↦ P) (Measure.infinitePi fun _ : ℕ ↦ P) := fun k ↦

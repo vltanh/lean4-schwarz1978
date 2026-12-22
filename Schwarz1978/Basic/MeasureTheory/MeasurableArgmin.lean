@@ -7,9 +7,9 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Sub
 /-!
 # Pointwise minimization of an integral over a finite set of choices
 
-For finitely many measurable functions `R j`, there is a measurable choice `δ` of an index that makes
-`R (δ x) x` least at each `x`. A measurable choice makes `∫ R (δ x) x` least among all measurable
-choices if and only if it makes `R (δ x) x` least for almost every `x`.
+For finitely many measurable functions `R j`, there is a measurable choice `δ` of an index that
+makes `R (δ x) x` least at each `x`. A measurable choice makes `∫ R (δ x) x` least among all
+measurable choices if and only if it makes `R (δ x) x` least for almost every `x`.
 
 ## Main results
 
