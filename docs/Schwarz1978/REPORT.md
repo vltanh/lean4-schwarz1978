@@ -22,14 +22,14 @@ Status of the formalization:
 | --- | --- |
 | Errors | The proposition can fail for those `Y` for which the maximum of the likelihood is not attained in the relative interior of the model (E3); "easily seen to attain its maximum" is false in general, and "strictly convex" should be "strictly concave" (E6); the strict inequalities of Lemma 3 fail at `θ₀` (E5); the remark on other losses fails for `Y` with ties (E2) |
 | Gaps | The proposition, for fixed `Y`, does not give the validity of the procedure for random observations (E1), nor the claim on Akaike's criterion (E7). Both claims hold under conditions (Section 4) |
-| Missing hypotheses | Listed with counterexamples in Section 4 |
+| Missing hypotheses | A maximum in the relative interior of the model; a statistic of which no linear function, except zero, is constant; for random observations, models that meet the relative interior of the parameter space; for the claim on Akaike's criterion, a model that contains another one (Section 4, with counterexamples) |
 | Redundant hypotheses | The a priori density need only be bounded near the maximum, and a few conditions of the setting are not needed by single results (Section 5) |
 | Use of cited results | The one result used in a proof is applied correctly, with the essential supremum (E4) |
 
 For the values of `Y` in the interior of the convex support of the statistic, and a regular family, the
-proposition and its lemmas are right, up to the point `θ₀` in Lemma 3. For an open natural parameter space the procedure
-is valid for large samples, by another argument than the paper's (E1). Akaike's criterion is not asymptotically optimal
-when one model contains another one (E7).
+proposition and its lemmas are right, up to the point `θ₀` in Lemma 3. For an open natural parameter space, the procedure
+is valid for large samples, by another argument than the paper's (E1), and Akaike's criterion is not asymptotically
+optimal when one model contains another one (E7).
 
 ## 2. Results from prior work and how the paper uses them
 
@@ -182,9 +182,9 @@ the true parameter, the logarithm of the largest observation `M` is of the order
 `(2L / t_M, -L / t_M²)`, with `L` about `log M + 2 log log M - log n`, whose exponential factor has its peak at `M`, gives `M` a
 probability of the order `1/n` and leaves those of the smaller integers nearly unchanged, so that the logarithm of the
 maximum of the likelihood exceeds its value at the origin by an amount of the order of `n`, more than the penalty `log n`. Schwarz's
-criterion then chooses the plane with a probability that tends to one, while the least mean loss tends to zero, as the
-rule that chooses the origin when `log M > √n` or when Schwarz's criterion does shows. (This example is not part of the
-Lean code.)
+criterion then chooses the plane with a probability that tends to one, while the least mean loss tends to zero: so does
+the mean loss of the rule that chooses the origin if `log M > √n` or if Schwarz's criterion chooses it. (This example is not
+part of the Lean code.)
 
 ## 5. Redundant hypotheses
 
@@ -226,7 +226,6 @@ Lean code.)
   normal a priori distribution on the line. A numerical integration gives the ratios 1.23, 1.55 and 2.05 for 100, 400 and
   1600 observations. The ratio for Schwarz's criterion is close to one for this a priori distribution, but not in general:
   with standard deviation 10 on the line it tends to about 1.7. (These computations are not part of the Lean code.)
-
 - "Leads to choosing the highest possible dimension" (p. 461) is read for nested models: the maximum of the likelihood over
   a model is at least that over each model it contains ([`maxLikelihood_mono`](../../Schwarz1978/Introduction.lean#L37)), and larger when the maximum over the larger model is not
   attained in the smaller one ([`maxLikelihood_lt`](../../Schwarz1978/Introduction.lean#L66)).
