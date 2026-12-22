@@ -148,12 +148,6 @@ theorem exists_ball_lt_exp (hf : IsKoopmanDarmois ν y)
   · refine (hball (by simpa [dist_eq_norm] using hlt.trans_le (min_le_right _ _))).trans ?_
     exact Real.exp_lt_exp.2 ((hbound θ hθ).1 hne (hlt.le.trans (min_le_left _ _))).1
 
-/-- The integral in `S(Y, n, j)`, without the factor `αⱼ`, over the whole space. -/
-theorem S_eq (hf : IsKoopmanDarmois ν y) (hμ : IsModelPrior (naturalSpace ν y) m μ) (α : ℝ)
-    (Y : EuclideanSpace ℝ (Fin K)) (n : ℕ) :
-    S ν y m α μ Y n = Real.log (α * ∫ θ, Real.exp ((⟪Y, θ⟫ - b ν y θ) * n) ∂μ) := by
-  rw [S, hμ.restrict_eq hf, integral_const_mul]
-
 theorem ae_exp_le (hf : IsKoopmanDarmois ν y) (hμ : IsModelPrior (naturalSpace ν y) m μ)
     (hmax : IsMaxOn (fun θ ↦ ⟪Y, θ⟫ - b ν y θ) ((m : Set _) ∩ naturalSpace ν y) θ₀) :
     ∀ᵐ θ ∂μ, Real.exp (⟪Y, θ⟫ - b ν y θ) ≤ Real.exp (⟪Y, θ₀⟫ - b ν y θ₀) :=
@@ -336,7 +330,7 @@ theorem proposition (hf : IsKoopmanDarmois ν y) (hμ : IsModelPrior (naturalSpa
     have hpos : 0 < ∫ θ, Real.exp ((⟪Y, θ⟫ - b ν y θ) * n) ∂μ :=
       integral_exp_pos (integrable_exp_mul hf hμ hmax n)
     simp only [hR]
-    rw [S_eq hf hμ, Real.log_mul hα.ne' hpos.ne']
+    rw [S_eq_log hf hμ, Real.log_mul hα.ne' hpos.ne']
     calc _ = |(Real.log (∫ θ, Real.exp ((⟪Y, θ⟫ - b ν y θ) * n) ∂μ) -
           (n * supLogLikelihood ν y m Y - finrank ℝ m.direction / 2 * Real.log n)) +
             Real.log α| := congrArg abs (by ring)

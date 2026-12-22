@@ -114,6 +114,12 @@ theorem IsModelPrior.restrict_eq (hf : IsKoopmanDarmois ν y)
     μ.restrict ((m : Set _) ∩ naturalSpace ν y) = μ :=
   Measure.restrict_eq_self_of_ae_mem (hμ.ae_mem hf)
 
+/-- The integral in `S(Y, n, j)`, without the factor `αⱼ`, over the whole space. -/
+theorem S_eq_log (hf : IsKoopmanDarmois ν y) (hμ : IsModelPrior (naturalSpace ν y) m μ) (α : ℝ)
+    (Y : EuclideanSpace ℝ (Fin K)) (n : ℕ) :
+    S ν y m α μ Y n = Real.log (α * ∫ θ, Real.exp ((⟪Y, θ⟫ - b ν y θ) * n) ∂μ) := by
+  rw [S, hμ.restrict_eq hf, integral_const_mul]
+
 /-- The density of the a priori distribution is bounded. -/
 theorem IsModelPrior.exists_le_smul (hf : IsKoopmanDarmois ν y)
     (hμ : IsModelPrior (naturalSpace ν y) m μ) :

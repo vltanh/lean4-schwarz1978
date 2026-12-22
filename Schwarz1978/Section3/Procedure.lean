@@ -236,7 +236,7 @@ theorem other_losses (hf : IsKoopmanDarmois ν y)
     (ofReal_integral_eq_lintegral_ofReal (hint l n)
       (Eventually.of_forall fun θ ↦ (Real.exp_pos _).le)).symm
   have hSI : ∀ l n, S ν y (m l) (α l) (μ l) Y n = Real.log (α l * I l n) := fun l n ↦
-    S_eq hf (hμ l) _ Y n
+    S_eq_log hf (hμ l) _ Y n
   -- the weights of the other models are small compared with that of `j`
   set N : ℝ := (Fintype.card J : ℝ) with hN
   have hNpos : 0 < N := by
