@@ -112,7 +112,8 @@ maximum. The proposition can fail in two ways:
 In the first case the terms of the expansion depend on the a priori distribution, against the last sentence of the
 abstract: if the probability of failure has the density `a u^(a-1)`, which as a density of the natural parameter is
 `a u^a (1 - u)`, bounded and positive, the integral is `a B(a, n + 1)`, and `S(Y, n)` is `-a log n` up to a bounded
-amount, for each `a > 0`. The proposition then holds for `a = ½` only. (This computation is not part of the Lean code.)
+amount, for each `a > 0`. The proposition then holds for `a = ½` only. (This computation is not part of the Lean
+code.) Lee (2026) makes the same observation for Dirichlet distributions (Section 10).
 
 The proposition holds when the maximum is attained at a point of the relative interior of the model `mⱼ ∩ Θ`
 ([`proposition`](../../Schwarz1978/Section3/Proposition.lean#L323)). When the natural parameter space is open, this is so exactly if no direction `v ≠ 0` of the model has
@@ -410,6 +411,13 @@ On the values of `Y` of E3, and on models where the coefficient of `log n` is an
   models](https://doi.org/10.1214/12-AOS974), published, study the Bayes factor of such models under conjugate a priori
   distributions, for fixed data on a face of the convex support, when the weight `α` of the a priori distribution tends to
   zero. It behaves like a power of `α` given by the dimensions of the faces (from the abstract).
+- A. Lee (2026), [Variance reduction methods for Dirichlet expectations](https://arxiv.org/abs/2604.04181), a preprint, extends
+  Laplace's method to Dirichlet distributions and maxima on a face of the simplex (Theorem 3.1). The power of `n` contains the
+  parameters of the distribution that belong to the zero coordinates. The text contrasts this with the criterion, which "relies
+  on the assumption of an interior mode of the likelihood" (p. 8). This is the first case of E3 for the multinomial family.
+- S. Lin (2017), [Ideal-theoretic strategies for asymptotic approximation of marginal likelihood
+  integrals](https://doi.org/10.18409/jas.v8i1.47), published ([arXiv:1003.5338](https://arxiv.org/abs/1003.5338)), finds the coefficients of `log n` and `log log n` for analytic
+  likelihoods and a priori densities from Newton polyhedra (Theorem 1.3), after S. Watanabe.
 - D. Rusakov and D. Geiger (2005), [Asymptotic model selection for naive Bayesian
   networks](https://jmlr.org/papers/v6/rusakov05a.html), and M. Drton and M. Plummer (2017), [A Bayesian information criterion
   for singular models](https://doi.org/10.1111/rssb.12187), published, treat stratified exponential families and models whose
@@ -479,8 +487,9 @@ and other related formalizations, all in Lean 4 and none of them used or built h
 - The expansion for the exceptional `Y`. When the maximum is not attained in the relative interior, the coefficient of `log n`
   need not be `½ kⱼ` and can depend on the a priori distribution (E3). The aim is the expansion of `S(Y, n, j)` for `Y` in a face
   of the convex support, or for a maximum at a boundary point of the natural parameter space, in terms of the face and of the
-  behavior of the a priori density. Hsiao (1997) treats a maximum at the boundary, and Letac and Massam (2012) the faces for
-  fixed data (Section 10).
+  behavior of the a priori density. For observations with finitely many values and conjugate a priori distributions it
+  follows from known theory (Lin 2017, and Lee 2026 for the simplex, Section 10). Hsiao (1997) treats a maximum at the
+  boundary.
 - A sharper notion of optimality. In the sense used here, every penalty `kⱼ cₙ` with `cₙ → ∞` and `cₙ / n → 0` is
   asymptotically optimal, so that the notion does not single out `½ log n` ([`tendsto_risk`](../../Schwarz1978/Section3/LargeSample.lean#L436)). The question is which penalties
   make the ratio to the least mean loss tend to one. For models without inclusions the answer depends on the a priori
