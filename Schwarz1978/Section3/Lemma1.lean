@@ -24,8 +24,8 @@ theorem exp_mul_eq (A l t : ℝ) (n : ℕ) :
   rw [← Real.exp_add]; ring_nf
 
 /-- **Lemma 1** (`lem:1`). If `Y · θ - b(θ)` is `A - λ ‖θ - θ₀‖²` and `μⱼ` is Lebesgue measure on
-`mⱼ`, the integral is `αⱼ (π / (n λ))^(kⱼ/2) e^(n A)`, the supremum is `A`, and the proposition holds
-with `R = ½ kⱼ log (π / λ) + log αⱼ`. -/
+`mⱼ`, the integral is `αⱼ (π / (n λ))^(kⱼ/2) e^(n A)`, the supremum is `A`, and the proposition
+holds with `R = ½ kⱼ log (π / λ) + log αⱼ`. -/
 theorem lemma1 {m : AffineSubspace ℝ (EuclideanSpace ℝ (Fin K))}
     {θ₀ : EuclideanSpace ℝ (Fin K)} (hθ₀ : θ₀ ∈ m) {α : ℝ} (hα : 0 < α) (A : ℝ) {l : ℝ}
     (hl : 0 < l) {n : ℕ} (hn : 0 < n) :

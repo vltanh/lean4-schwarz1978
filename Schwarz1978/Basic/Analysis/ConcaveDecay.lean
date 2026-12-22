@@ -15,8 +15,8 @@ the radius.
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A concave function that is at most `φ x₀ - δ` on the part of the sphere of radius `r` around `x₀`
-inside its domain is at most `φ x₀ - δ ‖x - x₀‖ / r` outside the sphere. -/
+/-- A concave function that is at most `φ x₀ - δ` on the part of the sphere of radius `r` around
+`x₀` inside its domain is at most `φ x₀ - δ ‖x - x₀‖ / r` outside the sphere. -/
 theorem ConcaveOn.le_sub_mul_norm_div {s : Set E} {φ : E → ℝ} (hφ : ConcaveOn ℝ s φ) {x₀ : E}
     (hx₀ : x₀ ∈ s) {r δ : ℝ} (hr : 0 < r)
     (hsphere : ∀ x ∈ s, ‖x - x₀‖ = r → φ x ≤ φ x₀ - δ) {x : E} (hx : x ∈ s)

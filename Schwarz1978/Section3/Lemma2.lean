@@ -98,9 +98,9 @@ theorem lemma2_indicator {U : Ω → ℝ} (hU : AEStronglyMeasurable U P) (h0 : 
     refine Real.log_le_log (hpos.trans_le (hle1 n)) ((hle2 n).trans (le_of_eq ?_))
     field_simp
 
-/-- **Lemma 2** (`lem:2`). If two bounded nonnegative random variables `U` and `V` agree where either
-exceeds `ρ`, for some `0 < ρ < sup U`, then `log E(Uⁿ) - log E(Vⁿ) → 0`. The supremum is the essential
-one. -/
+/-- **Lemma 2** (`lem:2`). If two bounded nonnegative random variables `U` and `V` agree where
+either exceeds `ρ`, for some `0 < ρ < sup U`, then `log E(Uⁿ) - log E(Vⁿ) → 0`. The supremum is the
+essential one. -/
 theorem lemma2 {U V : Ω → ℝ} (hU : AEMeasurable U P) (hV : AEMeasurable V P)
     (hU0 : ∀ᵐ ω ∂P, 0 ≤ U ω) (hV0 : ∀ᵐ ω ∂P, 0 ≤ V ω) {B : ℝ} (hUB : ∀ᵐ ω ∂P, U ω ≤ B)
     (hVB : ∀ᵐ ω ∂P, V ω ≤ B) {ρ : ℝ} (hρ : 0 < ρ) (hρU : ρ < essSup U P)

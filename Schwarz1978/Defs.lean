@@ -24,13 +24,14 @@ open scoped RealInnerProductSpace ENNReal NNReal
 
 variable {𝓧 : Type*} [MeasurableSpace 𝓧] {K : ℕ}
 
-/-- `b(θ) = log ∫ exp (θ · y(x)) dν(x)`, which makes `exp (θ · y(x) - b(θ))` a probability density with
-respect to `ν`. -/
+/-- `b(θ) = log ∫ exp (θ · y(x)) dν(x)`, which makes `exp (θ · y(x) - b(θ))` a probability density
+with respect to `ν`. -/
 noncomputable def b (ν : Measure 𝓧) (y : 𝓧 → EuclideanSpace ℝ (Fin K))
     (θ : EuclideanSpace ℝ (Fin K)) : ℝ :=
   Real.log (∫ x, Real.exp ⟪θ, y x⟫ ∂ν)
 
-/-- The natural parameter space `Θ`: the parameters for which `exp (θ · y(x))` has a finite integral. -/
+/-- The natural parameter space `Θ`: the parameters for which `exp (θ · y(x))` has a finite
+integral. -/
 def naturalSpace (ν : Measure 𝓧) (y : 𝓧 → EuclideanSpace ℝ (Fin K)) :
     Set (EuclideanSpace ℝ (Fin K)) :=
   {θ | Integrable (fun x ↦ Real.exp ⟪θ, y x⟫) ν}
@@ -51,7 +52,9 @@ noncomputable def average (y : 𝓧 → EuclideanSpace ℝ (Fin K)) {n : ℕ} (x
   (n : ℝ)⁻¹ • ∑ i, y (x i)
 
 /-- The base measure and the statistic of a Koopman–Darmois family with a `K`-dimensional statistic:
-no linear function of `y`, except zero, is constant almost everywhere. -/
+the measure is not zero, the statistic is measurable, and no linear function of it, except zero, is
+constant almost everywhere. The last condition makes the covariance matrix of `y` positive definite,
+as the paper uses it on p. 463. -/
 structure IsKoopmanDarmois (ν : Measure 𝓧) (y : 𝓧 → EuclideanSpace ℝ (Fin K)) : Prop where
   ne_zero : ν ≠ 0
   measurable : Measurable y
@@ -70,13 +73,15 @@ structure IsModelPrior (Θ : Set (EuclideanSpace ℝ (Fin K)))
     (∃ C : ℝ≥0, ∀ θ ∈ (m : Set _) ∩ Θ, g θ ≤ C) ∧
     ∀ θ ∈ (m : Set _) ∩ Θ, ∃ c : ℝ≥0, 0 < c ∧ ∀ᶠ θ' in 𝓝[(m : Set _) ∩ Θ] θ, c ≤ g θ'
 
-/-- `S(Y, n, j) = log ∫ αⱼ exp ((Y · θ - b(θ)) n) dμⱼ(θ)`, the integral over the model `mⱼ ∩ Θ`. -/
+/-- `S(Y, n, j) = log ∫ αⱼ exp ((Y · θ - b(θ)) n) dμⱼ(θ)`, the integral over the model `mⱼ ∩ Θ`. Its
+value is `0` if the integral diverges. -/
 noncomputable def S (ν : Measure 𝓧) (y : 𝓧 → EuclideanSpace ℝ (Fin K))
     (m : AffineSubspace ℝ (EuclideanSpace ℝ (Fin K))) (α : ℝ)
     (μ : Measure (EuclideanSpace ℝ (Fin K))) (Y : EuclideanSpace ℝ (Fin K)) (n : ℕ) : ℝ :=
   Real.log (∫ θ in (m : Set _) ∩ naturalSpace ν y, α * Real.exp ((⟪Y, θ⟫ - b ν y θ) * n) ∂μ)
 
-/-- The supremum of `Y · θ - b(θ)` over the model `m ∩ Θ`. -/
+/-- The supremum of `Y · θ - b(θ)` over the model `m ∩ Θ`. Its value is `0` if the function is
+unbounded. -/
 noncomputable def supLogLikelihood (ν : Measure 𝓧) (y : 𝓧 → EuclideanSpace ℝ (Fin K))
     (m : AffineSubspace ℝ (EuclideanSpace ℝ (Fin K))) (Y : EuclideanSpace ℝ (Fin K)) : ℝ :=
   sSup ((fun θ ↦ ⟪Y, θ⟫ - b ν y θ) '' ((m : Set _) ∩ naturalSpace ν y))
@@ -95,15 +100,16 @@ noncomputable def criterion (ν : Measure 𝓧) (y : 𝓧 → EuclideanSpace ℝ
 variable {J : Type*} [Fintype J]
 
 /-- The mean loss of a rule `δ` that guesses a model from `n` observations. The model `j` has the
-probability `αⱼ`, the parameter `θ` has the law `μⱼ` given the model, the observations are independent
-with the density `f(x, θ)`, and `L j θ i` is the loss for the guess `i`. -/
+probability `αⱼ`, the parameter `θ` has the law `μⱼ` given the model, the observations are
+independent with the density `f(x, θ)`, and `L j θ i` is the loss for the guess `i`. The weights
+`αⱼ` need not sum to one. -/
 noncomputable def risk (ν : Measure 𝓧) (y : 𝓧 → EuclideanSpace ℝ (Fin K)) (α : J → ℝ≥0)
     (μ : J → Measure (EuclideanSpace ℝ (Fin K)))
     (L : J → EuclideanSpace ℝ (Fin K) → J → ℝ≥0∞) {n : ℕ} (δ : (Fin n → 𝓧) → J) : ℝ≥0∞ :=
   ∑ j, α j * ∫⁻ θ, ∫⁻ x, L j θ (δ x) ∂(Measure.pi fun _ : Fin n ↦ law ν y θ) ∂(μ j)
 
-/-- A loss function that vanishes for the right guess and stays between two fixed positive bounds for
-all wrong ones. -/
+/-- A loss function that vanishes for the right guess and stays between two fixed positive bounds
+for all wrong ones. -/
 structure IsBoundedLoss (L : J → EuclideanSpace ℝ (Fin K) → J → ℝ≥0∞) : Prop where
   measurable : ∀ j i, Measurable fun θ ↦ L j θ i
   right : ∀ j θ, L j θ j = 0
@@ -118,7 +124,8 @@ def IsBayesSolution (ν : Measure 𝓧) (y : 𝓧 → EuclideanSpace ℝ (Fin K)
   Measurable δ ∧ ∀ δ' : (Fin n → 𝓧) → J, Measurable δ' → risk ν y α μ L δ ≤ risk ν y α μ L δ'
 
 /-- A procedure, that is, a rule for each number `n` of observations, is asymptotically optimal if
-its mean loss exceeds the least one by an amount that tends to zero. -/
+its mean loss exceeds the least one by an amount that tends to zero. The paper uses the term without
+a definition. This is a weak reading, so that a procedure that fails it is far from optimal. -/
 def IsAsymptoticallyOptimal (ν : Measure 𝓧) (y : 𝓧 → EuclideanSpace ℝ (Fin K)) (α : J → ℝ≥0)
     (μ : J → Measure (EuclideanSpace ℝ (Fin K)))
     (L : J → EuclideanSpace ℝ (Fin K) → J → ℝ≥0∞) (δ : ∀ n : ℕ, (Fin n → 𝓧) → J) : Prop :=

@@ -8,16 +8,16 @@ public import Schwarz1978.Basic.Probability.ExponentialFamily.Basic
 /-!
 # Exponential families: when the likelihood attains its maximum
 
-For a vector `Y`, the function `θ ↦ ⟪Y, θ⟫ - b θ` on the natural parameter space is, up to the factor
-`n`, the log-likelihood of `n` observations whose statistic has the average `Y`. It attains its maximum
-if and only if no nonzero vector `v` satisfies `⟪v, T x⟫ ≤ ⟪v, Y⟫` for almost all `x`: the point `Y`
-lies on no supporting hyperplane of the distribution of the statistic, and not beyond one.
+For a vector `Y`, the function `θ ↦ ⟪Y, θ⟫ - b θ` on the natural parameter space is, up to the
+factor `n`, the log-likelihood of `n` observations whose statistic has the average `Y`. It attains
+its maximum if and only if no nonzero vector `v` satisfies `⟪v, T x⟫ ≤ ⟪v, Y⟫` for almost all `x`:
+the point `Y` lies on no supporting hyperplane of the distribution of the statistic, and not beyond
+one.
 
 The sufficiency needs no assumption on the family. The proof minimizes the lower semicontinuous
-function `θ ↦ ∫ exp ⟪θ, T x - Y⟫ dν(x)`, with values in `[0, ∞]`: along a sequence of parameters that
-tends to infinity without increasing it, a limit direction `v` would have `⟪v, T x⟫ ≤ ⟪v, Y⟫` almost
-everywhere.
--/
+function `θ ↦ ∫ exp ⟪θ, T x - Y⟫ dν(x)`, with values in `[0, ∞]`: along a sequence of parameters
+that tends to infinity without increasing it, a limit direction `v` would have `⟪v, T x⟫ ≤ ⟪v, Y⟫`
+almost everywhere. -/
 
 @[expose] public section
 
@@ -100,8 +100,8 @@ theorem invLikelihood_segment_le (hT : AEStronglyMeasurable T ν) {B : ℝ≥0�
 
 variable [FiniteDimensional ℝ E]
 
-/-- If no nonzero `v` has `⟪v, T x⟫ ≤ ⟪v, Y⟫` for almost all `x`, the parameters with at least a given
-likelihood form a bounded set. -/
+/-- If no nonzero `v` has `⟪v, T x⟫ ≤ ⟪v, Y⟫` for almost all `x`, the parameters with at least a
+given likelihood form a bounded set. -/
 theorem isBounded_invLikelihood_le (hT : AEStronglyMeasurable T ν)
     (hY : ∀ v : E, v ≠ 0 → ¬ ∀ᵐ x ∂ν, ⟪v, T x⟫ ≤ ⟪v, Y⟫)
     (h₁ : θ₁ ∈ naturalParameterSpace ν T) :
@@ -173,8 +173,8 @@ theorem isBounded_invLikelihood_le (hT : AEStronglyMeasurable T ν)
   rw [htop.liminf_eq] at hx
   exact lt_irrefl _ hx
 
-/-- **Existence of the maximum of the likelihood.** If no nonzero `v` has `⟪v, T x⟫ ≤ ⟪v, Y⟫` for almost
-all `x`, then `θ ↦ ⟪Y, θ⟫ - b θ` attains its maximum on the natural parameter space. -/
+/-- **Existence of the maximum of the likelihood.** If no nonzero `v` has `⟪v, T x⟫ ≤ ⟪v, Y⟫` for
+almost all `x`, then `θ ↦ ⟪Y, θ⟫ - b θ` attains its maximum on the natural parameter space. -/
 theorem exists_isMaxOn [NeZero ν] (hT : AEStronglyMeasurable T ν)
     (hY : ∀ v : E, v ≠ 0 → ¬ ∀ᵐ x ∂ν, ⟪v, T x⟫ ≤ ⟪v, Y⟫)
     (hne : (naturalParameterSpace ν T).Nonempty) :

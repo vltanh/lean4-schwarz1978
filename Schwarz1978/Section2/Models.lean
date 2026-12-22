@@ -182,8 +182,8 @@ theorem IsModelPrior.exists_smul_le (hf : IsKoopmanDarmois ν y)
           le_rfl
     _ = μ := hg.symm
 
-/-- (`s2:orthogonal`) **Mutual orthogonality**: the a priori distributions for two distinct models are
-mutually singular. -/
+/-- (`s2:orthogonal`) **Mutual orthogonality**: the a priori distributions for two distinct models
+are mutually singular. -/
 theorem mutuallySingular_prior (hf : IsKoopmanDarmois ν y)
     {m₁ m₂ : AffineSubspace ℝ (EuclideanSpace ℝ (Fin K))}
     {μ₁ μ₂ : Measure (EuclideanSpace ℝ (Fin K))} (h₁ : IsModelPrior (naturalSpace ν y) m₁ μ₁)

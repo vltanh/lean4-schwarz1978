@@ -9,16 +9,15 @@ public import Schwarz1978.Basic.Probability.ExponentialFamily.Restrict
 
 At an interior point `θ` of the natural parameter space of a family whose statistic satisfies no
 affine relation, the log-partition function minus its linear part at `θ` lies between two positive
-multiples of `‖h‖²` for small `h`, and grows at least linearly in `‖h‖` for the others. The same holds
-along a subspace `D`, for a parameter `θ₀` that is only interior relative to `θ₀ + D`.
+multiples of `‖h‖²` for small `h`, and grows at least linearly in `‖h‖` for the others. The same
+holds along a subspace `D`, for a parameter `θ₀` that is only interior relative to `θ₀ + D`.
 
 ## Main results
 
 * `ExponentialFamily.exists_bounds`: the bounds at an interior point, with the mean as the slope.
 * `ExponentialFamily.exists_bounds_submodel`: the bounds along `θ₀ + D`.
-* `ExponentialFamily.exists_bounds_of_isMaxOn`: the bounds for `⟪Y, θ⟫ - b(θ)` around the point where
-  it is largest on `θ₀ + D`.
--/
+* `ExponentialFamily.exists_bounds_of_isMaxOn`: the bounds for `⟪Y, θ⟫ - b(θ)` around the point
+  where it is largest on `θ₀ + D`. -/
 
 @[expose] public section
 
@@ -78,7 +77,8 @@ theorem full_restrictStatistic (D : Submodule ℝ E)
   simp_rw [inner_restrictStatistic]
   exact hfull v (by simpa using hv) c
 
-/-- **The bounds along a subspace** `D`, for a parameter `θ₀` that is interior relative to `θ₀ + D`. -/
+/-- **The bounds along a subspace** `D`, for a parameter `θ₀` that is interior relative to `θ₀ + D`.
+-/
 theorem exists_bounds_submodel [NeZero ν] (hT : AEStronglyMeasurable T ν)
     (hfull : ∀ v : E, v ≠ 0 → ∀ c : ℝ, ¬ ∀ᵐ x ∂ν, ⟪v, T x⟫ = c) (D : Submodule ℝ E)
     (h₀ : θ₀ ∈ naturalParameterSpace ν T) {r₀ : ℝ} (hr₀ : 0 < r₀)
@@ -117,8 +117,8 @@ theorem exists_bounds_submodel [NeZero ν] (hT : AEStronglyMeasurable T ν)
 
 /-- **The bounds around a maximum.** If `⟪Y, θ⟫ - b(θ)` is largest on `θ₀ + D` at `θ₀`, which is
 interior relative to `θ₀ + D`, it lies below its maximum by an amount between two positive multiples
-of the square of the distance to `θ₀` near `θ₀`, and by at least a multiple of the distance away from
-`θ₀`. -/
+of the square of the distance to `θ₀` near `θ₀`, and by at least a multiple of the distance away
+from `θ₀`. -/
 theorem exists_bounds_of_isMaxOn [NeZero ν] (hT : AEStronglyMeasurable T ν)
     (hfull : ∀ v : E, v ≠ 0 → ∀ c : ℝ, ¬ ∀ᵐ x ∂ν, ⟪v, T x⟫ = c) (D : Submodule ℝ E)
     (h₀ : θ₀ ∈ naturalParameterSpace ν T) {r₀ : ℝ} (hr₀ : 0 < r₀)

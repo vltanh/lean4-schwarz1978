@@ -13,18 +13,18 @@ public import Schwarz1978.Basic.Probability.ExponentialFamily.Basic
 # Exponential families: the derivatives of the log-partition function
 
 In the interior of the natural parameter space of a finite-dimensional statistic, the statistic has
-exponential moments, the integrals `∫ exp ⟪θ, T x⟫ g(x) dν(x)` can be differentiated under the integral
-sign, the first derivative of the log-partition function is the mean of the statistic, and the second
-is its covariance.
+exponential moments, the integrals `∫ exp ⟪θ, T x⟫ g(x) dν(x)` can be differentiated under the
+integral sign, the first derivative of the log-partition function is the mean of the statistic, and
+the second is its covariance.
 
 ## Main results
 
 * `ExponentialFamily.exists_integrable_exp_add_norm`: exponential moments in the interior.
 * `ExponentialFamily.hasFDerivAt_logPartition`: the gradient is the mean.
-* `ExponentialFamily.hasFDerivAt_mean`: the matrix of the second derivatives is the covariance matrix.
-* `ExponentialFamily.exists_quadratic_bounds`: Taylor's formula of the second order, as two quadratic
-  bounds near a point.
--/
+* `ExponentialFamily.hasFDerivAt_mean`: the matrix of the second derivatives is the covariance
+  matrix.
+* `ExponentialFamily.exists_quadratic_bounds`: Taylor's formula of the second order, as two
+  quadratic bounds near a point. -/
 
 @[expose] public section
 

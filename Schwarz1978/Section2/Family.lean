@@ -7,8 +7,8 @@ public import Schwarz1978.Defs
 /-!
 # The Koopman–Darmois family (Section 2, p. 462)
 
-The observations have the density `f(x, θ) = exp (θ · y(x) - b(θ))`. The definitions of the paper are
-those of `Schwarz1978.Basic.Probability.ExponentialFamily` for the space `ℝᴷ`.
+The observations have the density `f(x, θ) = exp (θ · y(x) - b(θ))`. The definitions of the paper
+are those of `Schwarz1978.Basic.Probability.ExponentialFamily` for the space `ℝᴷ`.
 
 ## Main results
 
@@ -41,8 +41,8 @@ theorem IsKoopmanDarmois.neZero (hf : IsKoopmanDarmois ν y) : NeZero ν := ⟨h
 theorem IsKoopmanDarmois.aestronglyMeasurable (hf : IsKoopmanDarmois ν y) :
     AEStronglyMeasurable y ν := hf.measurable.aestronglyMeasurable
 
-/-- (`s2:convex`) The natural parameter space `Θ` is a convex subset of the `K`-dimensional Euclidean
-space. -/
+/-- (`s2:convex`) The natural parameter space `Θ` is a convex subset of the `K`-dimensional
+Euclidean space. -/
 theorem convex_naturalSpace (hf : IsKoopmanDarmois ν y) : Convex ℝ (naturalSpace ν y) :=
   convex_naturalParameterSpace hf.aestronglyMeasurable
 

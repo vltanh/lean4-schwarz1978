@@ -62,8 +62,8 @@ theorem variance_inner_pos [NeZero ν] (hT : AEStronglyMeasurable T ν)
   have hae := (evariance_eq_zero_iff hL.aemeasurable).1 hev
   exact hfull v hv _ ((absolutelyContinuous_tilted (interior_subset hθ)).ae_le hae)
 
-/-- There are positive `λ₁`, `λ₂` such that all the eigenvalues of the covariance matrix lie strictly
-between `2 λ₂` and `2 λ₁`. -/
+/-- There are positive `λ₁`, `λ₂` such that all the eigenvalues of the covariance matrix lie
+strictly between `2 λ₂` and `2 λ₁`. -/
 theorem exists_eigenvalue_bounds [NeZero ν] (hT : AEStronglyMeasurable T ν)
     (hfull : ∀ v : E, v ≠ 0 → ∀ c : ℝ, ¬ ∀ᵐ x ∂ν, ⟪v, T x⟫ = c)
     (hθ : θ ∈ interior (naturalParameterSpace ν T)) :
@@ -88,9 +88,9 @@ theorem exists_eigenvalue_bounds [NeZero ν] (hT : AEStronglyMeasurable T ν)
         have : 0 < ‖v‖ ^ 2 := by positivity
         nlinarith
 
-/-- **The Taylor expansion of the log-partition function.** If `2 λ₁` and `2 λ₂` are larger and smaller
-than all the eigenvalues of the covariance matrix at `θ`, then near `θ` the log-partition function
-minus its linear part lies strictly between `λ₂ ‖h‖²` and `λ₁ ‖h‖²`. -/
+/-- **The Taylor expansion of the log-partition function.** If `2 λ₁` and `2 λ₂` are larger and
+smaller than all the eigenvalues of the covariance matrix at `θ`, then near `θ` the log-partition
+function minus its linear part lies strictly between `λ₂ ‖h‖²` and `λ₁ ‖h‖²`. -/
 theorem eventually_quadratic_bounds [NeZero ν] (hT : AEStronglyMeasurable T ν)
     (hθ : θ ∈ interior (naturalParameterSpace ν T)) {l₁ l₂ : ℝ}
     (hl : ∀ v : E, v ≠ 0 →
