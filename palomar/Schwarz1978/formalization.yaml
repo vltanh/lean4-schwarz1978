@@ -96,13 +96,16 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: AUTOMODELS
-      framework: "Claude Code 2.1.335, in the VS Code extension"
+      models: ["claude-opus-5-6", "claude-haiku-5-5"]
+      framework: "Claude Code 2.1.354, in the VS Code extension"
       tool_setup: >-
         The formalize-math-paper skill, version 4.8.2
-        (https://github.com/vltanh/formalize-math-paper): AUTOSETUP
+        (https://github.com/vltanh/formalize-math-paper): a main session that read the paper, wrote the
+        statements, the proofs and the documents, and 6 sub-agents (at most 2 at once) for the
+        independent reviews of the statements, the proofs, the findings and the literature, an attempt to
+        read a web page, and a check of ideas for further work.
       cost:
-        wall_time: "AUTOTIME"
+        wall_time: "1.6 hours to the audited formalization"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: >-
@@ -145,7 +148,11 @@ fidelity:
 
 review:
   status: "agent-reviewed"
-  reviewers: AUTOREVIEWERS
+  reviewers:
+    - "Claude Opus 5.6 sub-agent: the statements and the Challenge, against the pages of the journal"
+    - "Claude Opus 5.6 sub-agent: the proofs, against the paper's arguments"
+    - "Claude Opus 5.6 sub-agent: the findings, the departures and the README, against the paper and the Lean code"
+    - "Claude Opus 5.6 sub-agent: the report's account of the literature, against the sources"
   notes: >-
     Independent agents checked the statements against the pages of the journal, compared the proofs with the
     paper's arguments, and checked the findings and the account of the literature. No person has reviewed
