@@ -76,7 +76,8 @@ approximated up to a bounded amount ([`penalty_bounded_iff`](../../Schwarz1978/S
 The claim holds for random observations: the mean loss of the procedure exceeds the least one by an amount that tends to
 zero ([`schwarz_asymptotically_optimal`](../../Schwarz1978/Section3/LargeSample.lean#L487)), if every model meets the relative interior of the natural parameter space
 (Section 4). Since the least mean loss tends to zero itself, this says that the mean loss of the procedure does, and it
-holds for every penalty `kⱼ cₙ` with `cₙ → ∞` and `cₙ / n → 0` ([`tendsto_risk`](../../Schwarz1978/Section3/LargeSample.lean#L436)). Haughton (1988) closed the gap in another way, by an expansion with bounds that are uniform for `Y` near
+holds for every penalty `kⱼ cₙ` with `cₙ → ∞` and `cₙ / n → 0` ([`tendsto_risk`](../../Schwarz1978/Section3/LargeSample.lean#L436)). Haughton (1988) and Dudley and
+Haughton (1997) closed the gap for parameters in the interior of `Θ`, by expansions with bounds that are uniform for `Y` near
 the mean of the statistic (Section 10).
 
 ### E2. Other loss functions (p. 462)
@@ -255,7 +256,8 @@ and the number `ρ` comes from the quadratic bound on a sphere around `θ₀` an
 An example for the first row: let the statistic have two independent components, one of the family of `x⁻⁴ dx` on `(1, ∞)`
 (E3) and one normal with variance 1, so that `Θ = (-∞, 0] × ℝ`, and let one of the models be the diagonal
 `{(t, t)}`. For the true parameter `(-ε, 5)` and `Y` near the mean of the statistic, the maximum over the diagonal is
-attained only at its boundary point `t = 0`, where the slope is positive. (This example is not part of the Lean code.)
+attained only at its boundary point `t = 0`, where the slope is positive. (This example is not part of the Lean code.) Dudley and
+Haughton (1997) also treat the models that do not contain the true parameter by bounds for probabilities (Section 10).
 
 ## 8. What each result depends on
 
@@ -311,91 +313,159 @@ differences, each with its reason, are in [`route_differences.tsv`](route_differ
 
 Searched on 2026-12-22: the web, Crossref, OpenAlex, arXiv and GitHub, for the works that the paper cites, works that
 cite it and treat its proof or its claims, errata, and formalizations. The paper has tens of thousands of citations. The
-works below are those that bear most directly on its proposition, its procedure and its claim on Akaike's criterion. Where
-only the abstract was read, the entry says so. No erratum was found.
+works below are those that bear most directly on its proposition, its procedure and its claim on Akaike's criterion. Each
+entry says when it rests on the abstract, on bibliographic data or on another work. No erratum was found.
 
 ### Before the paper
 
-- H. Akaike (1974), [A new look at the statistical model identification](https://doi.org/10.1109/tac.1974.1100705), published,
-  introduced the criterion with which the paper compares its own: the maximum of the logarithm of the likelihood minus the
-  number of parameters. H. Tong (1975), [Determination of the order of a Markov chain by Akaike's information
-  criterion](https://doi.org/10.2307/3212863), published, applied it to Markov chains.
-- G. Schwarz (1969), [A second-order approximation to optimal sampling regions](https://doi.org/10.1214/aoms/1177697828),
-  and (1971), [A sequential Student test](https://doi.org/10.1214/aoms/1177693328), published, are the author's earlier
-  works on expansions for Bayes procedures in sequential testing, from which the paper takes the idea that the second term
-  shows the singularities of the a priori distribution.
+- H. Jeffreys, *Theory of Probability* (1939, p. 194), finds that the Bayes factor for a hypothesis without a new parameter
+  has a factor that "increases like `n^(1/2)`", so that the critical value of the estimate, in units of its standard error,
+  depends on `√(log n)` (quoted in E.-J. Wagenmakers and A. Ly, [History and nature of the Jeffreys–Lindley
+  paradox](https://arxiv.org/abs/2111.10191)). For one parameter this is the term `½ log n` of the proposition.
+- H. Rubin and J. Sethuraman (1965), *Bayes risk efficiency*, Sankhyā Ser. A 27, 347-356, published, puts the boundary of the
+  test with the least mean loss at the distance `√(log n / n)` from the hypothesis (not read; according to the preprint of
+  Datta, Polson, Sokolov and Zantedeschi below).
 - C. S. Wallace and D. M. Boulton (1968), [An information measure for
   classification](https://doi.org/10.1093/comjnl/11.2.185), published, chose the number of classes by the length of a
   two-part description of the data. The paper does not mention it.
+- G. Schwarz (1969), [A second-order approximation to optimal sampling regions](https://doi.org/10.1214/aoms/1177697828),
+  and (1971), [A sequential Student test](https://doi.org/10.1214/aoms/1177693328), published, are the author's earlier
+  works on Bayes procedures in sequential testing. The paper takes from them the idea that the second term shows the
+  singularities of the a priori distribution (not read; according to the paper, p. 461).
+- H. Akaike (1974), [A new look at the statistical model identification](https://doi.org/10.1109/tac.1974.1100705), published,
+  gives the criterion with which the paper compares its own: up to the factor -2, the maximum of the logarithm of the
+  likelihood minus the number of parameters. H. Tong (1975), [Determination of the order of a Markov chain by Akaike's
+  information criterion](https://doi.org/10.2307/3212863), published, applied it to Markov chains (from its title and the
+  paper).
+- R. Shibata (1976), [Selection of the order of an autoregressive model by Akaike's information
+  criterion](https://doi.org/10.1093/biomet/63.1.117), published, obtains the asymptotic distribution of the order that
+  Akaike's criterion selects for autoregressions (from the abstract). The paper does not mention it.
 
 ### Concurrent work
 
 - J. Rissanen (1978), [Modeling by shortest data description](https://doi.org/10.1016/0005-1098(78)90005-5), published in
-  September 1978, arrives at a criterion for the structure of linear time series models with a term of `½ log N` for each
-  parameter, from the length of a description of the data and the parameters. Schwarz's paper was received in August
-  1976 and appeared in March 1978. Neither cites the other.
+  September 1978 and received in July 1976, a month before Schwarz's paper, which appeared in March 1978. From the length
+  of a description of the data and the parameters it obtains a criterion for the structure of linear time series models. On
+  the scale of the logarithm of the likelihood it has a term of `½ log N` for each parameter, and a further term with the
+  second derivatives of the logarithm of the residual variance. Rissanen cites Schwarz's paper, and says that without the
+  further term the two criteria "virtually coincide" (p. 471). Schwarz does not cite him.
 - R. L. Kashyap (1977), [A Bayesian comparison of different classes of dynamic models using empirical
-  data](https://doi.org/10.1109/tac.1977.1101594), published in October 1977, compares classes of models of time series by
-  their a posteriori probabilities. Only its title and bibliographic data were seen.
+  data](https://doi.org/10.1109/tac.1977.1101594), published in October 1977, computes the a posteriori probabilities of
+  classes of difference equations that are linear in their parameters. The rule with the least mean loss "is asymptotically
+  consistent and gives a quantitative explanation for the 'principle of parsimony'" (from the abstract).
+- H. Akaike (1977), *On entropy maximization principle*, in *Applications of Statistics* (P. R. Krishnaiah, ed.),
+  published, has a criterion with a penalty of the order of `log n` for each parameter (not read; according to E. J. Hannan
+  (1980), [The estimation of the order of an ARMA process](https://doi.org/10.1214/aos/1176345144), p. 1072).
 - H. Akaike (1978), [A Bayesian analysis of the minimum AIC procedure](https://doi.org/10.1007/BF02480194), published,
   shows by a simple example that the minimum AIC procedure has an optimality of a minimax type (from the abstract).
 
 ### Since the paper
 
+On the expansion and the procedure:
+
 - D. M. A. Haughton (1988), [On the choice of a model to fit data from an exponential
   family](https://doi.org/10.1214/aos/1176350709), published, makes the proposition "more specific" and extends it to
   curved models. The expansion includes the next term and has "uniform bounds for `Y` in a compact neighborhood of `∇b(θ)`",
   where `θ` is the true parameter, and the criterion with the three leading terms chooses the correct model with a
-  probability that tends to one (from the abstract). This closes the gap of E1. The neighborhood of an interior mean value
-  excludes the values of `Y` of E3.
+  probability that tends to one (from the abstract). The paper also proves this for Schwarz's criterion (according to Dudley
+  and Haughton). A small enough neighborhood of an interior mean value excludes the values of `Y` of E3.
+- R. M. Dudley and D. Haughton (1997), [Information criteria for multiple data sets and restricted
+  parameters](https://www3.stat.sinica.edu.tw/statistica/oldpdf/A7n22.pdf), published, proves in its Theorem 4.1 that for
+  random observations from an exponential family, with the true parameter in the interior of `Θ`, the logarithm of the a
+  posteriori probability of a model that contains this parameter is Schwarz's criterion up to a term common to all models and
+  an amount that is bounded in probability, and that the other models are chosen with a probability that tends to zero exponentially. The models
+  may be curved, and may have a boundary on which the maximum is attained, if they are not too thin there. This closes the
+  gap of E1 for these parameters. The proof treats the models that do not contain the true parameter separately, by bounds for
+  probabilities, as the formalization does (Section 7). The article only sketches it. The article also remarks (p. 275) that
+  the model "that is a posteriori most probable" has to be read as the one with the highest a posteriori probability of being
+  the smallest model that contains the parameter.
+- D. S. Poskitt (1987), [Precision, complexity and Bayesian model
+  determination](https://doi.org/10.1111/j.2517-6161.1987.tb01691.x), published, derives a criterion from a Bayes decision rule
+  and shows its consistency (from the abstract), with a similar expansion and "a general utility function" (according to Dudley
+  and Haughton), which bears on E2.
+- R. E. Kass and L. Wasserman (1995), [A reference Bayesian test for nested hypotheses and its relationship to the Schwarz
+  criterion](https://doi.org/10.2307/2291327), published, find an a priori distribution, normal with the information of one
+  observation, for which the criterion approximates the logarithm of the Bayes factor of nested hypotheses with an error of
+  the order `n^(-1/2)` in probability, instead of a bounded one (from the abstract). R. E. Kass and A. E. Raftery (1995),
+  [Bayes factors](https://doi.org/10.1080/01621459.1995.10476572), published, review the subject (from the abstract).
+- J. E. Cavanaugh and A. A. Neath (1999), [Generalizing the derivation of the Schwarz information
+  criterion](https://doi.org/10.1080/03610929908832282), published, derive the criterion without the assumption of an
+  exponential family (from the abstract).
+- J. Datta, N. G. Polson, V. Sokolov and D. Zantedeschi (2026), [A new look at Bayesian testing](https://arxiv.org/abs/2602.11132), a
+  preprint, treat the threshold of Bayes tests for regular models of one parameter and its scale `√(log n / n)`, after Rubin and
+  Sethuraman, and connect it with Schwarz's penalty. M. Bogdan, A. Chakrabarti, F. Frommlet and J. K. Ghosh (2011),
+  [Asymptotic Bayes-optimality under sparsity of some multiple testing procedures](https://arxiv.org/abs/1002.3501),
+  published, characterize the thresholds for which the ratio of the mean loss to the least one tends to one, for many tests
+  of normal means. Both bear on the sharper notion of optimality of Section 11.
+
+On the values of `Y` of E3, and on models where the coefficient of `log n` is another one:
+
+- C. K. Hsiao (1997), [Approximate Bayes factors when a mode occurs on the
+  boundary](https://doi.org/10.1080/01621459.1997.10474017), published, gives Laplace's method for a maximum at the boundary of
+  the parameter space and "a modification to the Schwarz criterion" (from the abstract), the subject of the second case of E3.
+- S. E. Fienberg and A. Rinaldo (2012), [Maximum likelihood estimation in log-linear
+  models](https://doi.org/10.1214/12-AOS986), published, give necessary and sufficient conditions for the maximum of the likelihood
+  to be attained for log-linear models of contingency tables, the question behind E3 and E6 for these exponential families.
+- G. Letac and H. Massam (2012), [Bayes factors and the geometry of discrete hierarchical loglinear
+  models](https://doi.org/10.1214/12-AOS974), published, study the Bayes factor of such models under conjugate a priori
+  distributions, for fixed data on a face of the convex support, when the weight `α` of the a priori distribution tends to
+  zero. It behaves like a power of `α` given by the dimensions of the faces (from the abstract).
+- D. Rusakov and D. Geiger (2005), [Asymptotic model selection for naive Bayesian
+  networks](https://jmlr.org/papers/v6/rusakov05a.html), and M. Drton and M. Plummer (2017), [A Bayesian information criterion
+  for singular models](https://doi.org/10.1111/rssb.12187), published, treat stratified exponential families and models whose
+  Fisher information matrix may fail to be invertible. There the coefficient of `log n` can differ from half the dimension.
+
+On the choice of the model and on Akaike's criterion:
+
 - M. Stone (1979), [Comments on model selection criteria of Akaike and
   Schwarz](https://doi.org/10.1111/j.2517-6161.1979.tb01084.x), published, shows that "the comparison of the model selection
   criteria of Akaike and Schwarz is sensitive to the type of asymptotic analysis adopted" (from the abstract), which
   bears on E7.
+- M. Woodroofe (1982), [On model selection and the arc sine laws](https://doi.org/10.1214/aos/1176345983), published, finds for
+  nested models that "a popular technique may be expected to include about one superfluous parameter, even if the sample size
+  is large" (from the abstract). According to Dudley and Haughton (1997, p. 266), Shibata (1976), Hannan (1980) and Woodroofe
+  show that Akaike's criterion does not find the correct model with a probability that tends to one, the fact behind E7.
+- R. Nishii (1984), [Asymptotic properties of criteria for selection of variables in multiple
+  regression](https://doi.org/10.1214/aos/1176346522), published, obtains the asymptotic distribution of the selected model for
+  normal linear regression, for Akaike's and Schwarz's criteria among others (from the abstract).
 - E. J. Hannan and B. G. Quinn (1979), [The determination of the order of an
-  autoregression](https://doi.org/10.1111/j.2517-6161.1979.tb01072.x), published, obtain a strongly consistent choice of the
-  order with a penalty based on the law of the iterated logarithm, smaller than Schwarz's (from the abstract).
-- M. Woodroofe (1982), [On model selection and the arc sine laws](https://doi.org/10.1214/aos/1176345983), and
-  R. Nishii (1984), [Asymptotic properties of criteria for selection of variables in multiple
-  regression](https://doi.org/10.1214/aos/1176346522), published, study the asymptotic distribution of the model that such
-  criteria select. Nishii obtains it explicitly for normal linear regression, for Akaike's and Schwarz's criteria among
-  others (from the abstract). For autoregressions and Akaike's criterion this is due to R. Shibata (1976), [Selection of
-  the order of an autoregressive model by Akaike's information criterion](https://doi.org/10.1093/biomet/63.1.117).
-- R. E. Kass and L. Wasserman (1995), [A reference Bayesian test for nested hypotheses and its relationship to the Schwarz
-  criterion](https://doi.org/10.2307/2291327), published, find an a priori distribution, normal with the information of one
-  observation, for which the error of the criterion is of the order `n^(-1/2)` instead of a bounded one (from the abstract).
-  R. E. Kass and A. E. Raftery (1995), [Bayes factors](https://doi.org/10.1080/01621459.1995.10476572), published, review
-  the criterion as an approximation of the logarithm of the Bayes factor.
-- J. E. Cavanaugh and A. A. Neath (1999), [Generalizing the derivation of the Schwarz information
-  criterion](https://doi.org/10.1080/03610929908832282), published, derive the criterion without the assumption of an
-  exponential family (from the abstract).
+  autoregression](https://doi.org/10.1111/j.2517-6161.1979.tb01072.x), published, show that a strongly consistent choice of the
+  order "can be based on the law of the iterated logarithm for the partial autocorrelations", and that it underestimates the
+  order less than other strongly consistent procedures (from the abstract). The penalty of the criterion named after them is
+  of the order of `log log n` for each parameter.
 - I. Csiszár and P. C. Shields (2000), [The consistency of the BIC Markov order
   estimator](https://doi.org/10.1214/aos/1015957472), published, prove for one of the paper's two examples, the order of a
-  Markov chain, that the criterion finds the order for all large samples almost surely, without a bound on the order known in
-  advance (from the abstract).
-- Y. Yang (2005), [Can the strengths of AIC and BIC be shared?](https://doi.org/10.1093/biomet/92.4.937), published, shows
-  that a criterion that finds the true model consistently cannot be optimal, in the sense of minimax rates, for the
-  estimation of a regression function (from the abstract). Akaike's criterion is optimal for this other goal, which does not
-  contradict the paper.
-- D. Rusakov and D. Geiger (2005), [Asymptotic model selection for naive Bayesian
-  networks](https://jmlr.org/papers/v6/rusakov05a.html), and M. Drton and M. Plummer (2017), [A Bayesian information criterion
-  for singular models](https://doi.org/10.1111/rssb.12187), published, treat models that are not linear or smoothly curved, where
-  the coefficient of `log n` can differ from half the dimension.
-- S. E. Fienberg and A. Rinaldo (2012), [Maximum likelihood estimation in log-linear
-  models](https://arxiv.org/abs/1104.3618), published, study when the maximum of the likelihood is attained for log-linear models
-  of contingency tables, the question behind E3 and E6 for these exponential families.
+  Markov chain with a finite alphabet, that the criterion finds the order for all large samples almost surely, without a bound
+  on the order known in advance. The Bayesian estimator, "of which the BIC estimator is regarded as an approximation, fails to
+  be consistent for the uniformly distributed i.i.d. process" (from the abstract).
+- Y. Yang (2005), [Can the strengths of AIC and BIC be shared? A conflict between model identification and regression
+  estimation](https://doi.org/10.1093/biomet/92.4.937), published, shows that a criterion that finds the true model
+  consistently cannot be optimal, in the sense of minimax rates, for the estimation of a regression function (from the
+  abstract). Akaike's criterion is optimal for this other goal, which does not contradict the paper.
 
 ### Formalizations
 
-No formalization of the paper, or of the proposition in its generality, was found. Related formalizations in Lean 4, none of
-them used:
+No formalization of the paper was found, nor of the proposition for several affine models and fixed `Y`. The closest results
+and other related formalizations, all in Lean 4 and none of them used or built here:
 
+- [google-deepmind/formal-papers-2019](https://github.com/google-deepmind/formal-papers-2019) has a formalization, generated by AI
+  according to its header, of J. W. Miller, [Asymptotic normality, concentration, and coverage of generalized
+  posteriors](https://arxiv.org/abs/1907.09611). Its theorem `expFamily_bvm_laplace_and_concentration` gives, almost surely,
+  Laplace's approximation of the integral of the likelihood, for independent observations from an exponential family with an
+  open natural parameter space and an a priori density that is continuous and positive at the true parameter. Its logarithm is
+  the expansion of the proposition, with the limit of the remainder, for random observations and the whole family as the model.
+- [hansen-books-lean](https://github.com/djachoc/hansen-books-lean) proves a theorem of B. Hansen's *Econometrics* that is
+  named after Schwarz: for general likelihoods, -2 times the logarithm of the integral differs from the criterion by an amount
+  that is bounded in probability (`theorem_28_1`). The curvature of the likelihood near its maximum and the concentration of
+  the a posteriori distribution are hypotheses.
+- [slt](https://github.com/resolutionorg/slt) formalizes S. Watanabe's expansion of the integral of the likelihood for singular
+  models (`free_energy_formula`), where the coefficient of `log n` need not be half the dimension.
 - [google-deepmind/formal-papers-2026](https://github.com/google-deepmind/formal-papers-2026) has a formalization, generated by
   AI according to its header, of H. D. Nguyen and K. Hirose, [Consistency of the Bayesian information criterion for model
   selection in exploratory factor analysis](https://arxiv.org/abs/2604.07998), a preprint of 2026: the strong consistency of the criterion
   for Gaussian factor models.
 - [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers) has a library with exponential families and
-  Laplace's method.
+  Laplace's method, also in several variables.
 - [TauCeti](https://github.com/TauCetiProject/TauCeti) has a theory of exponential families, and its
   [roadmap](https://github.com/TauCetiProject/TauCetiRoadmap) states, without proofs, that Akaike's criterion overfits and that
   Schwarz's is consistent for nested Gaussian linear models.
@@ -409,11 +479,14 @@ them used:
 - The expansion for the exceptional `Y`. When the maximum is not attained in the relative interior, the coefficient of `log n`
   need not be `½ kⱼ` and can depend on the a priori distribution (E3). The aim is the expansion of `S(Y, n, j)` for `Y` in a face
   of the convex support, or for a maximum at a boundary point of the natural parameter space, in terms of the face and of the
-  behavior of the a priori density.
+  behavior of the a priori density. Hsiao (1997) treats a maximum at the boundary, and Letac and Massam (2012) the faces for
+  fixed data (Section 10).
 - A sharper notion of optimality. In the sense used here, every penalty `kⱼ cₙ` with `cₙ → ∞` and `cₙ / n → 0` is
   asymptotically optimal, so that the notion does not single out `½ log n` ([`tendsto_risk`](../../Schwarz1978/Section3/LargeSample.lean#L436)). The question is which penalties
   make the ratio to the least mean loss tend to one. For models without inclusions the answer depends on the a priori
-  distribution, so that no fixed penalty has the property for all of them (Section 6).
+  distribution, so that no fixed penalty has the property for all of them (Section 6). For tests of one parameter
+  and for multiple tests of normal means there are answers (Rubin and Sethuraman 1965, Bogdan et al. 2011, Datta et al. 2026,
+  Section 10).
 - The condition that every model meets the relative interior of the natural parameter space (Section 4) is sufficient. For
   models inside the boundary, finite second moments of the statistic at almost every parameter of the model are enough for
   Schwarz's procedure. (On paper.)

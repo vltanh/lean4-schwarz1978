@@ -116,9 +116,14 @@ Lean and Mathlib `v4.37.0-rc1` ([`lean-toolchain`](lean-toolchain), [`lake-manif
 
 ## Related work and credits
 
-- D. M. A. Haughton (1988), <https://doi.org/10.1214/aos/1176350709>, made the expansion uniform near the true parameter,
-  extended it to curved models, and proved that the resulting criterion finds the correct model with a probability that
-  tends to one.
+- D. M. A. Haughton (1988), <https://doi.org/10.1214/aos/1176350709>, made the expansion uniform near the true parameter and
+  extended it to curved models. The criterion with the next term of the expansion finds the correct model with a probability
+  that tends to one. R. M. Dudley and D. Haughton (1997), Statistica Sinica 7, 265-284, compared the criterion with the a
+  posteriori probabilities for random observations.
+- The closest formalizations are in [google-deepmind/formal-papers-2019](https://github.com/google-deepmind/formal-papers-2019)
+  (Laplace's approximation for random observations from an exponential family, after J. W. Miller) and
+  [hansen-books-lean](https://github.com/djachoc/hansen-books-lean) (the criterion for general likelihoods, with the
+  regularity as a hypothesis). Neither is used here.
 - The paper in the literature, and formalizations of related results: [`docs/Schwarz1978/REPORT.md`](docs/Schwarz1978/REPORT.md), Section 10; what could
   come next: Section 11.
 - Written by Claude Code (Claude Opus 5.6) with the
