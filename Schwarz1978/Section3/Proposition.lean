@@ -316,7 +316,10 @@ theorem eventually_abs_remainder_le (hf : IsKoopmanDarmois ν y)
 
 /-- **Proposition** (`prop:main`). `S(Y, n, j) = n sup (Y · θ - b(θ)) - ½ kⱼ log n + R`, where the
 remainder `R` is bounded in `n`, for each `Y` for which the supremum over the model `mⱼ ∩ Θ` is
-attained at a point of its relative interior. -/
+attained at a point of its relative interior.
+
+The paper states the proposition for every fixed `Y`. In that generality it is false, by
+`proposition_counterexample_not_attained` and `proposition_counterexample_boundary`. -/
 theorem proposition (hf : IsKoopmanDarmois ν y) (hμ : IsModelPrior (naturalSpace ν y) m μ) {α : ℝ}
     (hα : 0 < α) (hθ₀ : θ₀ ∈ intrinsicInterior ℝ ((m : Set _) ∩ naturalSpace ν y))
     (hmax : IsMaxOn (fun θ ↦ ⟪Y, θ⟫ - b ν y θ) ((m : Set _) ∩ naturalSpace ν y) θ₀) :

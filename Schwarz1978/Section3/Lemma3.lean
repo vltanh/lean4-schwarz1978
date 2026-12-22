@@ -63,7 +63,13 @@ theorem exists_neighborhood (hf : IsKoopmanDarmois ν y)
 
 /-- **Lemma 3** (`lem:3`). For some `0 < ρ < e^A`, where `A = sup (Y · θ - b(θ))`, and some positive
 `λ₁` and `λ₂`, wherever `exp (Y · θ - b(θ)) > ρ` in the model, except at the point `θ₀` where the
-maximum is attained, `A - λ₁ ‖θ - θ₀‖² < Y · θ - b(θ) < A - λ₂ ‖θ - θ₀‖²`. -/
+maximum is attained, `A - λ₁ ‖θ - θ₀‖² < Y · θ - b(θ) < A - λ₂ ‖θ - θ₀‖²`.
+
+The paper does not except the point `θ₀`, where the three terms are equal.
+
+Departure from the paper: the paper says that the maximum "is easily seen" to be attained. This is
+false in general, and is a hypothesis here, with `θ₀` in the relative interior of the model.
+`maximum_attained_iff` says when it holds, for an open natural parameter space. -/
 theorem lemma3 (hf : IsKoopmanDarmois ν y)
     (hθ₀ : θ₀ ∈ intrinsicInterior ℝ ((m : Set _) ∩ naturalSpace ν y))
     (hmax : IsMaxOn (fun θ ↦ ⟪Y, θ⟫ - b ν y θ) ((m : Set _) ∩ naturalSpace ν y) θ₀) :

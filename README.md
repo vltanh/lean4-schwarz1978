@@ -1,0 +1,125 @@
+# Schwarz 1978, in Lean
+
+A Lean 4 formalization of G. Schwarz (1978), "Estimating the dimension of a model", Annals of Statistics 6, 461-464,
+<https://doi.org/10.1214/aos/1176344136>, the paper that introduced the Bayesian information criterion (BIC).
+
+The paper asks which of several models of different dimensions fits a set of observations. The maximum likelihood
+principle always prefers the largest model. The paper finds the Bayes solution of the problem for exponential families and
+models given by affine subspaces, and expands it for many observations. The first two terms do not depend on the a priori
+distribution, and give the rule: choose the model for which `log M - ½ k log n` is largest, where `M` is the maximum of
+the likelihood over the model, `k` its dimension and `n` the number of observations.
+
+Every claim of the paper that has a precise statement is stated and proved, with no assumed result. The central
+proposition is false as printed for some values of the averaged statistic, those for which the likelihood has no maximum
+in the relative interior of the model. It is proved for all others, with counterexamples for the printed form. The validity
+of the rule for random observations, and the claim that Akaike's criterion is not asymptotically optimal, are proved
+with the conditions that they need.
+
+## Status
+
+| Part of the paper | Formalization |
+| --- | --- |
+| Section 1, p. 461: maximum likelihood, Bayes estimators, the terms of the expansion and the a priori distribution | proved |
+| Section 1, pp. 461-462: the procedure as a large-sample version of the Bayes solution | proved for fixed `Y`; for random observations, proved if every model meets the relative interior of the parameter space (E1) |
+| Section 2, p. 462: the family, the models, the Bayes solution | proved; the remark on other loss functions in corrected form (E2) |
+| Section 3, p. 462: the proposition | false as printed (E3); proved when the maximum is attained in the relative interior of the model |
+| Section 3, pp. 462-463: Lemmas 1 to 3 | proved; Lemma 3 under the hypothesis of the proposition and without the point `θ₀` (E5) |
+| Section 3, p. 463: the comparison with Akaike's criterion | proved; that it is not asymptotically optimal, when one model contains another one (E7) |
+
+What is not a mathematical claim of the paper, such as its remarks on the literature, is listed in
+[`docs/Schwarz1978/REPORT.md`](docs/Schwarz1978/REPORT.md), Section 9.
+
+## Main results
+
+The theorems marked ★ are in the Challenge, [`palomar/Schwarz1978/Challenge.lean`](palomar/Schwarz1978/Challenge.lean), which states them in Mathlib's
+vocabulary. `S(Y, n, j)` is the logarithm of the integral of the likelihood over the model `j`, weighted by its a
+priori probability, and `Y` is the averaged statistic.
+
+| Paper | Lean | Statement |
+| --- | --- | --- |
+| Proposition, p. 462 | [`proposition`](Schwarz1978/Section3/Proposition.lean#L323) ★ | `S(Y, n, j) = n sup (Y · θ - b(θ)) - ½ kⱼ log n + R` with `R` bounded in `n`, for each `Y` for which the supremum over the model is attained at a point of its relative interior |
+| p. 463 | [`maximum_attained_iff`](Schwarz1978/Section3/Maximum.lean#L118) ★ | for an open parameter space, these are the `Y` with no direction `v ≠ 0` of the model such that `v · y ≤ v · Y` almost everywhere |
+| Proposition as printed | [`proposition_counterexample_not_attained`](Schwarz1978/Section3/Counterexamples.lean#L236) ★, [`proposition_counterexample_boundary`](Schwarz1978/Section3/Counterexamples.lean#L421) ★ | the remainder is unbounded for a sample of successes only, and for a maximum at the boundary of the parameter space |
+| Lemma 1, p. 462 | [`lemma1`](Schwarz1978/Section3/Lemma1.lean#L29) ★ | the proposition for a quadratic function and Lebesgue measure, with the value of `R` |
+| Lemma 2, p. 463 | [`lemma2`](Schwarz1978/Section3/Lemma2.lean#L105) ★ | only the part of a bounded random variable above a level `ρ < sup U` counts for the limit of `log E(Uⁿ)` |
+| Lemma 3, p. 463 | [`lemma3`](Schwarz1978/Section3/Lemma3.lean#L73) ★ | near its maximum, `Y · θ - b(θ)` lies between two quadratic functions |
+| p. 462 | [`bayes_solution`](Schwarz1978/Section2/BayesProcedure.lean#L480) ★ | with a fixed penalty for a wrong guess, the Bayes solutions are the rules that maximize `S(Y, n, j)` with probability one |
+| p. 461 | [`penalty_bounded_iff`](Schwarz1978/Section3/Procedure.lean#L40) ★ | the penalty `½ kⱼ log n` is the only one, up to a bounded amount, that stays within a bounded distance of `S(Y, n, j)` |
+| p. 461 | [`bayes_eventually_schwarz`](Schwarz1978/Section3/Procedure.lean#L189) ★ | for fixed `Y` and large `n`, the choice of the Bayes solution maximizes Schwarz's criterion |
+| pp. 461-462 | [`schwarz_asymptotically_optimal`](Schwarz1978/Section3/LargeSample.lean#L487) ★ | for random observations, the mean loss of the procedure exceeds the least one by an amount that tends to zero |
+| p. 463 | [`akaike_asymptotically_optimal_iff`](Schwarz1978/Section3/Akaike.lean#L245) ★ | Akaike's criterion has this property if and only if no model contains another one |
+| p. 461 | [`bayes_estimator_tendsto`](Schwarz1978/Introduction.lean#L211) ★ | the mean of the a posteriori distribution tends to the maximum likelihood estimator |
+| p. 461 | [`leading_term_support`](Schwarz1978/Introduction.lean#L384), [`second_term`](Schwarz1978/Introduction.lean#L443) | the leading term depends on the a priori distribution only through its support, and the second one shows the dimensions of the models |
+| p. 463 | [`finrank_le_of_criterion`](Schwarz1978/Section3/Comparison.lean#L114) | with eight or more observations, Schwarz's criterion chooses a model of at most the dimension of the one that Akaike's chooses |
+
+Every claim of the paper with its label is in [`docs/Schwarz1978/paper_routes.tsv`](docs/Schwarz1978/paper_routes.tsv), and the readings of the statements are in
+[`docs/Schwarz1978/REPORT.md`](docs/Schwarz1978/REPORT.md), Section 6. "Asymptotically optimal", which the paper does not define, is read there in a weak
+sense: every penalty `kⱼ cₙ` with `cₙ → ∞` and `cₙ / n → 0` has the property.
+
+## What the audit found
+
+| | Finding |
+| --- | --- |
+| E3, E6 | The proposition is false when `Y · θ - b(θ)` has no maximum over the model, or only one at the boundary of the parameter space. The paper says that the maximum is "easily seen" to be attained. For a sample of successes only, the coefficient of `log n` depends on the a priori distribution |
+| E7 | The claim that Akaike's criterion cannot be asymptotically optimal does not follow from the proposition: for fixed `Y` and large `n`, both criteria choose the same models. For random observations it holds when one model contains another one |
+| E1 | The proposition, for fixed `Y`, does not give the validity of the procedure for random observations. The claim holds under a condition on the models that is automatic for an open parameter space |
+| E2 | The remark on other loss functions fails for fixed `Y` when two models tie. It holds for random observations |
+| E4, E5 | The supremum of Lemma 2 is the essential one, and the strict inequalities of Lemma 3 fail at the point `θ₀` |
+
+The full list, with the misprints, is in [`docs/Schwarz1978/REPORT.md`](docs/Schwarz1978/REPORT.md), Section 3. The formal proofs follow the paper's, except
+at the steps listed with their reasons in its Section 7.
+
+## Trust
+
+- `lake build` succeeds. The only `sorry`s are the Challenge's, by design, and there is no `axiom`.
+- [`scripts/Audit.lean`](scripts/Audit.lean) checks that every declaration of the library depends only on [`propext`](https://leanprover-community.github.io/mathlib4_docs/Init/Core.html#propext), [`Classical.choice`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Classical.choice) and
+  [`Quot.sound`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Quot.sound).
+- [`scripts/route_check.py`](scripts/route_check.py) checks that each proof uses the results that the paper's argument uses. The differences, with their
+  reasons, are in [`docs/Schwarz1978/route_differences.tsv`](docs/Schwarz1978/route_differences.tsv).
+- Comparator accepts the Solution against the Challenge.
+- The statements, the proofs and the findings were checked against the journal's pages by AI reviewers other than their writer.
+  No person has reviewed the proofs.
+
+## Dependencies
+
+Mathlib only.
+
+## Palomar
+
+The submission is in [`palomar/Schwarz1978/`](palomar/Schwarz1978): [`Challenge.lean`](palomar/Schwarz1978/Challenge.lean) states the theorems of record in Mathlib's vocabulary,
+[`Solution.lean`](palomar/Schwarz1978/Solution.lean) proves them from the library, and [`comparator.json`](palomar/Schwarz1978/comparator.json) configures Comparator. To run it:
+
+```sh
+lake env lake comparator --config=palomar/Schwarz1978/comparator.json
+```
+
+## Building
+
+```sh
+lake exe cache get
+lake build
+```
+
+Lean and Mathlib `v4.37.0-rc1` ([`lean-toolchain`](lean-toolchain), [`lake-manifest.json`](lake-manifest.json)).
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| [`Schwarz1978/`](Schwarz1978) | the paper's library: `Defs` (the definitions of the Challenge), `Introduction`, `Section2` and `Section3` |
+| [`Schwarz1978/Basic/`](Schwarz1978/Basic) | general mathematics: exponential families on a Euclidean space, the limit of the `Lₙ` norms, normalized sums, Taylor's formula |
+| [`palomar/Schwarz1978/`](palomar/Schwarz1978) | the Palomar submission |
+| [`docs/Schwarz1978/`](docs/Schwarz1978) | the report, the credits, the routes |
+| [`scripts/`](scripts) | the audit, the route check and the checks of the documentation |
+
+## Related work and credits
+
+- D. M. A. Haughton (1988), <https://doi.org/10.1214/aos/1176350709>, made the expansion uniform near the true parameter,
+  extended it to curved models, and proved that the resulting criterion finds the correct model with a probability that
+  tends to one.
+- The paper in the literature, and formalizations of related results: [`docs/Schwarz1978/REPORT.md`](docs/Schwarz1978/REPORT.md), Section 10; what could
+  come next: Section 11.
+- Written by Claude Code (Claude Opus 5.6) with the
+  [formalize-math-paper](https://github.com/vltanh/formalize-math-paper) skill, at the request of The-Anh Vu-Le,
+  who maintains it. Details in [`docs/Schwarz1978/CREDITS.md`](docs/Schwarz1978/CREDITS.md).
+- License: Apache-2.0 ([`LICENSE`](LICENSE)).

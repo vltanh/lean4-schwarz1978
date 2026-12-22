@@ -21,8 +21,8 @@ variable {𝓧 : Type*} [MeasurableSpace 𝓧] {K : ℕ} {ν : Measure 𝓧}
 
 /-- **Proposition.** `S(Y, n, j) = n sup (Y · θ - b(θ)) - ½ kⱼ log n + R`, where the remainder `R`
 is bounded in `n`, for each `Y` for which the supremum over the model `mⱼ ∩ Θ` is attained at a
-point of its relative interior. The paper states it for every `Y`, for which it is false: see the
-two counterexamples below. -/
+point of its relative interior. The paper states it for every `Y`; in that generality it is false,
+by the two counterexamples below. -/
 theorem proposition (hf : IsKoopmanDarmois ν y)
     {m : AffineSubspace ℝ (EuclideanSpace ℝ (Fin K))} {μ : Measure (EuclideanSpace ℝ (Fin K))}
     (hμ : IsModelPrior (naturalSpace ν y) m μ) {α : ℝ} (hα : 0 < α)
@@ -96,8 +96,8 @@ theorem lemma2 {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbability
 
 /-- **Lemma 3.** For some `0 < ρ < e^A`, where `A = sup (Y · θ - b(θ))`, and some positive `λ₁` and
 `λ₂`, wherever `exp (Y · θ - b(θ)) > ρ` in the model, except at the point `θ₀` where the maximum is
-attained, `A - λ₁ ‖θ - θ₀‖² < Y · θ - b(θ) < A - λ₂ ‖θ - θ₀‖²`. At `θ₀` the three terms are equal.
-The hypothesis on `Y` is that of the proposition. -/
+attained, `A - λ₁ ‖θ - θ₀‖² < Y · θ - b(θ) < A - λ₂ ‖θ - θ₀‖²`. At `θ₀`, which the paper does not
+except, the three terms are equal. The hypothesis on `Y` is that of the proposition. -/
 theorem lemma3 (hf : IsKoopmanDarmois ν y)
     {m : AffineSubspace ℝ (EuclideanSpace ℝ (Fin K))} {Y θ₀ : EuclideanSpace ℝ (Fin K)}
     (hθ₀ : θ₀ ∈ intrinsicInterior ℝ ((m : Set _) ∩ naturalSpace ν y))
@@ -129,7 +129,7 @@ theorem bayes_solution [DecidableEq J] [MeasurableSpace J] [MeasurableSingletonC
 /-- **The term `½ kⱼ log n`** (p. 461). Among the criteria `n sup (Y · θ - b(θ)) - kⱼ cₙ`, those
 with `cₙ = ½ log n` up to a bounded amount, and no others, stay within a bounded distance of `S(Y,
 n, j)`, for a model of positive dimension and fixed `Y` as in the proposition. Akaike's `cₙ = 1`
-does not. -/
+does not. That no other penalty will do is an addition to the paper. -/
 theorem penalty_bounded_iff (hf : IsKoopmanDarmois ν y)
     {m : AffineSubspace ℝ (EuclideanSpace ℝ (Fin K))} {μ : Measure (EuclideanSpace ℝ (Fin K))}
     (hμ : IsModelPrior (naturalSpace ν y) m μ) {α : ℝ} (hα : 0 < α)
@@ -158,7 +158,8 @@ theorem bayes_eventually_schwarz (hf : IsKoopmanDarmois ν y)
 
 /-- **Bayes estimators and maximum likelihood** (p. 461). Within one model, for an a priori
 distribution `μ` that vanishes on no relatively open part of the model, the mean of the a posteriori
-distribution tends to the maximum likelihood estimator, for fixed `Y` for which there is one. -/
+distribution, the Bayes estimator for the squared error, tends to the maximum likelihood estimator,
+for fixed `Y` for which there is one. -/
 theorem bayes_estimator_tendsto (hf : IsKoopmanDarmois ν y)
     {m : AffineSubspace ℝ (EuclideanSpace ℝ (Fin K))} {μ : Measure (EuclideanSpace ℝ (Fin K))}
     [IsProbabilityMeasure μ] (hμ : ∀ᵐ θ ∂μ, θ ∈ (m : Set _) ∩ naturalSpace ν y)
@@ -177,8 +178,10 @@ variable [MeasurableSpace J] [MeasurableSingletonClass J]
 
 /-- **Schwarz's procedure is asymptotically optimal**, for random observations and every loss
 function that stays between two positive bounds for the wrong guesses, if every model meets the
-relative interior of the natural parameter space. The paper does not state this condition, without
-which the theorem fails. -/
+relative interior of the natural parameter space, as it does when this space is open. The paper does
+not state this condition. The least mean loss tends to zero, so that the theorem says that the mean
+loss of the procedure does too. This holds for every penalty `kⱼ cₙ` with `cₙ → ∞` and `cₙ / n → 0`;
+`penalty_bounded_iff` singles out `½ log n`. -/
 theorem schwarz_asymptotically_optimal (hf : IsKoopmanDarmois ν y) (hm : Function.Injective m)
     (hμ : ∀ j, IsModelPrior (naturalSpace ν y) (m j) (μ j))
     (hint : ∀ j, ((m j : Set _) ∩ intrinsicInterior ℝ (naturalSpace ν y)).Nonempty)
@@ -192,7 +195,8 @@ theorem schwarz_asymptotically_optimal (hf : IsKoopmanDarmois ν y) (hm : Functi
 
 /-- **Akaike's criterion is not asymptotically optimal** (p. 463) when one of the models contains
 another one. The paper states this without a condition; with this definition of optimality, the
-criterion is asymptotically optimal when no model contains another one. -/
+criterion is asymptotically optimal when no model contains another one. As above, every model is
+assumed to meet the relative interior of the natural parameter space. -/
 theorem akaike_asymptotically_optimal_iff (hf : IsKoopmanDarmois ν y) (hm : Function.Injective m)
     (hμ : ∀ j, IsModelPrior (naturalSpace ν y) (m j) (μ j)) (hα : ∀ j, 0 < α j)
     (hint : ∀ j, ((m j : Set _) ∩ intrinsicInterior ℝ (naturalSpace ν y)).Nonempty)

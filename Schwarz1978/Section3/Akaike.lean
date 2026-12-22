@@ -6,8 +6,9 @@ public import Schwarz1978.Section3.LargeSample
 # Akaike's criterion is not asymptotically optimal (Section 3, p. 463)
 
 When a model `i` contains the true model `l`, the maximum of the log-likelihood over `i` exceeds the
-one over `l` by an amount that does not tend to zero, so that Akaike's criterion, whose penalties
-differ by a constant, chooses the larger model with a probability that stays away from zero.
+one over `l` by more than any given constant with a probability that stays away from zero. The
+penalties of Akaike's criterion for the two models differ by the constant `kᵢ - kₗ`, so that the
+criterion fails to choose the true model with a probability that stays away from zero.
 
 ## Main results
 
@@ -233,13 +234,14 @@ theorem tendsto_iInf_risk [Nonempty J] (hf : IsKoopmanDarmois ν y) (hm : Functi
 
 /-- (`s3:akaike`) **Akaike's criterion is not asymptotically optimal** when one of the models
 contains another one. When no model contains another one, it is asymptotically optimal in the sense
-of `IsAsymptoticallyOptimal`.
+of `IsAsymptoticallyOptimal`. As for Schwarz's procedure, every model is assumed to meet the
+relative interior of `Θ`.
 
 Departure from the paper: the paper infers the claim from its proposition and from the difference of
 the penalties. For fixed `Y` the two criteria choose the same models for all large `n`
 (`criteria_eventually_agree`), so that the proposition does not give the claim. The proof shows for
-random observations, by the central limit theorem, that the probability of choosing a larger model
-than the true one does not tend to zero. -/
+random observations, by the central limit theorem, that the probability of not choosing the true
+model does not tend to zero when another model contains it. -/
 theorem akaike_asymptotically_optimal_iff (hf : IsKoopmanDarmois ν y) (hm : Function.Injective m)
     (hμ : ∀ j, IsModelPrior (naturalSpace ν y) (m j) (μ j)) (hα : ∀ j, 0 < α j)
     (hint : ∀ j, ((m j : Set _) ∩ intrinsicInterior ℝ (naturalSpace ν y)).Nonempty)

@@ -206,8 +206,8 @@ theorem exists_isOpen_lt (hf : IsKoopmanDarmois ν y) (h₀ : θ₀ ∈ (m : Set
 
 /-- (`s1:bayes-estimators`) **Bayes estimators and maximum likelihood**. Within one model, for an a
 priori distribution `μ` that vanishes on no relatively open part of the model, the mean of the a
-posteriori distribution tends to the maximum likelihood estimator, for fixed `Y` for which there is
-one. -/
+posteriori distribution, the Bayes estimator for the squared error, tends to the maximum likelihood
+estimator, for fixed `Y` for which there is one. -/
 theorem bayes_estimator_tendsto (hf : IsKoopmanDarmois ν y) [IsProbabilityMeasure μ]
     (hμ : ∀ᵐ θ ∂μ, θ ∈ (m : Set _) ∩ naturalSpace ν y)
     (hpos : ∀ s : Set (EuclideanSpace ℝ (Fin K)), IsOpen s →
@@ -379,7 +379,8 @@ theorem tendsto_S_div (hf : IsKoopmanDarmois ν y) (hμ : IsModelPrior (naturalS
 
 /-- (`s1:support`) **The leading term depends on the prior only through its support**: for an a
 priori distribution `μ` on the interior of the natural parameter space, `(1/n) log ∫ exp ((Y · θ -
-b(θ)) n) dμ(θ)` tends to the supremum of `Y · θ - b(θ)` over the support of `μ`. -/
+b(θ)) n) dμ(θ)` tends to the supremum of `Y · θ - b(θ)` over the part of the support of `μ` in this
+interior, if the function is bounded above there. -/
 theorem leading_term_support (hf : IsKoopmanDarmois ν y) [IsProbabilityMeasure μ]
     (hμ : ∀ᵐ θ ∂μ, θ ∈ interior (naturalSpace ν y))
     (hbdd : BddAbove ((fun θ ↦ ⟪Y, θ⟫ - b ν y θ) '' (μ.support ∩ interior (naturalSpace ν y)))) :

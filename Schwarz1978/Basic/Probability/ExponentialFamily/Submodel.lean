@@ -185,7 +185,8 @@ theorem exists_bounds_submodel [NeZero ν] (hT : AEStronglyMeasurable T ν)
 /-- **The log-partition function is strictly convex because the covariance matrix is positive
 definite**: at an inner point of a segment, it exceeds its linear part by the bounds along the
 segment. The point need not be interior to the natural parameter space, only relative to the
-segment. -/
+segment. The strictness comes from the covariance matrix; the bounds far from the point use the
+convexity of the function (`convexOn_logPartition`). -/
 theorem strictConvexOn_logPartition_of_covariance [NeZero ν] (hT : AEStronglyMeasurable T ν)
     (hfull : ∀ v : E, v ≠ 0 → ∀ c : ℝ, ¬ ∀ᵐ x ∂ν, ⟪v, T x⟫ = c) :
     StrictConvexOn ℝ (naturalParameterSpace ν T) (logPartition ν T) := by

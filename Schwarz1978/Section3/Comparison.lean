@@ -109,12 +109,12 @@ theorem one_lt_half_log_iff (n : ℕ) : 1 < 1 / 2 * Real.log n ↔ 8 ≤ n := by
 
 /-- (`s3:leans`) **Schwarz's procedure leans more than Akaike's towards lower-dimensional models**
 when there are eight or more observations: the model that it chooses has at most the dimension of
-the one that Akaike's chooses. The maxima of the likelihood over the two models are assumed finite.
--/
+the one that Akaike's chooses. The maximum of the likelihood over each of the two models is assumed
+finite, and the two models are not empty. -/
 theorem finrank_le_of_criterion {J : Type*} {m : J → AffineSubspace ℝ (EuclideanSpace ℝ (Fin K))}
     (hn : 8 ≤ n) {x : Fin n → 𝓧} {j j' : J}
-    (hne : ∀ i, ((m i : Set _) ∩ naturalSpace ν y).Nonempty)
-    (hbdd : ∀ i, BddAbove
+    (hne : ∀ i ∈ ({j, j'} : Set J), ((m i : Set _) ∩ naturalSpace ν y).Nonempty)
+    (hbdd : ∀ i ∈ ({j, j'} : Set J), BddAbove
       ((fun θ ↦ ⟪average y x, θ⟫ - b ν y θ) '' ((m i : Set _) ∩ naturalSpace ν y)))
     (hj : ∀ i, criterion ν y (1 / 2 * Real.log n) (m i) x ≤
       criterion ν y (1 / 2 * Real.log n) (m j) x)
@@ -122,7 +122,9 @@ theorem finrank_le_of_criterion {J : Type*} {m : J → AffineSubspace ℝ (Eucli
     finrank ℝ (m j).direction ≤ finrank ℝ (m j').direction := by
   have h1 := hj j'
   have h2 := hj' j
-  rw [criterion_eq (hne _) (hbdd _), criterion_eq (hne _) (hbdd _), EReal.coe_le_coe_iff] at h1 h2
+  have hc := fun c : ℝ ↦ criterion_eq (c := c) (hne j (by simp)) (hbdd j (by simp))
+  have hc' := fun c : ℝ ↦ criterion_eq (c := c) (hne j' (by simp)) (hbdd j' (by simp))
+  rw [hc, hc', EReal.coe_le_coe_iff] at h1 h2
   have h3 := (one_lt_half_log_iff n).2 hn
   by_contra hlt
   have h4 : (finrank ℝ (m j').direction : ℝ) < finrank ℝ (m j).direction := by

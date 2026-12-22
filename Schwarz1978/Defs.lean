@@ -125,7 +125,8 @@ def IsBayesSolution (ν : Measure 𝓧) (y : 𝓧 → EuclideanSpace ℝ (Fin K)
 
 /-- A procedure, that is, a rule for each number `n` of observations, is asymptotically optimal if
 its mean loss exceeds the least one by an amount that tends to zero. The paper uses the term without
-a definition. This is a weak reading, so that a procedure that fails it is far from optimal. -/
+a definition. This is a weak requirement: a procedure that fails it is far from optimal, and more
+than one procedure meets it. -/
 def IsAsymptoticallyOptimal (ν : Measure 𝓧) (y : 𝓧 → EuclideanSpace ℝ (Fin K)) (α : J → ℝ≥0)
     (μ : J → Measure (EuclideanSpace ℝ (Fin K)))
     (L : J → EuclideanSpace ℝ (Fin K) → J → ℝ≥0∞) (δ : ∀ n : ℕ, (Fin n → 𝓧) → J) : Prop :=

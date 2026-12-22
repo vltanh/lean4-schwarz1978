@@ -14,7 +14,7 @@ s1:bayes-estimators	claim	0
 s1:not-ac	claim	0	
 s1:leading-term	claim	0	
 s1:support	claim	0	
-s1:second-term	claim	1	prop:main
+s1:second-term	claim	0	
 s1:procedure	claim	1	prop:main,s2:bayes-solution
 s1:penalty	claim	1	prop:main
 s1:prior-free	claim	1	prop:main

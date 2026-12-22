@@ -82,7 +82,7 @@ theorem prod_f (ν : Measure 𝓧) (y : 𝓧 → EuclideanSpace ℝ (Fin K)) (θ
   ring_nf
 
 /-- (`lem:3:concave`) `Y · θ - b(θ)` is strictly concave, since the covariance matrix of `y` is
-positive definite. -/
+positive definite. The paper prints "strictly convex" (p. 463). -/
 theorem strictConcaveOn_logLikelihood (hf : IsKoopmanDarmois ν y)
     (Y : EuclideanSpace ℝ (Fin K)) :
     StrictConcaveOn ℝ (naturalSpace ν y) fun θ ↦ ⟪Y, θ⟫ - b ν y θ := by

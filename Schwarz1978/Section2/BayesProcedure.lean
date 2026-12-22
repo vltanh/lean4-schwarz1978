@@ -22,7 +22,7 @@ posteriori most probable, which by Bayes' formula is the model `j` that maximize
 
 * `lintegral_posterior`: Bayes' formula, which identifies `posterior` as the conditional probability
   of the model given the observations.
-* `isBayesSolution_iff_posteriorLoss`: the Bayes solutions for a general loss function.
+* `isBayesSolution_iff_posteriorLoss`: the Bayes solutions for a bounded loss function.
 * `isBayesSolution_iff_posterior`: the Bayes solutions for a fixed penalty select the model that is
   a posteriori most probable.
 * `bayes_solution`: they choose the `j` that maximizes `S(Y, n, j)`. -/

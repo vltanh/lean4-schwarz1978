@@ -18,7 +18,8 @@ open MeasureTheory Real Set Filter Topology ProbabilityTheory Asymptotics
 open scoped RealInnerProductSpace ENNReal
 
 /-- A continuous quadratic form that is positive away from zero is bounded below by a positive
-multiple of the squared norm. -/
+multiple of the squared norm. More generally, one that is larger than `l ‖v‖²` away from zero is at
+least `(l + δ) ‖v‖²` for some `δ > 0`. -/
 theorem exists_pos_mul_sq_norm_le {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] (H : E →L[ℝ] E) {l : ℝ}
     (hpos : ∀ v : E, v ≠ 0 → l * ‖v‖ ^ 2 < ⟪H v, v⟫) :

@@ -6,7 +6,7 @@ public import Schwarz1978.Section2.BayesProcedure
 public import Schwarz1978.Section3.Comparison
 
 /-!
-# Large samples (Section 1, p. 462, and Section 3, p. 463)
+# Large samples (Section 1, pp. 461-462, and Section 3, p. 463)
 
 For almost every parameter `θ` of the model `l`, a criterion `log M - k cₙ` chooses the model `l`
 with a probability that tends to one, when `cₙ → ∞` and `cₙ / n → 0`. Hence the mean loss of
@@ -259,8 +259,8 @@ theorem tendsto_measure_threshold (hf : IsKoopmanDarmois ν y)
 variable {J : Type*} [Fintype J] {m : J → AffineSubspace ℝ (EuclideanSpace ℝ (Fin K))}
 
 /-- **The probability of a wrong choice tends to zero** for each parameter `θ` of the model `l` that
-is interior relative to `Θ` and lies in no other model, except in models that contain the model `l`,
-when the penalty tends to infinity or there are no such models. -/
+is interior relative to `Θ` and lies in no other model, except in models that contain the model `l`.
+The penalty satisfies `cₙ / n → 0`, and `cₙ → ∞` unless there are no such models. -/
 theorem tendsto_measure_ne (hf : IsKoopmanDarmois ν y) (hm : Function.Injective m) {l : J}
     (hθ : θ ∈ intrinsicInterior ℝ (naturalSpace ν y)) (hl : θ ∈ m l)
     (hmem : ∀ i, θ ∈ m i → m l ≤ m i) {c : ℕ → ℝ}
@@ -467,15 +467,23 @@ theorem tendsto_risk (hf : IsKoopmanDarmois ν y) (hm : Function.Injective m)
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h2 (fun n ↦ zero_le)
     fun n ↦ risk_le hL.right (fun j θ i h ↦ (hC j θ i h).2) (hδ n)
 
-/-- (`s1:large-sample`) **Schwarz's procedure is a large-sample version of the Bayes
-procedures.** Under the assumptions of Section 2, the rule that maximizes
-`log M(X₁, …, Xₙ) - ½ kⱼ log n` is asymptotically optimal, whatever the a priori distribution and
-the bounded loss function are, if every model meets the relative interior of `Θ`.
+/-- (`s1:large-sample`) **Schwarz's procedure is a large-sample version of the Bayes procedures.**
+Under the assumptions of Section 2, the rule that maximizes `log M(X₁, …, Xₙ) - ½ kⱼ log n` is
+asymptotically optimal, whatever the a priori distribution and the bounded loss function are, if
+every model meets the relative interior of `Θ`, as it does when `Θ` is open. The paper does not
+state this condition.
+
+The least mean loss tends to zero (`tendsto_iInf_risk`), so that the theorem says that the mean loss
+of the procedure does too. This holds for every penalty `kⱼ cₙ` with `cₙ → ∞` and `cₙ / n → 0`
+(`tendsto_risk`). What singles out `½ log n` is `penalty_bounded_iff`.
 
 Departure from the paper: the paper derives the procedure from its proposition, whose remainder is
-bounded for fixed `Y` only. For random observations `Y` depends on `n`, and the proof shows instead
-that the procedure chooses the true model with a probability that tends to one, by bounds for the
-likelihood around the true parameter and Chebyshev's inequality. -/
+bounded for fixed `Y` only, while for random observations `Y` depends on `n`. The proof shows
+instead that the procedure chooses the true model with a probability that tends to one, by bounds
+for the likelihood around the true parameter and Chebyshev's inequality. A version of the
+proposition with bounds that are uniform in `Y` would compare the procedure with the Bayes solution,
+but these estimates would still be needed to show that the least mean loss tends to zero, and they
+apply to the procedure directly. -/
 theorem schwarz_asymptotically_optimal (hf : IsKoopmanDarmois ν y) (hm : Function.Injective m)
     (hμ : ∀ j, IsModelPrior (naturalSpace ν y) (m j) (μ j))
     (hint : ∀ j, ((m j : Set _) ∩ intrinsicInterior ℝ (naturalSpace ν y)).Nonempty)

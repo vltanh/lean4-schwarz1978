@@ -3,7 +3,7 @@ module
 public import Schwarz1978.Section3.Proposition
 
 /-!
-# The procedure for fixed `Y` (Section 1, pp. 461-462, and Section 3, p. 463)
+# The procedure for fixed `Y` (Section 1, p. 461, Section 2, p. 462, and Section 3, p. 463)
 
 The proposition turns the Bayes solution, which chooses the largest `S(Y, n, j)`, into the procedure
 that chooses the largest `n sup (Y · θ - b(θ)) - ½ kⱼ log n`.
@@ -35,7 +35,8 @@ variable {𝓧 : Type*} [MeasurableSpace 𝓧] {K : ℕ} {ν : Measure 𝓧}
 
 /-- (`s1:penalty`) **The term `½ kⱼ log n`**. Among the criteria `n sup (Y · θ - b(θ)) - kⱼ cₙ`,
 those with `cₙ = ½ log n` up to a bounded amount, and no others, stay within a bounded distance of
-`S(Y, n, j)`, for a model of positive dimension and fixed `Y` as in the proposition. -/
+`S(Y, n, j)`, for a model of positive dimension and fixed `Y` as in the proposition. That no other
+penalty will do is an addition to the paper. -/
 theorem penalty_bounded_iff (hf : IsKoopmanDarmois ν y)
     {m : AffineSubspace ℝ (EuclideanSpace ℝ (Fin K))} {μ : Measure (EuclideanSpace ℝ (Fin K))}
     (hμ : IsModelPrior (naturalSpace ν y) m μ) {α : ℝ} (hα : 0 < α)
@@ -206,7 +207,12 @@ vanish for the right guess and stay between two fixed positive bounds for all wr
 `Y` as in the proposition, if one model `j` is preferred by Schwarz's criterion to all others for
 large `n`, that is, has a larger supremum than each other model, or the same one and a smaller
 dimension, then for all large `n` it also has a smaller a posteriori expected loss (up to the common
-factor of the a posteriori distribution) than each other guess. -/
+factor of the a posteriori distribution) than each other guess.
+
+The paper states this without a condition on `Y`. With two models that tie, it fails: if the loss
+for confusing the two is much larger than the others, the best guess can be a third model, which has
+neither the largest supremum nor the largest criterion. For random observations,
+`schwarz_asymptotically_optimal` holds for all these losses. -/
 theorem other_losses (hf : IsKoopmanDarmois ν y)
     (hμ : ∀ j, IsModelPrior (naturalSpace ν y) (m j) (μ j)) (hα : ∀ j, 0 < α j)
     (hY : ∀ j, ∃ θ₀ ∈ intrinsicInterior ℝ ((m j : Set _) ∩ naturalSpace ν y),

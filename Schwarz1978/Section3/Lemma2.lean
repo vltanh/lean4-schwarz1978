@@ -100,7 +100,8 @@ theorem lemma2_indicator {U : Ω → ℝ} (hU : AEStronglyMeasurable U P) (h0 : 
 
 /-- **Lemma 2** (`lem:2`). If two bounded nonnegative random variables `U` and `V` agree where
 either exceeds `ρ`, for some `0 < ρ < sup U`, then `log E(Uⁿ) - log E(Vⁿ) → 0`. The supremum is the
-essential one. -/
+essential one: the lemma is false for the supremum over all points, if `U` exceeds `ρ` only on a
+null set. -/
 theorem lemma2 {U V : Ω → ℝ} (hU : AEMeasurable U P) (hV : AEMeasurable V P)
     (hU0 : ∀ᵐ ω ∂P, 0 ≤ U ω) (hV0 : ∀ᵐ ω ∂P, 0 ≤ V ω) {B : ℝ} (hUB : ∀ᵐ ω ∂P, U ω ≤ B)
     (hVB : ∀ᵐ ω ∂P, V ω ≤ B) {ρ : ℝ} (hρ : 0 < ρ) (hρU : ρ < essSup U P)
@@ -129,9 +130,10 @@ theorem lemma2 {U V : Ω → ℝ} (hU : AEMeasurable U P) (hV : AEMeasurable V P
       simp only [ha, hb, ite_false]
   rw [this]; ring
 
-/-- Lemma 2 for the variable `V` that is `U` where `U` exceeds `ρ` and vanishes elsewhere: only the
-part where `U > ρ` counts. The supremum of `U` exceeds `ρ` because `U > c` with a positive
-probability. -/
+/-- Lemma 2 in the form that the proof of the proposition uses: only the part where `U > ρ` counts.
+The supremum of `U` exceeds `ρ` because `U > c` with a positive probability. This is the case of the
+lemma from which its proof starts, `lemma2_indicator`, stated here as an application of the lemma,
+which the proposition cites. -/
 theorem lemma2_restrict {U : Ω → ℝ} (hU : AEStronglyMeasurable U P) (hU0 : ∀ᵐ ω ∂P, 0 ≤ U ω) {B : ℝ}
     (hUB : ∀ᵐ ω ∂P, U ω ≤ B) {ρ c : ℝ} (hρ : 0 < ρ) (hρc : ρ < c) (hc : 0 < P.real {ω | c < U ω}) :
     Tendsto (fun n : ℕ ↦ Real.log (∫ ω, U ω ^ n ∂P) -
