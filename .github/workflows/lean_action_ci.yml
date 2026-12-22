@@ -43,4 +43,4 @@ jobs:
       - name: Check the Markdown tables
         run: >-
           python3 scripts/check_md_tables.py README.md docs/Schwarz1978/REPORT.md
-          docs/Schwarz1978/CREDITS.md
+          docs/Schwarz1978/CREDITS.md Schwarz1978/Basic/README.md

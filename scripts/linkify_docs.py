@@ -39,7 +39,8 @@ from pathlib import Path
 
 # ---- configuration -------------------------------------------------------------------------
 # The Markdown documents to process.
-DOCS = ['README.md', 'docs/Schwarz1978/REPORT.md', 'docs/Schwarz1978/CREDITS.md']
+DOCS = ['README.md', 'docs/Schwarz1978/REPORT.md', 'docs/Schwarz1978/CREDITS.md',
+        'Schwarz1978/Basic/README.md']
 # Namespaces in which the documents name declarations without their prefix, most specific last:
 # the paper's library, then its Challenge.
 NAMESPACES = []
