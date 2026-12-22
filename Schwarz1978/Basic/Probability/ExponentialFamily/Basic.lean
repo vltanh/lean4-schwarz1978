@@ -122,7 +122,8 @@ theorem convexOn_logPartition [NeZero ν] (hT : AEStronglyMeasurable T ν) :
   simpa [smul_eq_mul] using sub_nonpos.1 hint
 
 /-- **The log-partition function is strictly convex** if no nonzero linear function of the statistic
-is almost everywhere constant. -/
+is almost everywhere constant, by the case of equality in the convexity of the exponential
+function. -/
 theorem strictConvexOn_logPartition [NeZero ν] (hT : AEStronglyMeasurable T ν)
     (hfull : ∀ v : E, v ≠ 0 → ∀ c : ℝ, ¬ ∀ᵐ x ∂ν, ⟪v, T x⟫ = c) :
     StrictConvexOn ℝ (naturalParameterSpace ν T) (logPartition ν T) := by

@@ -22,6 +22,8 @@ choices if and only if it makes `R (δ x) x` least for almost every `x`.
 open MeasureTheory
 open scoped ENNReal
 
+namespace MeasureTheory
+
 variable {Ω J : Type*} [MeasurableSpace Ω] [Fintype J] [MeasurableSpace J]
 
 /-- **A measurable choice of a least function** among finitely many measurable functions. -/
@@ -84,3 +86,5 @@ theorem lintegral_choice_le_iff [Nonempty J] {P : Measure Ω} {R : J → Ω → 
     rw [← hx']; exact hmin x i
   · intro h δ' _
     exact lintegral_mono_ae (h.mono fun x hx ↦ hx _)
+
+end MeasureTheory

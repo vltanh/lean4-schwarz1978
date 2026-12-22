@@ -232,7 +232,13 @@ theorem tendsto_iInf_risk [Nonempty J] (hf : IsKoopmanDarmois ν y) (hm : Functi
 
 /-- (`s3:akaike`) **Akaike's criterion is not asymptotically optimal** when one of the models
 contains another one. When no model contains another one, it is asymptotically optimal in the sense of
-`IsAsymptoticallyOptimal`. -/
+`IsAsymptoticallyOptimal`.
+
+Departure from the paper: the paper infers the claim from its proposition and from the difference of
+the penalties. For fixed `Y` the two criteria choose the same models for all large `n`
+(`criteria_eventually_agree`), so that the proposition does not give the claim. The proof shows for
+random observations, by the central limit theorem, that the probability of choosing a larger model
+than the true one does not tend to zero. -/
 theorem akaike_asymptotically_optimal_iff (hf : IsKoopmanDarmois ν y) (hm : Function.Injective m)
     (hμ : ∀ j, IsModelPrior (naturalSpace ν y) (m j) (μ j)) (hα : ∀ j, 0 < α j)
     (hint : ∀ j, ((m j : Set _) ∩ intrinsicInterior ℝ (naturalSpace ν y)).Nonempty)

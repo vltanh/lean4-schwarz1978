@@ -15,6 +15,8 @@ supremum of `V`. This is the limit of the `Lⁿ` norms as `n → ∞`.
 
 open MeasureTheory Filter Topology
 
+namespace MeasureTheory
+
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
 /-- The power `Vⁿ` of a bounded nonnegative measurable function on a finite measure space is
@@ -94,3 +96,5 @@ theorem tendsto_integral_pow_rpow_inv_essSup [IsProbabilityMeasure P] {V : Ω �
       = (c ^ n * P.real {ω | c < V ω}) ^ ((n : ℝ)⁻¹) := by
         rw [Real.mul_rpow (by positivity) hp.le, Real.pow_rpow_inv_natCast hc0.le hn0.ne']
     _ ≤ (∫ ω, V ω ^ n ∂P) ^ ((n : ℝ)⁻¹) := by gcongr
+
+end MeasureTheory

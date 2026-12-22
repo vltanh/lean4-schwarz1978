@@ -34,7 +34,7 @@ variable {𝓧 : Type*} [MeasurableSpace 𝓧] {K : ℕ} {ν : Measure 𝓧}
 
 /-! ### The term `½ kⱼ log n` -/
 
-/-- (`s1:procedure`) **The term `½ kⱼ log n`**. Among the criteria `n sup (Y · θ - b(θ)) - kⱼ cₙ`,
+/-- (`s1:penalty`) **The term `½ kⱼ log n`**. Among the criteria `n sup (Y · θ - b(θ)) - kⱼ cₙ`,
 those with `cₙ = ½ log n` up to a bounded amount, and no others, stay within a bounded distance of
 `S(Y, n, j)`, for a model of positive dimension and fixed `Y` as in the proposition. -/
 theorem penalty_bounded_iff (hf : IsKoopmanDarmois ν y)

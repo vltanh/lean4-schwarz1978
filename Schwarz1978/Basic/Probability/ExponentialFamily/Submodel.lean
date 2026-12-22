@@ -17,6 +17,7 @@ holds along a subspace `D`, for a parameter `θ₀` that is only interior relati
 * `ExponentialFamily.exists_bounds`: the bounds at an interior point, with the mean as the slope.
 * `ExponentialFamily.exists_bounds_restrict`: the bounds along `θ₀ + D`.
 * `ExponentialFamily.exists_covariance_restrict`: the covariance matrix along `θ₀ + D`.
+* `ExponentialFamily.strictConvexOn_logPartition_of_covariance`: strict convexity.
 * `ExponentialFamily.exists_bounds_of_isMaxOn`: the bounds for `⟪Y, θ⟫ - b(θ)` around the point
   where it is largest on `θ₀ + D`.
 -/
@@ -180,6 +181,65 @@ theorem exists_bounds_submodel [NeZero ν] (hT : AEStronglyMeasurable T ν)
   obtain ⟨l₁, hl₁, l₂, hl₂, r, hr, h1, h2, h3⟩ := exists_bounds_restrict hT hfull D h₀ hr₀ hD rfl
   exact ⟨_, l₁, hl₁, l₂, hl₂, r, hr, fun h hh ↦ h1 ⟨h, hh⟩,
     fun h hh hne ↦ h2 ⟨h, hh⟩ (by simpa using hne), fun h hh ↦ h3 ⟨h, hh⟩⟩
+
+/-- **The log-partition function is strictly convex because the covariance matrix is positive
+definite**: at an inner point of a segment, it exceeds its linear part by the bounds along the
+segment. The point need not be interior to the natural parameter space, only relative to the
+segment. -/
+theorem strictConvexOn_logPartition_of_covariance [NeZero ν] (hT : AEStronglyMeasurable T ν)
+    (hfull : ∀ v : E, v ≠ 0 → ∀ c : ℝ, ¬ ∀ᵐ x ∂ν, ⟪v, T x⟫ = c) :
+    StrictConvexOn ℝ (naturalParameterSpace ν T) (logPartition ν T) := by
+  have hconv := convex_naturalParameterSpace hT
+  refine ⟨hconv, fun x hx z hz hne a c ha hc hac ↦ ?_⟩
+  set p := a • x + c • z with hp
+  have hpN : p ∈ naturalParameterSpace ν T := hconv hx hz ha.le hc.le hac
+  have hv : z - x ≠ 0 := sub_ne_zero.2 hne.symm
+  have hv0 : 0 < ‖z - x‖ := norm_pos_iff.2 hv
+  -- the point is interior relative to the segment
+  have hseg : ∀ t : ℝ, -c ≤ t → t ≤ a → p + t • (z - x) ∈ naturalParameterSpace ν T := by
+    intro t h1 h2
+    have h3 : p + t • (z - x) = (a - t) • x + (c + t) • z := by
+      rw [hp, smul_sub, sub_smul, add_smul]; abel
+    rw [h3]
+    exact hconv hx hz (by linarith) (by linarith) (by linarith)
+  obtain ⟨g, l₁, -, l₂, hl₂, r, hr, -, hquad, hlin⟩ := exists_bounds_submodel (θ₀ := p) hT hfull
+    (Submodule.span ℝ {z - x}) hpN (r₀ := min a c * ‖z - x‖) (by positivity) (by
+      intro u hu hur
+      obtain ⟨t, rfl⟩ := Submodule.mem_span_singleton.1 hu
+      rw [norm_smul, mul_lt_mul_iff_left₀ hv0, Real.norm_eq_abs, abs_lt] at hur
+      exact hseg t (by linarith [min_le_right a c]) (by linarith [min_le_left a c]))
+  have hlt : ∀ t : ℝ, t ≠ 0 → p + t • (z - x) ∈ naturalParameterSpace ν T →
+      logPartition ν T p + t * ⟪g, z - x⟫ < logPartition ν T (p + t • (z - x)) := by
+    intro t ht hmem
+    have hu : t • (z - x) ∈ Submodule.span ℝ {z - x} := Submodule.mem_span_singleton.2 ⟨t, rfl⟩
+    have hu0 : t • (z - x) ≠ 0 := smul_ne_zero ht hv
+    have hpos : 0 < ‖t • (z - x)‖ := norm_pos_iff.2 hu0
+    rw [← real_inner_smul_right]
+    rcases le_total ‖t • (z - x)‖ r with hr' | hr'
+    · have h1 := (hquad _ hu hu0 hr').1
+      have h2 : 0 < l₂ * ‖t • (z - x)‖ ^ 2 := by positivity
+      linarith
+    · have h1 := hlin _ hu hmem hr'
+      have h2 : 0 < l₂ * r * ‖t • (z - x)‖ := by positivity
+      linarith
+  have hxp : p + (-c) • (z - x) = x := by
+    rw [hp, neg_smul, smul_sub]
+    calc _ = (a + c) • x := by rw [add_smul]; abel
+      _ = x := by rw [hac, one_smul]
+  have hzp : p + a • (z - x) = z := by
+    rw [hp, smul_sub]
+    calc _ = (a + c) • z := by rw [add_smul]; abel
+      _ = z := by rw [hac, one_smul]
+  have h1 := hlt (-c) (neg_ne_zero.2 hc.ne') (by rwa [hxp])
+  have h2 := hlt a ha.ne' (by rwa [hzp])
+  rw [hxp] at h1
+  rw [hzp] at h2
+  simp only [smul_eq_mul]
+  have h3 := mul_lt_mul_of_pos_left h1 ha
+  have h4 := mul_lt_mul_of_pos_left h2 hc
+  have h5 : logPartition ν T p = a * logPartition ν T p + c * logPartition ν T p := by
+    rw [← add_mul, hac, one_mul]
+  linarith
 
 /-- **The bounds around a maximum.** If `⟪Y, θ⟫ - b(θ)` is largest on `θ₀ + D` at `θ₀`, which is
 interior relative to `θ₀ + D`, it lies below its maximum by an amount between two positive multiples

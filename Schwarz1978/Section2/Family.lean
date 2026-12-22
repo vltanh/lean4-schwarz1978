@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Convex.Intrinsic
-public import Schwarz1978.Basic.Probability.ExponentialFamily.Quadratic
+public import Schwarz1978.Basic.Probability.ExponentialFamily.Submodel
 public import Schwarz1978.Defs
 
 /-!
@@ -81,14 +81,16 @@ theorem prod_f (ν : Measure 𝓧) (y : 𝓧 → EuclideanSpace ℝ (Fin K)) (θ
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   ring_nf
 
-/-- (`lem:3:concave`) `Y · θ - b(θ)` is strictly concave. -/
+/-- (`lem:3:concave`) `Y · θ - b(θ)` is strictly concave, since the covariance matrix of `y` is
+positive definite. -/
 theorem strictConcaveOn_logLikelihood (hf : IsKoopmanDarmois ν y)
     (Y : EuclideanSpace ℝ (Fin K)) :
     StrictConcaveOn ℝ (naturalSpace ν y) fun θ ↦ ⟪Y, θ⟫ - b ν y θ := by
   have := hf.neZero
   have h1 : ConcaveOn ℝ (naturalSpace ν y) fun θ ↦ ⟪Y, θ⟫ :=
     (innerSL ℝ Y).toLinearMap.concaveOn (convex_naturalSpace hf)
-  exact h1.sub_strictConvexOn (strictConvexOn_logPartition hf.aestronglyMeasurable hf.full)
+  exact h1.sub_strictConvexOn
+    (strictConvexOn_logPartition_of_covariance hf.aestronglyMeasurable hf.full)
 
 /-- (`lem:3:cov`) **The matrix of second-order derivatives of** `b` **is the covariance matrix of**
 `y`, in the interior of `Θ`, and it is positive definite. The gradient of `b` is the mean of `y`. -/

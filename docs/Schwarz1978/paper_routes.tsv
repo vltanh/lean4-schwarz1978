@@ -1,0 +1,42 @@
+# label	environment	proved	results the paper's proof uses
+# The claims of the paper that the library states and the results that the paper's own argument for
+# each of them cites or plainly uses, read from the paper (the pages are those of the journal).
+# scripts/route_check.py compares them with the routes of the formal proofs; route_differences.tsv
+# records the differences.
+#
+# The paper names its proposition, `prop:main`, and its lemmas, `lem:1` to `lem:3`. The other claims
+# are in its running text and have the library's labels: `s1:...` for the introduction (pp. 461-462),
+# `s2:...` for Section 2 (p. 462), `s3:...` for the end of Section 3 (p. 463), and `lem:3:...` for the
+# steps of the proof of Lemma 3. `ext:Ln` is the "well-known fact on Ln norms" in the proof of Lemma 2.
+#
+s1:ml-highest	claim	0	
+s1:bayes-estimators	claim	0	
+s1:not-ac	claim	0	
+s1:leading-term	claim	0	
+s1:support	claim	0	
+s1:second-term	claim	1	prop:main
+s1:procedure	claim	1	prop:main,s2:bayes-solution
+s1:penalty	claim	1	prop:main
+s1:prior-free	claim	1	prop:main
+s1:large-sample	claim	1	prop:main,s2:bayes-solution
+s2:convex	claim	0	
+s2:sufficient	claim	0	
+s2:orthogonal	claim	0	
+s2:other-losses	claim	0	
+s2:posterior	claim	0	
+s2:bayes-formula	claim	0	
+s2:bayes-solution	claim	1	s2:posterior,s2:bayes-formula,s2:sufficient
+prop:main	proposition	1	lem:1,lem:2,lem:3
+lem:1	lemma	1	
+lem:2	lemma	1	ext:Ln
+lem:3	lemma	1	lem:3:cov,lem:3:concave,lem:3:attained
+lem:3:cov	claim	0	
+lem:3:concave	claim	1	lem:3:cov
+lem:3:attained	claim	0	
+s3:parsimony	claim	0	
+s3:eight	claim	0	
+s3:leans	claim	1	s3:eight
+s3:differ	claim	0	
+s3:akaike	claim	1	prop:main,s3:differ
+# The result from prior work that the proof of Lemma 2 cites.
+ext:Ln	cited	0	

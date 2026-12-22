@@ -413,18 +413,13 @@ theorem isBayesSolution_iff_weight (hf : IsKoopmanDarmois ν y)
     refine (ENNReal.add_lt_add_of_lt_of_le (hw j) (not_le.1 hlt) ?_).ne h3
     exact (ENNReal.mul_le_mul_iff_right hc0 ENNReal.coe_ne_top).2 h
 
-/-- (`s2:posterior`) **The Bayes solution consists of selecting the model that is a posteriori most
-probable**, with a fixed penalty for guessing the wrong model. -/
-theorem isBayesSolution_iff_posterior (hf : IsKoopmanDarmois ν y)
-    (hμ : ∀ j, IsModelPrior (naturalSpace ν y) (m j) (μ j)) (hα : ∀ j, 0 < α j) {c : ℝ≥0}
-    (hc : 0 < c) {δ : (Fin n → 𝓧) → J} (hδ : Measurable δ) :
-    IsBayesSolution ν y α μ (fun j _ i ↦ if i = j then 0 else (c : ℝ≥0∞)) δ ↔
-      ∀ θ ∈ naturalSpace ν y, ∀ᵐ x ∂(Measure.pi fun _ : Fin n ↦ law ν y θ), ∀ j,
-        posterior ν y α μ x j ≤ posterior ν y α μ x (δ x) := by
-  rw [isBayesSolution_iff_weight hf hμ hc hδ]
-  refine forall₂_congr fun θ hθ ↦ eventually_congr ?_
-  filter_upwards [ae_weight_ne_top (α := α) (n := n) hf hμ hθ] with x hx
-  refine forall_congr' fun j ↦ ?_
+omit [MeasurableSpace J] [MeasurableSingletonClass J] [DecidableEq J] in
+/-- One model is a posteriori at least as probable as another one if and only if its weight is at
+least as large. -/
+theorem posterior_le_posterior_iff (hf : IsKoopmanDarmois ν y)
+    (hμ : ∀ j, IsModelPrior (naturalSpace ν y) (m j) (μ j)) (hα : ∀ j, 0 < α j) {x : Fin n → 𝓧}
+    (hx : ∀ j, weight ν y α μ x j ≠ ∞) (i j : J) :
+    posterior ν y α μ x i ≤ posterior ν y α μ x j ↔ weight ν y α μ x i ≤ weight ν y α μ x j := by
   have hpos : weight ν y α μ x j ≠ 0 := by
     have := (hμ j).isProbabilityMeasure
     refine mul_ne_zero (by exact_mod_cast (hα j).ne') ?_
@@ -436,6 +431,19 @@ theorem isBayesSolution_iff_posterior (hf : IsKoopmanDarmois ν y)
     hpos (Finset.sum_eq_zero_iff.1 h j (Finset.mem_univ j))
   have htop : ∑ i, weight ν y α μ x i ≠ ∞ := ENNReal.sum_ne_top.2 fun i _ ↦ hx i
   rw [posterior, posterior, ENNReal.div_le_iff h0 htop, ENNReal.div_mul_cancel h0 htop]
+
+/-- (`s2:posterior`) **The Bayes solution consists of selecting the model that is a posteriori most
+probable**, with a fixed penalty for guessing the wrong model. -/
+theorem isBayesSolution_iff_posterior (hf : IsKoopmanDarmois ν y)
+    (hμ : ∀ j, IsModelPrior (naturalSpace ν y) (m j) (μ j)) (hα : ∀ j, 0 < α j) {c : ℝ≥0}
+    (hc : 0 < c) {δ : (Fin n → 𝓧) → J} (hδ : Measurable δ) :
+    IsBayesSolution ν y α μ (fun j _ i ↦ if i = j then 0 else (c : ℝ≥0∞)) δ ↔
+      ∀ θ ∈ naturalSpace ν y, ∀ᵐ x ∂(Measure.pi fun _ : Fin n ↦ law ν y θ), ∀ j,
+        posterior ν y α μ x j ≤ posterior ν y α μ x (δ x) := by
+  rw [isBayesSolution_iff_weight hf hμ hc hδ]
+  refine forall₂_congr fun θ hθ ↦ eventually_congr ?_
+  filter_upwards [ae_weight_ne_top (α := α) (n := n) hf hμ hθ] with x hx
+  exact forall_congr' fun j ↦ (posterior_le_posterior_iff hf hμ hα hx j (δ x)).symm
 
 omit [Fintype J] [MeasurableSpace J] [MeasurableSingletonClass J] [DecidableEq J] in
 /-- The weight of a model is `exp S(Y, n, j)` when it is finite. -/
@@ -474,11 +482,11 @@ theorem bayes_solution (hf : IsKoopmanDarmois ν y)
       ∀ θ ∈ naturalSpace ν y, ∀ᵐ x ∂(Measure.pi fun _ : Fin n ↦ law ν y θ), ∀ j,
         S ν y (m j) (α j) (μ j) (average y x) n ≤
           S ν y (m (δ x)) (α (δ x)) (μ (δ x)) (average y x) n := by
-  rw [isBayesSolution_iff_weight hf hμ hc hδ]
+  rw [isBayesSolution_iff_posterior hf hμ hα hc hδ]
   refine forall₂_congr fun θ hθ ↦ eventually_congr ?_
   filter_upwards [ae_weight_ne_top (α := α) (n := n) hf hμ hθ] with x hx
   refine forall_congr' fun j ↦ ?_
-  rw [weight_eq_exp_S hf (hμ j) (hα j) (hx j),
+  rw [posterior_le_posterior_iff hf hμ hα hx, weight_eq_exp_S hf (hμ j) (hα j) (hx j),
     weight_eq_exp_S hf (hμ (δ x)) (hα (δ x)) (hx (δ x)),
     ENNReal.ofReal_le_ofReal_iff (Real.exp_pos _).le, Real.exp_le_exp]
 

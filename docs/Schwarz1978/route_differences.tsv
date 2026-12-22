@@ -1,0 +1,21 @@
+# label	difference	reason
+# The differences between the routes of the paper's proofs (paper_routes.tsv) and those of the formal
+# proofs that scripts/route_check.py reports, each with its reason: a departure that a docstring
+# records, a hypothesis that takes the place of a claim that is false in general, or a use that the
+# paper leaves implicit.
+s1:procedure	-s2:bayes-solution	`bayes_eventually_schwarz` is stated for a model that maximizes `S(Y, n, j)`, and `bayes_solution` says that these are the models that a Bayes solution chooses. The two theorems together are the paper's argument.
+s1:procedure	+s3:parsimony	The comparison of the criteria of two models for fixed `Y` and large `n` (`eventually_criterion_le_iff`), which the paper states in words on p. 463, turns the bounded remainder of the proposition into a statement on the chosen model.
+s1:large-sample	-prop:main	Departure recorded in the docstring of `schwarz_asymptotically_optimal`: the remainder of the proposition is bounded for fixed `Y` only, and `Y` depends on `n` for random observations. The proof bounds the likelihood around the true parameter.
+s1:large-sample	-s2:bayes-solution	The same: the mean loss of the procedure tends to zero, so that it is compared with the least one without the form of the Bayes solution.
+s1:large-sample	+s2:convex	Left implicit in the paper: almost every parameter of a model is in the relative interior of `Θ`, a convex set.
+s2:bayes-solution	-s2:bayes-formula	The a posteriori probability is defined by Bayes' formula (`posterior`), and `lintegral_posterior` proves that it is the conditional probability of the model given the observations. The proof uses the definition.
+lem:3	-lem:3:attained	That the maximum is attained is a hypothesis of `lemma3`, since the claim is false in general; `maximum_attained_iff` says when it holds.
+lem:3	-lem:3:concave	The proof uses concavity: from the quadratic upper bound at the boundary of the neighborhood, it gives a bound outside. The strictness is in the quadratic bound.
+lem:3	-lem:3:cov	`hessian_b` states the fact for the whole family. The proof uses it for the family restricted to the model, whose statistic is the projection of `y` on the direction of the model, from the same lemmas (`exists_eigenvalue_bounds`).
+lem:3:concave	-lem:3:cov	The same, for the family restricted to a segment, since a segment of `Θ` may lie in its boundary, where `b` has no matrix of second-order derivatives.
+lem:3:concave	+s2:convex	Left implicit in the paper: concavity is a property of functions on convex sets.
+s3:leans	+s2:sufficient	The criterion as a function of `Y` (`criterion_eq`), which the paper uses without reference.
+s3:akaike	-prop:main	Departure recorded in the docstring of `akaike_asymptotically_optimal_iff`: for fixed `Y` and large `n`, both criteria choose the same models (`criteria_eventually_agree`), so that the proposition does not give the claim. The proof compares the likelihoods of nested models for random observations.
+s3:akaike	-s3:differ	The same: the difference of the penalties tends to infinity, but this does not decide how often the procedures choose different models. The proof uses the central limit theorem.
+s3:akaike	+s2:convex	As for the asymptotic optimality of the procedure.
+s3:akaike	+s2:sufficient	The likelihood as a function of `Y`, which the paper uses without reference.

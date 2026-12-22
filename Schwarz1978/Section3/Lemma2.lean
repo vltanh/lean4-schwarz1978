@@ -129,4 +129,30 @@ theorem lemma2 {U V : Ω → ℝ} (hU : AEMeasurable U P) (hV : AEMeasurable V P
       simp only [ha, hb, ite_false]
   rw [this]; ring
 
+/-- Lemma 2 for the variable `V` that is `U` where `U` exceeds `ρ` and vanishes elsewhere: only the
+part where `U > ρ` counts. The supremum of `U` exceeds `ρ` because `U > c` with a positive
+probability. -/
+theorem lemma2_restrict {U : Ω → ℝ} (hU : AEStronglyMeasurable U P) (hU0 : ∀ᵐ ω ∂P, 0 ≤ U ω) {B : ℝ}
+    (hUB : ∀ᵐ ω ∂P, U ω ≤ B) {ρ c : ℝ} (hρ : 0 < ρ) (hρc : ρ < c) (hc : 0 < P.real {ω | c < U ω}) :
+    Tendsto (fun n : ℕ ↦ Real.log (∫ ω, U ω ^ n ∂P) -
+      Real.log (∫ ω, (if ρ < U ω then U ω else 0) ^ n ∂P)) atTop (𝓝 0) := by
+  have hsup : c ≤ essSup U P := by
+    by_contra hlt
+    refine hc.ne' ((measureReal_eq_zero_iff).2 (measure_eq_zero_iff_ae_notMem.2 ?_))
+    filter_upwards [ae_le_essSup (isBoundedUnder_of_eventually_le hUB)] with ω h
+    exact not_lt.2 (h.trans (not_le.1 hlt).le)
+  have hV : AEMeasurable (fun ω ↦ if ρ < U ω then U ω else 0) P :=
+    (Measurable.ite measurableSet_Ioi measurable_id measurable_const).comp_aemeasurable
+      hU.aemeasurable
+  refine lemma2 (B := B) hU.aemeasurable hV hU0 ?_ hUB ?_ hρ (hρc.trans_le hsup)
+    (Eventually.of_forall fun ω h ↦ ?_)
+  · filter_upwards [hU0] with ω h
+    split_ifs <;> [exact h; exact le_rfl]
+  · filter_upwards [hU0, hUB] with ω h0 h
+    split_ifs <;> [exact h; exact h0.trans h]
+  · by_cases hρU : ρ < U ω
+    · simp [hρU]
+    · simp only [hρU, ite_false] at h
+      exact absurd (h.resolve_left id) (not_lt.2 hρ.le)
+
 end Schwarz1978

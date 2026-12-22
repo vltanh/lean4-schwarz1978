@@ -107,7 +107,7 @@ theorem one_lt_half_log_iff (n : ℕ) : 1 < 1 / 2 * Real.log n ↔ 8 ≤ n := by
     have h3 : 2 < Real.log n := (Real.lt_log_iff_exp_lt (by linarith)).2 (by rw [he]; nlinarith)
     linarith
 
-/-- (`s3:eight`) **Schwarz's procedure leans more than Akaike's towards lower-dimensional models**
+/-- (`s3:leans`) **Schwarz's procedure leans more than Akaike's towards lower-dimensional models**
 when there are eight or more observations: the model that it chooses has at most the dimension of the
 one that Akaike's chooses. The maxima of the likelihood over the two models are assumed finite. -/
 theorem finrank_le_of_criterion {J : Type*} {m : J → AffineSubspace ℝ (EuclideanSpace ℝ (Fin K))}

@@ -84,7 +84,7 @@ theorem tendsto_log_integral_ball (h₀ : θ₀ ∈ m) (A : ℝ) {l : ℝ} (hl :
     have h1 : ‖θ - θ₀‖ < δ / 2 := by simpa [dist_eq_norm] using hθ
     have : l * ‖θ - θ₀‖ ^ 2 < l * (δ / 2) ^ 2 := by gcongr
     simp only [hh]; linarith
-  have h2 := lemma2_indicator (P := M.tilted h) (U := fun θ ↦ Real.exp (h θ))
+  have h2 := lemma2_restrict (P := M.tilted h) (U := fun θ ↦ Real.exp (h θ))
     (Real.continuous_exp.comp hcont).aestronglyMeasurable
     (Eventually.of_forall fun θ ↦ (Real.exp_pos _).le) (B := Real.exp A)
     (Eventually.of_forall fun θ ↦ Real.exp_le_exp.2 (by
@@ -209,7 +209,7 @@ theorem eventually_abs_remainder_le (hf : IsKoopmanDarmois ν y)
     rw [smul_apply, h1, ENNReal.smul_def, smul_eq_mul]
     exact ENNReal.mul_pos (by exact_mod_cast hc₀.ne') (restrict_model_ball_pos h₀.1 hδ).ne'
   -- the upper bound: by Lemma 2 only the part where `U > ρ` counts
-  have h2 := lemma2_indicator hUm.aestronglyMeasurable hU0 hUB hρ hρc hcU
+  have h2 := lemma2_restrict hUm.aestronglyMeasurable hU0 hUB hρ hρc hcU
   have hup : ∀ᶠ n : ℕ in atTop, Real.log (∫ θ, Real.exp ((⟪Y, θ⟫ - b ν y θ) * n) ∂μ) ≤
       n * A - k / 2 * Real.log n + (k / 2 * Real.log (Real.pi / l₂) + Real.log C₀ + 1) := by
     filter_upwards [h2.eventually_lt_const one_pos, eventually_gt_atTop 0] with n hn hn0

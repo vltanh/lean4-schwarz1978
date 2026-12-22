@@ -466,7 +466,12 @@ theorem tendsto_risk (hf : IsKoopmanDarmois ν y) (hm : Function.Injective m)
 /-- (`s1:large-sample`) **Schwarz's procedure is a large-sample version of the Bayes
 procedures.** Under the assumptions of Section 2, the rule that maximizes
 `log M(X₁, …, Xₙ) - ½ kⱼ log n` is asymptotically optimal, whatever the a priori distribution and
-the bounded loss function are. -/
+the bounded loss function are, if every model meets the relative interior of `Θ`.
+
+Departure from the paper: the paper derives the procedure from its proposition, whose remainder is
+bounded for fixed `Y` only. For random observations `Y` depends on `n`, and the proof shows instead
+that the procedure chooses the true model with a probability that tends to one, by bounds for the
+likelihood around the true parameter and Chebyshev's inequality. -/
 theorem schwarz_asymptotically_optimal (hf : IsKoopmanDarmois ν y) (hm : Function.Injective m)
     (hμ : ∀ j, IsModelPrior (naturalSpace ν y) (m j) (μ j))
     (hint : ∀ j, ((m j : Set _) ∩ intrinsicInterior ℝ (naturalSpace ν y)).Nonempty)
