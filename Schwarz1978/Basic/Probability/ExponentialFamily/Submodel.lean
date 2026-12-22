@@ -15,9 +15,11 @@ holds along a subspace `D`, for a parameter `θ₀` that is only interior relati
 ## Main results
 
 * `ExponentialFamily.exists_bounds`: the bounds at an interior point, with the mean as the slope.
-* `ExponentialFamily.exists_bounds_submodel`: the bounds along `θ₀ + D`.
+* `ExponentialFamily.exists_bounds_restrict`: the bounds along `θ₀ + D`.
+* `ExponentialFamily.exists_covariance_restrict`: the covariance matrix along `θ₀ + D`.
 * `ExponentialFamily.exists_bounds_of_isMaxOn`: the bounds for `⟪Y, θ⟫ - b(θ)` around the point
-  where it is largest on `θ₀ + D`. -/
+  where it is largest on `θ₀ + D`.
+-/
 
 @[expose] public section
 
@@ -77,8 +79,93 @@ theorem full_restrictStatistic (D : Submodule ℝ E)
   simp_rw [inner_restrictStatistic]
   exact hfull v (by simpa using hv) c
 
-/-- **The bounds along a subspace** `D`, for a parameter `θ₀` that is interior relative to `θ₀ + D`.
--/
+/-- A parameter that is interior relative to `θ₀ + D` is an interior point of the natural parameter
+space of the restricted family. -/
+theorem zero_mem_interior_restrict (D : Submodule ℝ E) (h₀ : θ₀ ∈ naturalParameterSpace ν T) {r₀ : ℝ}
+    (hr₀ : 0 < r₀) (hD : ∀ u ∈ D, ‖u‖ < r₀ → θ₀ + u ∈ naturalParameterSpace ν T) :
+    (0 : D) ∈ interior
+      (naturalParameterSpace (ν.tilted fun x ↦ ⟪θ₀, T x⟫) (restrictStatistic D T)) := by
+  refine mem_interior_iff_mem_nhds.2 (Metric.mem_nhds_iff.2 ⟨r₀, hr₀, fun u hu ↦ ?_⟩)
+  rw [mem_naturalParameterSpace_restrict D h₀]
+  exact hD u u.2 (by simpa using hu)
+
+/-- The member of the restricted family with the parameter `0` is the member `θ₀` of the family. -/
+theorem tilted_restrict_zero [NeZero ν] (D : Submodule ℝ E) (h₀ : θ₀ ∈ naturalParameterSpace ν T) :
+    ((ν.tilted fun x ↦ ⟪θ₀, T x⟫).tilted fun x ↦ ⟪(0 : D), restrictStatistic D T x⟫) =
+      ν.tilted fun x ↦ ⟪θ₀, T x⟫ := by
+  have hprob : IsProbabilityMeasure (ν.tilted fun x ↦ ⟪θ₀, T x⟫) := isProbabilityMeasure_tilted h₀
+  simp_rw [inner_zero_left]
+  exact tilted_const _ 0
+
+/-- The statistic of the restricted family is square-integrable. -/
+theorem memLp_restrictStatistic [NeZero ν] (hT : AEStronglyMeasurable T ν) (D : Submodule ℝ E)
+    (h₀ : θ₀ ∈ naturalParameterSpace ν T) {r₀ : ℝ} (hr₀ : 0 < r₀)
+    (hD : ∀ u ∈ D, ‖u‖ < r₀ → θ₀ + u ∈ naturalParameterSpace ν T) :
+    MemLp (restrictStatistic D T) 2 (ν.tilted fun x ↦ ⟪θ₀, T x⟫) := by
+  have hTD := aestronglyMeasurable_restrictStatistic (θ₀ := θ₀) D hT
+  rw [memLp_two_iff_integrable_sq_norm hTD]
+  have h := integrable_tilted_of_growth hTD (zero_mem_interior_restrict D h₀ hr₀ hD)
+    (hTD.norm.pow 2) (C := 1) (k := 2) fun x ↦ by simp
+  rwa [tilted_restrict_zero D h₀] at h
+
+/-- The covariance matrix of the statistic of the restricted family is positive definite. -/
+theorem exists_covariance_restrict [NeZero ν] (hT : AEStronglyMeasurable T ν)
+    (hfull : ∀ v : E, v ≠ 0 → ∀ c : ℝ, ¬ ∀ᵐ x ∂ν, ⟪v, T x⟫ = c) (D : Submodule ℝ E)
+    (h₀ : θ₀ ∈ naturalParameterSpace ν T) {r₀ : ℝ} (hr₀ : 0 < r₀)
+    (hD : ∀ u ∈ D, ‖u‖ < r₀ → θ₀ + u ∈ naturalParameterSpace ν T) :
+    ∃ H : D →L[ℝ] D, (H : D →ₗ[ℝ] D).IsSymmetric ∧ (∀ v ≠ 0, 0 < ⟪H v, v⟫) ∧
+      ∀ v, ⟪H v, v⟫ =
+        Var[fun x ↦ ⟪restrictStatistic D T x, v⟫; ν.tilted fun x ↦ ⟪θ₀, T x⟫] := by
+  have hprob : IsProbabilityMeasure (ν.tilted fun x ↦ ⟪θ₀, T x⟫) := isProbabilityMeasure_tilted h₀
+  have hTD := aestronglyMeasurable_restrictStatistic (θ₀ := θ₀) D hT
+  have h0 := zero_mem_interior_restrict D h₀ hr₀ hD
+  obtain ⟨H, -, hH⟩ := hasFDerivAt_mean hTD h0
+  rw [tilted_restrict_zero D h₀] at hH
+  have hvar : ∀ v, ⟪H v, v⟫ =
+      Var[fun x ↦ ⟪v, restrictStatistic D T x⟫; ν.tilted fun x ↦ ⟪θ₀, T x⟫] := fun v ↦ by
+    rw [hH, covariance_self hTD.const_inner.aemeasurable]
+  refine ⟨H, fun u v ↦ ?_, fun v hv ↦ ?_, fun v ↦ ?_⟩
+  · simp only [ContinuousLinearMap.coe_coe]
+    rw [hH, real_inner_comm, hH, covariance_comm]
+  · have h := variance_inner_pos hTD (full_restrictStatistic D hfull h₀) h0 hv
+    rw [tilted_restrict_zero D h₀] at h
+    rwa [hvar]
+  · rw [hvar]
+    simp_rw [real_inner_comm v]
+
+/-- **The bounds along a subspace** `D`, for a parameter `θ₀` that is interior relative to `θ₀ + D`,
+with the mean of the statistic of the restricted family as the slope. -/
+theorem exists_bounds_restrict [NeZero ν] (hT : AEStronglyMeasurable T ν)
+    (hfull : ∀ v : E, v ≠ 0 → ∀ c : ℝ, ¬ ∀ᵐ x ∂ν, ⟪v, T x⟫ = c) (D : Submodule ℝ E)
+    (h₀ : θ₀ ∈ naturalParameterSpace ν T) {r₀ : ℝ} (hr₀ : 0 < r₀)
+    (hD : ∀ u ∈ D, ‖u‖ < r₀ → θ₀ + u ∈ naturalParameterSpace ν T) {g : D}
+    (hg : g = ∫ x, restrictStatistic D T x ∂(ν.tilted fun x ↦ ⟪θ₀, T x⟫)) :
+    ∃ l₁ > 0, ∃ l₂ > 0, ∃ r > 0,
+      (∀ h : D, ‖h‖ ≤ r → θ₀ + h ∈ naturalParameterSpace ν T) ∧
+      (∀ h : D, h ≠ 0 → ‖h‖ ≤ r →
+        l₂ * ‖h‖ ^ 2 < logPartition ν T (θ₀ + h) - logPartition ν T θ₀ - ⟪g, h⟫ ∧
+        logPartition ν T (θ₀ + h) - logPartition ν T θ₀ - ⟪g, h⟫ < l₁ * ‖h‖ ^ 2) ∧
+      ∀ h : D, θ₀ + h ∈ naturalParameterSpace ν T → r ≤ ‖h‖ →
+        l₂ * r * ‖h‖ ≤ logPartition ν T (θ₀ + h) - logPartition ν T θ₀ - ⟪g, h⟫ := by
+  have hprob : IsProbabilityMeasure (ν.tilted fun x ↦ ⟪θ₀, T x⟫) := isProbabilityMeasure_tilted h₀
+  have h0 := zero_mem_interior_restrict D h₀ hr₀ hD
+  obtain ⟨l₁, hl₁, l₂, hl₂, r, hr, hmem, hquad, hlin⟩ :=
+    exists_bounds (aestronglyMeasurable_restrictStatistic D hT)
+      (full_restrictStatistic D hfull h₀) h0
+  have hB0 : logPartition (ν.tilted fun x ↦ ⟪θ₀, T x⟫) (restrictStatistic D T) 0 = 0 := by
+    rw [logPartition_restrict D h₀ (by simpa using h₀)]; simp
+  have hmean : mean (ν.tilted fun x ↦ ⟪θ₀, T x⟫) (restrictStatistic D T) 0 = g := by
+    rw [mean, tilted_restrict_zero D h₀, hg]
+  simp only [zero_add, hB0, sub_zero, hmean] at hmem hquad hlin
+  refine ⟨l₁, hl₁, l₂, hl₂, r, hr, fun h hhr ↦ ?_, fun h hne hhr ↦ ?_, fun h hhΘ hhr ↦ ?_⟩
+  · exact (mem_naturalParameterSpace_restrict D h₀ h).1 (hmem h hhr)
+  · have hin := (mem_naturalParameterSpace_restrict D h₀ h).1 (hmem h hhr)
+    have := hquad h hne hhr
+    rwa [logPartition_restrict D h₀ hin] at this
+  · have := hlin h ((mem_naturalParameterSpace_restrict D h₀ h).2 hhΘ) hhr
+    rwa [logPartition_restrict D h₀ hhΘ] at this
+
+/-- The bounds along a subspace `D`, for vectors of the whole space. -/
 theorem exists_bounds_submodel [NeZero ν] (hT : AEStronglyMeasurable T ν)
     (hfull : ∀ v : E, v ≠ 0 → ∀ c : ℝ, ¬ ∀ᵐ x ∂ν, ⟪v, T x⟫ = c) (D : Submodule ℝ E)
     (h₀ : θ₀ ∈ naturalParameterSpace ν T) {r₀ : ℝ} (hr₀ : 0 < r₀)
@@ -90,30 +177,9 @@ theorem exists_bounds_submodel [NeZero ν] (hT : AEStronglyMeasurable T ν)
         logPartition ν T (θ₀ + h) - logPartition ν T θ₀ - ⟪g, h⟫ < l₁ * ‖h‖ ^ 2) ∧
       ∀ h ∈ D, θ₀ + h ∈ naturalParameterSpace ν T → r ≤ ‖h‖ →
         l₂ * r * ‖h‖ ≤ logPartition ν T (θ₀ + h) - logPartition ν T θ₀ - ⟪g, h⟫ := by
-  have hprob : IsProbabilityMeasure (ν.tilted fun x ↦ ⟪θ₀, T x⟫) := isProbabilityMeasure_tilted h₀
-  have h0 : (0 : D) ∈ interior
-      (naturalParameterSpace (ν.tilted fun x ↦ ⟪θ₀, T x⟫) (restrictStatistic D T)) := by
-    refine mem_interior_iff_mem_nhds.2 (Metric.mem_nhds_iff.2 ⟨r₀, hr₀, fun u hu ↦ ?_⟩)
-    rw [mem_naturalParameterSpace_restrict D h₀]
-    exact hD u u.2 (by simpa using hu)
-  obtain ⟨l₁, hl₁, l₂, hl₂, r, hr, hmem, hquad, hlin⟩ :=
-    exists_bounds (aestronglyMeasurable_restrictStatistic D hT)
-      (full_restrictStatistic D hfull h₀) h0
-  have hB0 : logPartition (ν.tilted fun x ↦ ⟪θ₀, T x⟫) (restrictStatistic D T) 0 = 0 := by
-    rw [logPartition_restrict D h₀ (by simpa using h₀)]; simp
-  simp only [zero_add, hB0, sub_zero] at hmem hquad hlin
-  refine ⟨(mean (ν.tilted fun x ↦ ⟪θ₀, T x⟫) (restrictStatistic D T) 0 : D), l₁, hl₁, l₂, hl₂, r, hr,
-    fun h hh hhr ↦ ?_, fun h hh hne hhr ↦ ?_, fun h hh hhΘ hhr ↦ ?_⟩
-  · exact (mem_naturalParameterSpace_restrict D h₀ ⟨h, hh⟩).1 (hmem ⟨h, hh⟩ (by simpa using hhr))
-  · have hin := (mem_naturalParameterSpace_restrict D h₀ ⟨h, hh⟩).1
-      (hmem ⟨h, hh⟩ (by simpa using hhr))
-    have := hquad ⟨h, hh⟩ (by simpa using hne) (by simpa using hhr)
-    rw [logPartition_restrict D h₀ hin] at this
-    exact this
-  · have := hlin ⟨h, hh⟩ ((mem_naturalParameterSpace_restrict D h₀ ⟨h, hh⟩).2 hhΘ)
-      (by simpa using hhr)
-    rw [logPartition_restrict D h₀ hhΘ] at this
-    exact this
+  obtain ⟨l₁, hl₁, l₂, hl₂, r, hr, h1, h2, h3⟩ := exists_bounds_restrict hT hfull D h₀ hr₀ hD rfl
+  exact ⟨_, l₁, hl₁, l₂, hl₂, r, hr, fun h hh ↦ h1 ⟨h, hh⟩,
+    fun h hh hne ↦ h2 ⟨h, hh⟩ (by simpa using hne), fun h hh ↦ h3 ⟨h, hh⟩⟩
 
 /-- **The bounds around a maximum.** If `⟪Y, θ⟫ - b(θ)` is largest on `θ₀ + D` at `θ₀`, which is
 interior relative to `θ₀ + D`, it lies below its maximum by an amount between two positive multiples
