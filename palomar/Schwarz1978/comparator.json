@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Schwarz1978.Challenge",
+  "solution_module": "Schwarz1978.Solution",
+  "theorem_names": [
+    "Schwarz1978Challenge.proposition",
+    "Schwarz1978Challenge.maximum_attained_iff",
+    "Schwarz1978Challenge.proposition_counterexample_not_attained",
+    "Schwarz1978Challenge.proposition_counterexample_boundary",
+    "Schwarz1978Challenge.lemma1",
+    "Schwarz1978Challenge.lemma2",
+    "Schwarz1978Challenge.lemma3",
+    "Schwarz1978Challenge.bayes_solution",
+    "Schwarz1978Challenge.penalty_bounded_iff",
+    "Schwarz1978Challenge.bayes_eventually_schwarz",
+    "Schwarz1978Challenge.bayes_estimator_tendsto",
+    "Schwarz1978Challenge.schwarz_asymptotically_optimal",
+    "Schwarz1978Challenge.akaike_asymptotically_optimal_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

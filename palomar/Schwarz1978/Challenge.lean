@@ -237,14 +237,14 @@ theorem lemma3 (hf : IsKoopmanDarmois ν y)
 
 /-! ## The Bayes solution and its large-sample version (Sections 1 and 2) -/
 
-variable {J : Type*} [Fintype J] [DecidableEq J] [MeasurableSpace J] [MeasurableSingletonClass J]
-  {m : J → AffineSubspace ℝ (EuclideanSpace ℝ (Fin K))} {α : J → ℝ≥0}
+variable {J : Type*} [Fintype J] {m : J → AffineSubspace ℝ (EuclideanSpace ℝ (Fin K))} {α : J → ℝ≥0}
   {μ : J → Measure (EuclideanSpace ℝ (Fin K))}
 
 /-- **The Bayes solution** (p. 462). With a fixed penalty for guessing the wrong model, a rule is a
 Bayes solution if and only if, with probability one, it chooses a `j` that maximizes `S(Y, n, j)`.
 -/
-theorem bayes_solution (hf : IsKoopmanDarmois ν y)
+theorem bayes_solution [DecidableEq J] [MeasurableSpace J] [MeasurableSingletonClass J]
+    (hf : IsKoopmanDarmois ν y)
     (hμ : ∀ j, IsModelPrior (naturalSpace ν y) (m j) (μ j)) (hα : ∀ j, 0 < α j) {c : ℝ≥0}
     (hc : 0 < c) {n : ℕ} {δ : (Fin n → 𝓧) → J} (hδ : Measurable δ) :
     IsBayesSolution ν y α μ (fun j _ i ↦ if i = j then 0 else (c : ℝ≥0∞)) δ ↔
@@ -300,12 +300,14 @@ theorem bayes_estimator_tendsto (hf : IsKoopmanDarmois ν y)
 
 /-! ## The comparison with Akaike's criterion (Section 3) -/
 
+variable [MeasurableSpace J] [MeasurableSingletonClass J]
+
 /-- **Schwarz's procedure is asymptotically optimal**, for random observations and every loss
 function that stays between two positive bounds for the wrong guesses, if every model meets the
 relative interior of the natural parameter space. The paper does not state this condition, without
 which the theorem fails. -/
 theorem schwarz_asymptotically_optimal (hf : IsKoopmanDarmois ν y) (hm : Function.Injective m)
-    (hμ : ∀ j, IsModelPrior (naturalSpace ν y) (m j) (μ j)) (hα : ∀ j, 0 < α j)
+    (hμ : ∀ j, IsModelPrior (naturalSpace ν y) (m j) (μ j))
     (hint : ∀ j, ((m j : Set _) ∩ intrinsicInterior ℝ (naturalSpace ν y)).Nonempty)
     {L : J → EuclideanSpace ℝ (Fin K) → J → ℝ≥0∞} (hL : IsBoundedLoss L)
     {δ : ∀ n : ℕ, (Fin n → 𝓧) → J} (hδ : ∀ n, Measurable (δ n))
