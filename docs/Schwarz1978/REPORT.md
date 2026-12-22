@@ -8,28 +8,28 @@ project, listed in [`paper_routes.tsv`](paper_routes.tsv).
 Status of the formalization:
 
 - Every claim of the paper that has a precise statement is stated and proved, the ones that are false as printed in
-  corrected form (Sections 3 and 4). The fact on `L^n` norms that the proof of Lemma 2 cites is proved too
-  (Section 2). Nothing is assumed.
+  corrected form (Sections 3 and 4). The fact on `L^n` norms that the proof of Lemma 2 cites is proved in
+  the library (Section 2).
 - `lake build` succeeds. The only `sorry`s are those of the Challenge, by design, and there is no `axiom`.
   [`scripts/Audit.lean`](../../scripts/Audit.lean) checks that every declaration of the library depends only on [`propext`](https://leanprover-community.github.io/mathlib4_docs/Init/Core.html#propext), [`Classical.choice`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Classical.choice)
   and [`Quot.sound`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Quot.sound).
 - Comparator accepts the Solution against the Challenge, with the kernels of Lean and NanoDa.
-- The proofs follow the paper's, except for two sentences of its text and the hypothesis on the maximum, listed with
-  their reasons in Section 7.
+- The proofs follow the paper's, except at the steps listed with their reasons in Section 7.
 
 ## 1. Summary
 
 | Kind | Findings |
 | --- | --- |
-| Errors | The proposition fails for some `Y`, those for which the maximum of the likelihood is not attained in the relative interior of the model (E3); "easily seen to attain its maximum" is false in general, and "strictly convex" should be "strictly concave" (E6); the strict inequalities of Lemma 3 fail at `θ₀` (E5); the remark on other losses fails for `Y` with ties (E2) |
-| Gaps | The proposition, for fixed `Y`, does not give the validity of the procedure for random observations (E1), nor the claim on Akaike's criterion (E7). Both claims hold, with a condition each |
-| Missing hypotheses | Four, with counterexamples (Section 4) |
+| Errors | The proposition can fail for those `Y` for which the maximum of the likelihood is not attained in the relative interior of the model (E3); "easily seen to attain its maximum" is false in general, and "strictly convex" should be "strictly concave" (E6); the strict inequalities of Lemma 3 fail at `θ₀` (E5); the remark on other losses fails for `Y` with ties (E2) |
+| Gaps | The proposition, for fixed `Y`, does not give the validity of the procedure for random observations (E1), nor the claim on Akaike's criterion (E7). Both claims hold under conditions (Section 4) |
+| Missing hypotheses | Listed with counterexamples in Section 4 |
 | Redundant hypotheses | The a priori density need only be bounded near the maximum, and a few conditions of the setting are not needed by single results (Section 5) |
 | Use of cited results | The one result used in a proof is applied correctly, with the essential supremum (E4) |
 
 For the values of `Y` in the interior of the convex support of the statistic, and a regular family, the
-proposition and its lemmas are right, up to the point `θ₀` in Lemma 3. The final procedure, its justification for large
-samples and its superiority over Akaike's criterion in the setting of the paper all stand.
+proposition and its lemmas are right, up to the point `θ₀` in Lemma 3. For an open natural parameter space the procedure
+is valid for large samples, by another argument than the paper's (E1). Akaike's criterion is not asymptotically optimal
+when one model contains another one (E7).
 
 ## 2. Results from prior work and how the paper uses them
 
@@ -43,7 +43,7 @@ samples and its superiority over Akaike's criterion in the setting of the paper 
 
 | Fact | Where | In the formalization |
 | --- | --- | --- |
-| The natural parameter space is convex | p. 462 | [`Schwarz1978.convex_naturalSpace`](../../Schwarz1978/Section2/Family.lean#L46), by Hölder's inequality |
+| The natural parameter space is convex | p. 462 | [`Schwarz1978.convex_naturalSpace`](../../Schwarz1978/Section2/Family.lean#L46), by the convexity of the exponential function |
 | Bayes' formula | p. 462 | [`Schwarz1978.lintegral_posterior`](../../Schwarz1978/Section2/BayesProcedure.lean#L252), by Tonelli's theorem |
 | The value of the Gaussian integral | Lemma 1 | from Mathlib, on the direction of the model |
 | The second derivatives of `b` are the covariances of `y` | p. 463 ("as is well known") | [`Schwarz1978.hessian_b`](../../Schwarz1978/Section2/Family.lean#L97), by differentiation under the integral sign |
@@ -87,7 +87,7 @@ fails when two models tie. For observations with the normal laws `N(θ, I)` in t
 origin as models, `Y = (1, 1)`, and a priori distributions that treat the axes alike. Let the loss be `3` for confusing
 the axes with each other and `1` for the other wrong guesses. The a posteriori probabilities of the axes are equal, and
 that of the origin is negligible, so that for large `n` the guess with the least expected loss is the origin (about `1`
-against `3/2`). It maximizes neither `S(Y, n, j)` nor Schwarz's criterion.
+against `3/2`). It maximizes neither `S(Y, n, j)` nor Schwarz's criterion. (This example is not part of the Lean code.)
 
 The remark holds when Schwarz's criterion prefers one model to all others for large `n` ([`other_losses`](../../Schwarz1978/Section3/Procedure.lean#L216)), and for random
 observations, where ties have a probability that tends to zero ([`schwarz_asymptotically_optimal`](../../Schwarz1978/Section3/LargeSample.lean#L487), for every such loss).
@@ -96,7 +96,7 @@ observations, where ties have a probability that tends to zero ([`schwarz_asympt
 
 "For fixed Y and j, as n tends to ∞, S(Y, n, j) = n sup (Y · θ - b(θ)) - ½ kⱼ log n + R where the remainder R = R(Y, n,
 j) is bounded in n for fixed Y and j." The proof assumes that the supremum is attained (E6) and expands around the
-maximum. The proposition is false for two kinds of `Y`:
+maximum. The proposition can fail in two ways:
 
 - The supremum is not attained ([`proposition_counterexample_not_attained`](../../Schwarz1978/Section3/Counterexamples.lean#L236)). For observations with two values, take a
   sample of successes only, so that `Y` is the value of the statistic at a success. With the logistic density as the a
@@ -105,11 +105,13 @@ maximum. The proposition is false for two kinds of `Y`:
 - The supremum is attained only at a boundary point of the natural parameter space
   ([`proposition_counterexample_boundary`](../../Schwarz1978/Section3/Counterexamples.lean#L421)). For the measure `x⁻⁴ dx` on `(1, ∞)` and the statistic `x`, the natural
   parameter space is `(-∞, 0]`, and the mean of `x` at `θ = 0` is `3/2`. For `Y = 2` the maximum is attained at `0`,
-  where the slope is positive, and the integral decreases like `1/n` instead of `1/√n`.
+  where the slope is positive, and the integral is `e^(nA)`, with `A` the maximum, times a factor of the order `1/n`
+  instead of `1/√n`.
 
 In the first case the terms of the expansion depend on the a priori distribution, against the last sentence of the
-abstract: if the probability of failure has the density `a u^(a-1)`, the integral is `a B(a, n + 1)`, and `S(Y, n)` is
-`-a log n` up to a bounded amount, for each `a > 0`. (This computation is not part of the Lean code.)
+abstract: if the probability of failure has the density `a u^(a-1)`, which as a density of the natural parameter is
+`a u^a (1 - u)`, bounded and positive, the integral is `a B(a, n + 1)`, and `S(Y, n)` is `-a log n` up to a bounded
+amount, for each `a > 0`. The proposition then holds for `a = ½` only. (This computation is not part of the Lean code.)
 
 The proposition holds when the maximum is attained at a point of the relative interior of the model `mⱼ ∩ Θ`
 ([`proposition`](../../Schwarz1978/Section3/Proposition.lean#L323)). When the natural parameter space is open, this is so exactly if no direction `v ≠ 0` of the model has
@@ -148,8 +150,9 @@ the same models for all large `n` ([`criteria_eventually_agree`](../../Schwarz19
 large numbers of observations the procedures differ markedly from each other" is true of the values of the criteria
 ([`tendsto_penalty_sub`](../../Schwarz1978/Section3/Comparison.lean#L137)) and of the choices for random observations, not of the choices for fixed `Y`.
 
-For random observations the claim holds when one of the models contains another one: under the smaller model, the larger
-one is chosen with a probability that does not tend to zero. When no model contains another one, Akaike's criterion is
+For random observations, and if every model meets the relative interior of the natural parameter space (Section 4), the
+claim holds when one of the models contains another one: under the smaller model, a larger one is chosen with a
+probability that does not tend to zero. When no model contains another one, Akaike's criterion is
 asymptotically optimal in the sense that its mean loss exceeds the least one by an amount that tends to zero
 ([`akaike_asymptotically_optimal_iff`](../../Schwarz1978/Section3/Akaike.lean#L245)). The word "optimal" has no definition in the paper. Section 6 says what depends on
 the one chosen here.
@@ -160,30 +163,34 @@ the one chosen here.
 - p. 462, "bounded away form zero" for "from zero"; "`S(y, n, j)`" for "`S(Y, n, j)`" at the start of Section 3.
 - p. 463, "strictly convex" and "strict convexity" for "strictly concave" and "strict concavity" of
   `Y · θ - b(θ)` (E6).
+- p. 464, reference [1], "A new look at the statistical identification model" for "A new look at the statistical model
+  identification".
 
 ## 4. Missing hypotheses
 
 | Where | Missing hypothesis | Counterexample without it | In the formalization |
 | --- | --- | --- | --- |
 | Proposition, Lemma 3 | The maximum over the model is attained, at a point of its relative interior | E3, both proved in Lean | `hθ₀` and `hmax` of [`proposition`](../../Schwarz1978/Section3/Proposition.lean#L323) and [`lemma3`](../../Schwarz1978/Section3/Lemma3.lean#L73) |
-| Section 2 | No linear function of the statistic, except zero, is constant almost everywhere. The paper calls the statistic "K-dimensional" and uses that its covariance matrix is positive definite | `y = 0`: the likelihood does not depend on `θ`, and `S(Y, n, j) = log αⱼ` | the field `full` of [`IsKoopmanDarmois`](../../palomar/Schwarz1978/Challenge.lean#L58) |
+| Section 2 | No linear function of the statistic, except zero, is constant almost everywhere. The paper calls the statistic "K-dimensional" and uses that its covariance matrix is positive definite | `y = 0` and a probability measure `ν`: the likelihood does not depend on `θ`, and `S(Y, n, j) = log αⱼ`. (Not part of the Lean code.) | the field `full` of [`IsKoopmanDarmois`](../../palomar/Schwarz1978/Challenge.lean#L58) |
 | Validity of the procedure for random observations (E1) | Every model meets the relative interior of the natural parameter space | the example below | `hint` of [`schwarz_asymptotically_optimal`](../../Schwarz1978/Section3/LargeSample.lean#L487) and [`akaike_asymptotically_optimal_iff`](../../Schwarz1978/Section3/Akaike.lean#L245) |
-| Akaike's criterion (E7) | One of the models contains another one | two models that meet in one point or not at all: [`akaike_asymptotically_optimal_iff`](../../Schwarz1978/Section3/Akaike.lean#L245) | the right side of [`akaike_asymptotically_optimal_iff`](../../Schwarz1978/Section3/Akaike.lean#L245) |
+| Akaike's criterion (E7) | One of the models contains another one | two lines in the plane: [`akaike_asymptotically_optimal_iff`](../../Schwarz1978/Section3/Akaike.lean#L245) | the right side of [`akaike_asymptotically_optimal_iff`](../../Schwarz1978/Section3/Akaike.lean#L245) |
 
 An example for the third row: let the observations be integers `k ≥ 2`, with a base measure proportional to
 `1 / (k log² k)`, and the statistic `(tₖ, tₖ²)` with `tₖ = exp (k²)`. The natural parameter space is the open lower half
 plane with the points `(θ₁, 0)`, `θ₁ ≤ 0`. Take the origin and the whole plane as models. When the origin is
-the true parameter, the logarithm of the largest observation `M` is of the order of `n`. A parameter whose density has its
-peak at `M` can give `M` the probability `1/n` and leave those of the smaller integers nearly unchanged, so that the
-logarithm of the maximum of the likelihood exceeds its value at the origin by an amount of the order of `n`. Schwarz's
-criterion then chooses the plane with a probability that tends to one, while the least mean loss tends to zero. (This
-example is not part of the Lean code.)
+the true parameter, the logarithm of the largest observation `M` is of the order of `n`. The parameter
+`(2L / t_M, -L / t_M²)`, with `L` about `log M + 2 log log M - log n`, whose exponential factor has its peak at `M`, gives `M` a
+probability of the order `1/n` and leaves those of the smaller integers nearly unchanged, so that the logarithm of the
+maximum of the likelihood exceeds its value at the origin by an amount of the order of `n`, more than the penalty `log n`. Schwarz's
+criterion then chooses the plane with a probability that tends to one, while the least mean loss tends to zero, as the
+rule that chooses the origin when `log M > √n` or when Schwarz's criterion does shows. (This example is not part of the
+Lean code.)
 
 ## 5. Redundant hypotheses
 
 | Result | Hypothesis that is not needed | Lean |
 | --- | --- | --- |
-| Proposition | The density of `μⱼ` is bounded on the whole model. It need only be bounded near the maximum: elsewhere the integrand is smaller by an exponential factor. The paper's proof also mentions "local boundedness" only | kept, in [`IsModelPrior`](../../palomar/Schwarz1978/Challenge.lean#L67) |
+| Proposition | The density of `μⱼ` is bounded on the whole model. It need only be bounded near the maximum: elsewhere the integrand is smaller by an exponential factor. The paper's proof also mentions "local boundedness" only. The same holds for the bound away from zero | kept, in [`IsModelPrior`](../../palomar/Schwarz1978/Challenge.lean#L67) |
 | The Bayes solution | The densities of the a priori distributions, and that the statistic is `K`-dimensional | kept, in [`bayes_solution`](../../Schwarz1978/Section2/BayesProcedure.lean#L480), as part of the setting |
 | Bayes estimators (p. 461) | A density: the a priori distribution need only give positive probability to each relatively open part of the model | dropped in [`bayes_estimator_tendsto`](../../Schwarz1978/Introduction.lean#L211) |
 | Validity of the procedure | Positive weights `αⱼ` | dropped in [`schwarz_asymptotically_optimal`](../../Schwarz1978/Section3/LargeSample.lean#L487) |
@@ -193,7 +200,8 @@ example is not part of the Lean code.)
 - The family. `b(θ)` is the logarithm of the integral of `exp (θ · y)`, and the natural parameter space `Θ` consists of
   all `θ` for which this integral is finite. The parameters are vectors of `EuclideanSpace ℝ (Fin K)`.
 - The models. A "linear submanifold" `mⱼ` is an affine subspace, of the dimension `kⱼ` of its direction, which may be
-  zero. The models are finitely many. The claims that compare them assume that they are distinct.
+  zero. The models are finitely many. The mutual orthogonality and the claims for random observations assume that they are
+  distinct.
 - The a priori distribution. A `kⱼ`-dimensional density is a density with respect to the `kⱼ`-dimensional Hausdorff
   measure, normalized as Lebesgue measure. "Locally bounded away from zero throughout `mⱼ ∩ Θ`" means that every point of
   `mⱼ ∩ Θ`, boundary points included, has a neighborhood in `mⱼ ∩ Θ` where the density is at least a positive constant.
@@ -202,8 +210,9 @@ example is not part of the Lean code.)
   these are the rules that maximize `S(Y, n, j)` with probability one, for every parameter.
 - "Bounded in `n`" is a constant that is valid for every `n ≥ 1`.
 - "Bayes estimators" of p. 461 are the means of the a posteriori distributions, the Bayes solutions for a squared error.
-- "The leading term depends on the prior only through its support" is read as follows: `(1/n) log` of the integral of the
-  likelihood tends to the supremum over the support ([`leading_term_support`](../../Schwarz1978/Introduction.lean#L384)). That the second term reflects the
+- "The leading term depends on the prior only through its support" is read as follows: for an a priori distribution on the
+  interior of `Θ`, and if `Y · θ - b(θ)` is bounded above there, `(1/n) log` of the integral of the likelihood tends to the
+  supremum over the support ([`leading_term_support`](../../Schwarz1978/Introduction.lean#L384)). That the second term reflects the
   singularities of the a priori distribution is the expansion for `∑ αⱼ μⱼ`, in which the least dimension of a model
   with the largest supremum occurs ([`second_term`](../../Schwarz1978/Introduction.lean#L443)).
 - "Leans more towards lower-dimensional models (when there are 8 or more observations)": `½ log n > 1` exactly for
@@ -212,22 +221,42 @@ example is not part of the Lean code.)
 - "Asymptotically optimal" ([`IsAsymptoticallyOptimal`](../../palomar/Schwarz1978/Challenge.lean#L130)): the mean loss exceeds the least mean loss by an amount that
   tends to zero. This is a weak requirement, which makes the negative statement on Akaike's criterion strong. The positive
   statements depend on it. If one asks instead that the ratio of the two mean losses tends to one, Akaike's criterion
-  fails also for models of which none contains another one. For normal observations in the plane, with the models
-  `{0}` and a line that misses `0`, a numerical integration gives the ratios 1.2, 1.6 and 2.1 for 100, 400 and 1600
-  observations, and ratios close to one for Schwarz's criterion.
+  can fail also for models of which none contains another one. For normal observations in the plane with the identity as
+  covariance matrix, take the models `{0}` and a line at distance 1 from `0`, with the probabilities ½ and the standard
+  normal a priori distribution on the line. A numerical integration gives the ratios 1.23, 1.55 and 2.05 for 100, 400 and
+  1600 observations. The ratio for Schwarz's criterion is close to one for this a priori distribution, but not in general:
+  with standard deviation 10 on the line it tends to about 1.7. (These computations are not part of the Lean code.)
+
+- "Leads to choosing the highest possible dimension" (p. 461) is read for nested models: the maximum of the likelihood over
+  a model is at least that over each model it contains ([`maxLikelihood_mono`](../../Schwarz1978/Introduction.lean#L37)), and larger when the maximum over the larger model is not
+  attained in the smaller one ([`maxLikelihood_lt`](../../Schwarz1978/Introduction.lean#L66)).
+- "Valid beyond the Bayesian context" (p. 461) is read as two statements: the terms of the expansion do not depend on the
+  a priori distribution ([`S_sub_S_bounded`](../../Schwarz1978/Section3/Proposition.lean#L356)), and for almost every fixed parameter of a model that meets the relative interior of `Θ`
+  the procedure chooses this model with a probability that tends to one ([`tendsto_measure_ne`](../../Schwarz1978/Section3/LargeSample.lean#L264)).
+- `S(Y, n, j)` and the supremum have the value `0` in Lean where they are infinite. The results that need finite values assume
+  or prove them.
+- [`finrank_le_of_criterion`](../../Schwarz1978/Section3/Comparison.lean#L114) assumes that the maxima of the likelihood over the two models are finite and positive.
+- The paper prints `Y ∘ θ` for the scalar product, which the quotations here write `Y · θ`.
 
 The corrections of statements are those of E2 to E7 and of Section 4.
 
 ## 7. Departures from the paper's proofs
 
-The proofs of Lemmas 1 and 2, of the proposition and of the Bayes solution are the paper's.
+The proofs of Lemmas 1 and 2, of the proposition and of the Bayes solution are the paper's. In the proposition, Lemma 2 is
+applied to the integral of Lemma 1 through the probability measure with a density proportional to `exp (A - λ ‖θ - θ₀‖²)`,
+and the number `ρ` comes from the quadratic bound on a sphere around `θ₀` and from concavity outside it.
 
 | Result | The paper's argument | The formalization's | Why it is necessary | Finding |
 | --- | --- | --- | --- | --- |
-| [`schwarz_asymptotically_optimal`](../../Schwarz1978/Section3/LargeSample.lean#L487) | the proposition, whose expansion is that of the Bayes solution | Bounds of the likelihood around the true parameter, by the Taylor expansion and the concavity of the proof of Lemma 3, and Chebyshev's inequality for the averaged statistic. The probability of a wrong choice, and with it the mean loss, tends to zero | the remainder of the proposition is bounded for fixed `Y` only, and `Y` depends on `n`. With a version that is uniform in `Y`, the same estimates would still be needed to show that the least mean loss tends to zero, and they apply to the procedure directly | E1 |
+| [`schwarz_asymptotically_optimal`](../../Schwarz1978/Section3/LargeSample.lean#L487) | the proposition, whose expansion is that of the Bayes solution | Bounds of the likelihood around the true parameter, by the Taylor expansion and the concavity of the proof of Lemma 3, and Chebyshev's inequality for the averaged statistic. The probability of a wrong choice, and with it the mean loss, tends to zero | the remainder of the proposition is bounded for fixed `Y` only, and `Y` depends on `n`. A version that is uniform in `Y` does not repair the step in general: it needs a maximum in the relative interior of every model for `Y` near the mean of the statistic, which can fail when `Θ` is not open (example below). The estimates used here need only an upper bound for the wrong models | E1 |
 | [`akaike_asymptotically_optimal_iff`](../../Schwarz1978/Section3/Akaike.lean#L245) | the proposition, and the difference between the penalties | The likelihoods of nested models are compared for random observations, by the same bounds and the central limit theorem | for fixed `Y` the two criteria choose the same models for all large `n` | E7 |
 | [`lemma3`](../../Schwarz1978/Section3/Lemma3.lean#L73), and the proposition | the maximum "is easily seen" to be attained | that it is attained in the relative interior is a hypothesis; [`maximum_attained_iff`](../../Schwarz1978/Section3/Maximum.lean#L118) says when it holds | the claim is false in general | E3, E6 |
 | [`lemma3`](../../Schwarz1978/Section3/Lemma3.lean#L73), [`strictConcaveOn_logLikelihood`](../../Schwarz1978/Section2/Family.lean#L86) | the covariance matrix of `y` at a point of `Θ` | the same argument for the family restricted to the model, whose statistic is the projection of `y`, or to a segment | a model or a segment may lie in the boundary of `Θ`, where `b` has no matrix of second-order derivatives | E6 |
+
+An example for the first row: let the statistic have two independent components, one of the family of `x⁻⁴ dx` on `(1, ∞)`
+(E3) and one normal with variance 1, so that `Θ = (-∞, 0] × ℝ`, and let one of the models be the diagonal
+`{(t, t)}`. For the true parameter `(-ε, 5)` and `Y` near the mean of the statistic, the maximum over the diagonal is
+attained only at its boundary point `t = 0`, where the slope is positive. (This example is not part of the Lean code.)
 
 ## 8. What each result depends on
 
@@ -379,14 +408,16 @@ them used:
 ### Open directions
 
 - The expansion for the exceptional `Y`. When the maximum is not attained in the relative interior, the coefficient of `log n`
-  is not `½ kⱼ` and can depend on the a priori distribution (E3). The aim is the expansion of `S(Y, n, j)` for `Y` in a face
+  need not be `½ kⱼ` and can depend on the a priori distribution (E3). The aim is the expansion of `S(Y, n, j)` for `Y` in a face
   of the convex support, or for a maximum at a boundary point of the natural parameter space, in terms of the face and of the
   behavior of the a priori density.
 - A sharper notion of optimality. In the sense used here, every penalty `kⱼ cₙ` with `cₙ → ∞` and `cₙ / n → 0` is
   asymptotically optimal, so that the notion does not single out `½ log n` ([`tendsto_risk`](../../Schwarz1978/Section3/LargeSample.lean#L436)). The question is which penalties
-  make the ratio to the least mean loss tend to one.
+  make the ratio to the least mean loss tend to one. For models without inclusions the answer depends on the a priori
+  distribution, so that no fixed penalty has the property for all of them (Section 6).
 - The condition that every model meets the relative interior of the natural parameter space (Section 4) is sufficient. For
-  models inside the boundary, a condition on the moments of the statistic there may be enough.
+  models inside the boundary, finite second moments of the statistic at almost every parameter of the model are enough for
+  Schwarz's procedure. (On paper.)
 - Losses with ties (E2). For fixed `Y` with ties, the Bayes solution for a general loss depends on the values of the loss.
 
 ### Simpler proofs
@@ -403,7 +434,8 @@ them used:
 ### The formalization
 
 - Haughton's expansion, with bounds that are uniform in `Y` and for curved models, would compare the procedure with the Bayes
-  solution as the paper intends: up to a constant factor of the a posteriori expected loss.
+  solution as the paper intends, for an open natural parameter space: up to a constant factor of the a posteriori expected
+  loss.
 - `Schwarz1978.Basic` holds general results that could go to Mathlib or to a library of statistics: the derivatives of the
   logarithm of the partition function of an exponential family on a Euclidean space, its strict convexity, the condition for
   the maximum of the likelihood to be attained, the limit of the `Lₙ` norms, a measurable choice among finitely many

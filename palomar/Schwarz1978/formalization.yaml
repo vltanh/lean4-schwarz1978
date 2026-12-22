@@ -17,10 +17,11 @@ project:
     model contains another one.
 
 
-    The expansion is false as printed when the likelihood has no maximum in the relative interior of the
-    model. It is proved when there is one, with two counterexamples for the other cases and a
-    characterization of the condition. The results for random observations assume that every model meets
-    the relative interior of the parameter space, which is automatic when this space is open.
+    The expansion is false as printed: it can fail when the likelihood has no maximum in the relative
+    interior of the model. It is proved when there is one, with a characterization of this condition, and
+    two counterexamples show how it fails without it. The results for random observations assume that
+    every model meets the relative interior of the parameter space, which is automatic when this space is
+    open.
   authors:
     - "The-Anh Vu-Le"
   license: "Apache-2.0"

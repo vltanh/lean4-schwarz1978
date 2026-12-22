@@ -44,9 +44,9 @@ theorem maximum_attained_iff (hf : IsKoopmanDarmois ν y) (hΘ : IsOpen (natural
     ∀ v ∈ m.direction, v ≠ 0 → ¬ ∀ᵐ x ∂ν, ⟪v, y x⟫ ≤ ⟪v, Y⟫ :=
   _root_.Schwarz1978.maximum_attained_iff hf hΘ hm Y
 
-/-- The proposition fails if the supremum is not attained: for a family of two-valued observations
-and an a priori distribution as in Section 2, the remainder is unbounded when all observations have
-the same value `x`, so that `Y = y(x)`. -/
+/-- The proposition can fail if the supremum is not attained: for a family of two-valued
+observations and an a priori distribution as in Section 2, the remainder is unbounded when all
+observations have the same value `x`, so that `Y = y(x)`. -/
 theorem proposition_counterexample_not_attained :
     ∃ (ν : Measure Bool) (y : Bool → EuclideanSpace ℝ (Fin 1))
       (μ : Measure (EuclideanSpace ℝ (Fin 1))) (x : Bool),
@@ -56,7 +56,7 @@ theorem proposition_counterexample_not_attained :
         |S ν y ⊤ 1 μ (y x) n - (n * supLogLikelihood ν y ⊤ (y x) - 1 / 2 * Real.log n)| ≤ C :=
   _root_.Schwarz1978.proposition_counterexample_not_attained
 
-/-- The proposition fails if the supremum is attained only at a boundary point of `Θ`. -/
+/-- The proposition can fail if the supremum is attained only at a boundary point of `Θ`. -/
 theorem proposition_counterexample_boundary :
     ∃ (ν : Measure ℝ) (y : ℝ → EuclideanSpace ℝ (Fin 1))
       (μ : Measure (EuclideanSpace ℝ (Fin 1))) (x : ℝ),

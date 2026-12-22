@@ -230,7 +230,7 @@ theorem not_bounded_log {a : ℝ} (ha : 0 < a) {R : ℕ → ℝ}
   have h4 := hR n hn0
   linarith
 
-/-- (`prop:main:not-attained`) **The proposition fails if the supremum is not attained**: for a
+/-- (`prop:main:not-attained`) **The proposition can fail if the supremum is not attained**: for a
 family of two-valued observations and an a priori distribution as in Section 2, the remainder is
 unbounded when all observations have the same value `x`, so that `Y = y(x)`. -/
 theorem proposition_counterexample_not_attained :
@@ -416,8 +416,8 @@ theorem tail_b_ge {θ : EuclideanSpace ℝ (Fin 1)} (hθ : θ ∈ naturalSpace t
   rw [Real.log_mul (Real.exp_pos _).ne' (by norm_num), Real.log_exp] at h6
   linarith
 
-/-- (`prop:main:boundary`) **The proposition fails if the supremum is attained only at a boundary
-point of `Θ`.** -/
+/-- (`prop:main:boundary`) **The proposition can fail if the supremum is attained only at a
+boundary point of `Θ`.** -/
 theorem proposition_counterexample_boundary :
     ∃ (ν : Measure ℝ) (y : ℝ → EuclideanSpace ℝ (Fin 1))
       (μ : Measure (EuclideanSpace ℝ (Fin 1))) (x : ℝ),

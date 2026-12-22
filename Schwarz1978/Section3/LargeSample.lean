@@ -481,9 +481,9 @@ Departure from the paper: the paper derives the procedure from its proposition, 
 bounded for fixed `Y` only, while for random observations `Y` depends on `n`. The proof shows
 instead that the procedure chooses the true model with a probability that tends to one, by bounds
 for the likelihood around the true parameter and Chebyshev's inequality. A version of the
-proposition with bounds that are uniform in `Y` would compare the procedure with the Bayes solution,
-but these estimates would still be needed to show that the least mean loss tends to zero, and they
-apply to the procedure directly. -/
+proposition with bounds that are uniform in `Y` does not repair the step in general: it needs a
+maximum in the relative interior of every model for `Y` near the mean of the statistic, which can
+fail when `Θ` is not open. The bounds used here need only an upper bound for the wrong models. -/
 theorem schwarz_asymptotically_optimal (hf : IsKoopmanDarmois ν y) (hm : Function.Injective m)
     (hμ : ∀ j, IsModelPrior (naturalSpace ν y) (m j) (μ j))
     (hint : ∀ j, ((m j : Set _) ∩ intrinsicInterior ℝ (naturalSpace ν y)).Nonempty)
