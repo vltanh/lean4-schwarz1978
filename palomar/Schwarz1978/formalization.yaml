@@ -10,18 +10,26 @@ project:
 
     Observations come from an exponential family on a Euclidean space, and the competing models are affine
     subspaces of its parameter space. Proved: with a fixed penalty for a wrong guess, the Bayes solution
-    chooses the model with the largest integrated likelihood; the logarithm of this integral is n times the
-    maximum of the mean log-likelihood, minus half the dimension of the model times log n, plus a bounded
-    remainder; the lemmas of the paper behind this expansion; and, for random observations, that the rule
-    which maximizes the first two terms is asymptotically optimal, while Akaike's criterion is not when one
-    model contains another one.
+    chooses the model with the largest prior-weighted integrated likelihood, that is, the integral of the
+    likelihood over the model multiplied by the prior weight of the model; the logarithm of this quantity is
+    n times the maximum of the mean log-likelihood, minus half the dimension of the model times log n, plus a
+    bounded remainder; the lemmas of the paper behind this expansion; and, for random observations, that the
+    rule which maximizes the first two terms is asymptotically optimal, while Akaike's criterion is not when
+    one model contains another one.
+
+
+    On the estimation of a parameter within one model, the result is that the posterior mean converges to the
+    maximum-likelihood estimate as the number of observations grows, for a fixed averaged statistic for which
+    the likelihood attains its maximum and a prior that gives positive mass to every nonempty relatively open
+    part of the model.
 
 
     The expansion is false as printed: it can fail when the likelihood has no maximum in the relative
     interior of the model. It is proved when there is one, with a characterization of this condition, and
     two counterexamples show how it fails without it. The results for random observations assume that
     every model meets the relative interior of the parameter space, which is automatic when this space is
-    open.
+    open. The results on the Bayes solution, on the expansion and on Akaike's criterion assume that every
+    model has a strictly positive prior weight.
   authors:
     - "The-Anh Vu-Le"
   license: "Apache-2.0"
@@ -124,6 +132,9 @@ fidelity:
     Readings. The natural parameter space consists of all parameters for which the integral of the
     exponential is finite, and no nonzero linear function of the statistic is constant almost everywhere.
     The suprema are over the model within the parameter space, and that of Lemma 2 is the essential one.
+    The maximum of the likelihood in the criteria of Schwarz and of Akaike is a supremum that can be
+    infinite. The criterion is then plus infinity for every penalty, so that such models tie, also when their
+    dimensions differ, and the theorems on random observations allow the choice of any model that ties.
     A procedure is asymptotically optimal if its mean loss exceeds the least one by an amount that tends
     to zero; the paper does not define the term, and in this sense more than one penalty is
     asymptotically optimal. The other readings are in docs/Schwarz1978/REPORT.md, Section 6.
@@ -135,7 +146,10 @@ fidelity:
     values of the statistic, when one model is preferred to all others; the validity of the procedure for
     random observations, when every model meets the relative interior of the parameter space; and the
     claim that Akaike's criterion is not asymptotically optimal, when in addition one model contains
-    another one. The report numbers these findings in its Section 3.
+    another one. The characterization of the Bayes solution and the equivalence for Akaike's criterion, as
+    well as the results on the expansion, assume strictly positive prior weights of the models, which the
+    paper does not say. The report numbers these findings in its Section 3, and lists the missing hypotheses
+    in its Section 4.
 
 
     Proofs. The proofs of the lemmas, of the proposition and of the Bayes solution follow the paper's,
@@ -200,7 +214,7 @@ alignment:
       lean: "Schwarz1978Challenge.bayes_solution"
       module: "Schwarz1978.Challenge"
       status: "proved"
-      note: "the Bayes solutions maximize S(Y, n, j)"
+      note: "if every model has a strictly positive prior weight, the Bayes solutions are the rules that maximize S(Y, n, j), the logarithm of the prior-weighted integrated likelihood, with probability one"
     - source: "Section 1, p. 461"
       lean: "Schwarz1978Challenge.penalty_bounded_iff"
       module: "Schwarz1978.Challenge"
@@ -210,12 +224,12 @@ alignment:
       lean: "Schwarz1978Challenge.bayes_eventually_schwarz"
       module: "Schwarz1978.Challenge"
       status: "proved"
-      note: "the choice of the Bayes solution maximizes the criterion, for a fixed value of the statistic and large n"
+      note: "the choice of the Bayes solution maximizes the criterion, for a fixed value of the statistic and large n, if every model has a strictly positive prior weight"
     - source: "Section 1, p. 461"
       lean: "Schwarz1978Challenge.bayes_estimator_tendsto"
       module: "Schwarz1978.Challenge"
       status: "proved"
-      note: "maximum likelihood estimators as limits of Bayes estimators"
+      note: "within one model, for a fixed value of the statistic for which the maximum is attained and a prior with positive mass on every nonempty relatively open part of the model, the posterior mean tends to the maximum likelihood estimator"
     - source: "Section 1, pp. 461-462"
       lean: "Schwarz1978Challenge.schwarz_asymptotically_optimal"
       module: "Schwarz1978.Challenge"
@@ -225,7 +239,7 @@ alignment:
       lean: "Schwarz1978Challenge.akaike_asymptotically_optimal_iff"
       module: "Schwarz1978.Challenge"
       status: "proved, corrected"
-      note: "Akaike's criterion is asymptotically optimal if and only if no model contains another one"
+      note: "if every model meets the relative interior of the parameter space and has a strictly positive prior weight, Akaike's criterion is asymptotically optimal if and only if no model contains another one"
 
 acknowledgements: >-
   Mathlib: measure theory, convex analysis, the calculus of tilted measures, the central limit theorem and

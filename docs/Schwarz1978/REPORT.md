@@ -22,7 +22,7 @@ Status of the formalization:
 | --- | --- |
 | Errors | The proposition can fail for those `Y` for which the maximum of the likelihood is not attained in the relative interior of the model (E3); "easily seen to attain its maximum" is false in general, and "strictly convex" should be "strictly concave" (E6); the strict inequalities of Lemma 3 fail at `θ₀` (E5); the remark on other losses fails for `Y` with ties (E2) |
 | Gaps | The proposition, for fixed `Y`, does not give the validity of the procedure for random observations (E1), nor the claim on Akaike's criterion (E7). Both claims hold under conditions (Section 4) |
-| Missing hypotheses | A maximum in the relative interior of the model; a statistic of which no linear function, except zero, is constant; for random observations, models that meet the relative interior of the parameter space; for the claim on Akaike's criterion, a model that contains another one (Section 4, with counterexamples) |
+| Missing hypotheses | A maximum in the relative interior of the model; a statistic of which no linear function, except zero, is constant; for random observations, models that meet the relative interior of the parameter space; for the claim on Akaike's criterion, a model that contains another one; strictly positive a priori weights of the models (Section 4, with counterexamples) |
 | Redundant hypotheses | The a priori density need only be bounded near the maximum, and a few conditions of the setting are not needed by single results (Section 5) |
 | Use of cited results | The one result used in a proof is applied correctly, with the essential supremum (E4) |
 
@@ -153,9 +153,9 @@ large numbers of observations the procedures differ markedly from each other" is
 ([`tendsto_penalty_sub`](../../Schwarz1978/Section3/Comparison.lean#L137)) and of the choices for random observations, not of the choices for fixed `Y`.
 
 For random observations, and if every model meets the relative interior of the natural parameter space (Section 4), the
-claim holds when one of the models contains another one: under the smaller model, a larger one is chosen with a
-probability that does not tend to zero. When no model contains another one, Akaike's criterion is
-asymptotically optimal in the sense that its mean loss exceeds the least one by an amount that tends to zero
+claim holds when one of the models contains another one and every model has a strictly positive a priori weight: under
+the smaller model, a larger one is chosen with a probability that does not tend to zero. When no model contains another
+one, Akaike's criterion is asymptotically optimal in the sense that its mean loss exceeds the least one by an amount that tends to zero
 ([`akaike_asymptotically_optimal_iff`](../../Schwarz1978/Section3/Akaike.lean#L245)). The word "optimal" has no definition in the paper. Section 6 says what depends on
 the one chosen here.
 
@@ -176,8 +176,9 @@ the one chosen here.
 | Section 2 | No linear function of the statistic, except zero, is constant almost everywhere. The paper calls the statistic "K-dimensional" and uses that its covariance matrix is positive definite | `y = 0` and a probability measure `ν`: the likelihood does not depend on `θ`, and `S(Y, n, j) = log αⱼ`. (Not part of the Lean code.) | the field `full` of [`IsKoopmanDarmois`](../../palomar/Schwarz1978/Challenge.lean#L58) |
 | Validity of the procedure for random observations (E1) | Every model meets the relative interior of the natural parameter space | the example below | `hint` of [`schwarz_asymptotically_optimal`](../../Schwarz1978/Section3/LargeSample.lean#L487) and [`akaike_asymptotically_optimal_iff`](../../Schwarz1978/Section3/Akaike.lean#L245) |
 | Akaike's criterion (E7) | One of the models contains another one | two lines in the plane: [`akaike_asymptotically_optimal_iff`](../../Schwarz1978/Section3/Akaike.lean#L245) | the right side of [`akaike_asymptotically_optimal_iff`](../../Schwarz1978/Section3/Akaike.lean#L245) |
+| The Bayes solution, Akaike's criterion (E7) | The weights `αⱼ` are strictly positive. The paper calls `αⱼ` "the a priori probability of the jth model being the true one" and does not exclude the value zero | the examples below | `hα` of [`bayes_solution`](../../Schwarz1978/Section2/BayesProcedure.lean#L480) and [`akaike_asymptotically_optimal_iff`](../../Schwarz1978/Section3/Akaike.lean#L245), and of the results on `S(Y, n, j)` in Section 3 of the paper |
 
-An example for the third row: let the observations be integers `k ≥ 2`, with a base measure proportional to
+An example for the third row of the table: let the observations be integers `k ≥ 2`, with a base measure proportional to
 `1 / (k log² k)`, and the statistic `(tₖ, tₖ²)` with `tₖ = exp (k²)`. The natural parameter space is the open lower half
 plane with the points `(θ₁, 0)`, `θ₁ ≤ 0`. Take the origin and the whole plane as models. When the origin is
 the true parameter, the logarithm of the largest observation `M` is of the order of `n`. The parameter
@@ -187,6 +188,16 @@ maximum of the likelihood exceeds its value at the origin by an amount of the or
 criterion then chooses the plane with a probability that tends to one, while the least mean loss tends to zero: so does
 the mean loss of the rule that chooses the origin if `log M > √n` or if Schwarz's criterion chooses it. (This example is not
 part of the Lean code.)
+
+Two examples for the last row, each with a point inside a line as the two models, the weight zero for the point and the
+weight one for the line. (They are not part of the Lean code.)
+
+- The Bayes solution. For the point, `S(Y, n, j)` is the logarithm of zero, which is `0` in Lean. In the first example of
+  E3, a sample of successes only has the value `-log (n + 1)` for the line. It is negative, so that the point has the larger
+  value, while the rule that always chooses the line has the mean loss zero and is a Bayes solution.
+- Akaike's criterion. Wrong guesses under the point add nothing to the mean loss. For each parameter of the line outside
+  the point, the criterion chooses the point with a probability that tends to zero, so that its mean loss tends to zero:
+  it is asymptotically optimal, although the line contains the point.
 
 ## 5. Redundant hypotheses
 
@@ -208,6 +219,13 @@ part of the Lean code.)
   measure, normalized as Lebesgue measure. "Locally bounded away from zero throughout `mⱼ ∩ Θ`" means that every point of
   `mⱼ ∩ Θ`, boundary points included, has a neighborhood in `mⱼ ∩ Θ` where the density is at least a positive constant.
 - The suprema in the proposition and in the maximum of the likelihood are over `mⱼ ∩ Θ`.
+- The maximum `M(X₁, …, Xₙ)` of the likelihood in the criteria of Schwarz and of Akaike is a supremum in `[0, ∞]`
+  ([`maxLikelihood`](../../palomar/Schwarz1978/Challenge.lean#L90)), and `log M - kⱼ c` an extended real number ([`criterion`](../../palomar/Schwarz1978/Challenge.lean#L96)). The supremum can be
+  infinite: for one normal observation with unknown mean and variance, the mean can equal the observation while the
+  variance tends to zero. The criterion is then `+∞` for every penalty, so that models with an infinite supremum tie, also
+  when their dimensions differ. [`schwarz_asymptotically_optimal`](../../Schwarz1978/Section3/LargeSample.lean#L487) and [`akaike_asymptotically_optimal_iff`](../../Schwarz1978/Section3/Akaike.lean#L245) are about every measurable rule that
+  chooses, for every sample, a model with the largest value of the criterion. Such a rule may choose any of the models that tie.
+- The weights `αⱼ` need not sum to one, since a common factor changes neither the Bayes solutions nor the comparisons.
 - The Bayes solution is a measurable rule whose mean loss is the least of all measurable rules. [`bayes_solution`](../../Schwarz1978/Section2/BayesProcedure.lean#L480) says that
   these are the rules that maximize `S(Y, n, j)` with probability one, for every parameter.
 - "Bounded in `n`" is a constant that is valid for every `n ≥ 1`.
@@ -234,7 +252,7 @@ part of the Lean code.)
 - "Valid beyond the Bayesian context" (p. 461) is read as two statements: the terms of the expansion do not depend on the
   a priori distribution ([`S_sub_S_bounded`](../../Schwarz1978/Section3/Proposition.lean#L356)), and for almost every fixed parameter of a model that meets the relative interior of `Θ`
   the procedure chooses this model with a probability that tends to one ([`tendsto_measure_ne`](../../Schwarz1978/Section3/LargeSample.lean#L264)).
-- `S(Y, n, j)` and the supremum have the value `0` in Lean where they are infinite. The results that need finite values assume
+- `S(Y, n, j)` and the supremum of `Y · θ - b(θ)` have the value `0` in Lean where they are infinite. The results that need finite values assume
   or prove them.
 - [`finrank_le_of_criterion`](../../Schwarz1978/Section3/Comparison.lean#L114) assumes that the maxima of the likelihood over the two models are finite and positive.
 - The paper prints `Y ∘ θ` for the scalar product, which the quotations here write `Y · θ`.

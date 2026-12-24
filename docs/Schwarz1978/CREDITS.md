@@ -49,3 +49,10 @@ Figures, from the start (2026-12-22 09:17 PST) to the commit that completes [`RE
 
 The figures come from the transcript of the session (`session_stats.py` of the skill). They leave out what came after that
 commit: these credits, the metadata of the submission and the last checks.
+
+## Revision after Palomar's editorial review (2026-12-24)
+
+The review, which the maintainer passed on, asked that the README and the metadata state the strictly positive a priori weights, the
+prior-weighted integrated likelihood, the limit of the a posteriori mean, and the models with an infinite supremum of the likelihood.
+Claude Code 2.1.357 (Claude Opus 5.6), in another session, checked these points against the Lean statements and
+the paper, and revised the README, [`REPORT.md`](REPORT.md) and the metadata. The Lean code did not change.
